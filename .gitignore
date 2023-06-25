@@ -48,5 +48,3 @@ build/
 /dist/
 /nbdist/
 /.nb-gradle/
-
-cached-antora-playbook.yml

@@ -1,0 +1,56 @@
+package com.example.hairbackend.config;
+
+import io.swagger.v3.oas.annotations.enums.ParameterIn;
+import io.swagger.v3.oas.models.Components;
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.Operation;
+import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.media.StringSchema;
+import io.swagger.v3.oas.models.parameters.Parameter;
+import org.springdoc.core.GroupedOpenApi;
+import org.springdoc.core.customizers.OperationCustomizer;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.method.HandlerMethod;
+
+@Configuration
+public class SwaggerConfig {
+    @Bean // swagger 문서 그룹화
+    public GroupedOpenApi faceApi() {
+        return GroupedOpenApi.builder()
+                .group("face-api")
+                .pathsToMatch("/face/**")
+                .build();
+    }
+
+    @Bean // swagger 문서 그룹화
+    public GroupedOpenApi userApi() {
+        return GroupedOpenApi.builder()
+                .group("user-api")
+                .pathsToMatch("/user/**")
+                .build();
+    }
+
+    @Bean // swagger 기본 정보
+    public OpenAPI openAPI() {
+        return new OpenAPI()
+                .components(new Components())
+                .info(new Info().title("HaiR Backend API")
+                        .description("HaiR Backend 서버 API 명세서")
+                        .version("v0.0.1"));
+    }
+
+//    @Bean
+//    public OperationCustomizer operationCustomizer() {
+//        return (Operation operation, HandlerMethod handlerMethod) -> {
+//            Parameter param = new Parameter()
+//                    .in(ParameterIn.HEADER.toString())  // 전역 헤더 설정
+//                    .schema(new StringSchema()._default("").name("AppID")) // default값 설정
+//                    .name("AppID")
+//                    .description("TEST AppID")
+//                    .required(true);
+//            operation.addParametersItem(param);
+//            return operation;
+//        };
+//    }
+}
