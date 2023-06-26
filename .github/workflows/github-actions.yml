@@ -5,8 +5,8 @@ on:
     branches: [ "dev" , "main" ]
 
 env:
-  DOCKER_IMAGE_DEV: ghcr.io/${{ github.repository }}/dev
-  DOCKER_IMAGE_PROD: ghcr.io/${{ github.repository }}/prod
+  DOCKER_IMAGE_DEV: ghcr.io/${{ github.actor }}/hair-backend/dev
+  DOCKER_IMAGE_PROD: ghcr.io/${{ github.actor }}/hair-backend/prod
 
 permissions:
   contents: read
