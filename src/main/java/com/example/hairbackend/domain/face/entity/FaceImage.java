@@ -19,7 +19,7 @@ public class FaceImage extends BaseEntity {
     private Long id;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "users_id")
+    @JoinColumn(name = "user_id")
     private User user;
     private String originalFilename;
     private String serverFilename;

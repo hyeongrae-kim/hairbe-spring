@@ -18,5 +18,4 @@ public class ReportController {
     public ApiResponse getSimpleReport(@PathVariable Long reportId){
         return ApiResponse.success(simpleReportService.getSimpleReport(reportId));
     }
-
 }

@@ -38,7 +38,7 @@ public class FastApiRequestService {
         HttpEntity<MultiValueMap<String, Object>> requestEntity = new HttpEntity<>(body, httpHeaders);
 
         RestTemplate restTemplate = new RestTemplate();
-        ResponseEntity<String> response = restTemplate.postForEntity(url, requestEntity, String.class);
+        ResponseEntity<String> response = restTemplate.postForEntity(url+"/face/analyze", requestEntity, String.class);
 
 //        HttpEntity<String> response = restTemplate.postForEntity(url, requestMessage, String.class);
 //
