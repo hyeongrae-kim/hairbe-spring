@@ -1,4 +1,4 @@
-package com.example.hairbackend.infrastructure;
+package com.example.hairbackend.config;
 
 import com.amazonaws.auth.AWSStaticCredentialsProvider;
 import com.amazonaws.auth.BasicAWSCredentials;
