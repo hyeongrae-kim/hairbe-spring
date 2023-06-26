@@ -2,7 +2,7 @@ name: Spring CI / CD
 
 on:
   push:
-    branches: [ "dev" , "main" ]
+    branches: [ "dev" ]
 
 env:
   DOCKER_IMAGE_DEV: ghcr.io/${{ github.actor }}/hair-backend/dev
