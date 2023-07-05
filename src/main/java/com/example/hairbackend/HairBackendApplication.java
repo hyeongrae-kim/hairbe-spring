@@ -7,7 +7,6 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 @SpringBootApplication
 //@EnableGlobalMethodSecurity(prePostEnabled = true)
 public class HairBackendApplication {
-
 	public static void main(String[] args) {
 		SpringApplication.run(HairBackendApplication.class, args);
 	}

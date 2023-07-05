@@ -1,6 +1,7 @@
 package com.example.hairbackend.domain.face.entity;
 
 import com.example.hairbackend.domain.common.BaseEntity;
+import com.example.hairbackend.domain.report.entity.DetailReport;
 import com.example.hairbackend.domain.user.entity.User;
 import lombok.AccessLevel;
 import lombok.Builder;
@@ -18,16 +19,24 @@ public class FaceImage extends BaseEntity {
     @Column(name = "face_image_id")
     private Long id;
 
-    @OneToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
     private User user;
+
     private String originalFilename;
     private String serverFilename;
+
+    private String originalFilePath;
+    private String cropFilePath;
+
+    public void setUser(User user){
+        this.user = user;
+    }
+
     @Builder
-        public FaceImage(String originalFilename,String serverFilename, User user){
+        public FaceImage(String originalFilename,String serverFilename,User user){
         this.originalFilename = originalFilename;
         this.serverFilename = serverFilename;
         this.user = user;
     }
-
 }

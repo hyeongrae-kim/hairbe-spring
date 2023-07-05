@@ -4,8 +4,8 @@ import com.amazonaws.HttpMethod;
 import com.amazonaws.services.s3.AmazonS3;
 import com.amazonaws.services.s3.model.*;
 import com.amazonaws.util.IOUtils;
+import com.example.hairbackend.domain.common.service.FileServerService;
 import com.example.hairbackend.application.util.CustomMultipartFile;
-import com.example.hairbackend.domain.face.service.FileServerService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -36,7 +36,6 @@ public class AwsS3FileServerServiceImpl implements FileServerService {
         amazonS3.putObject(bucket, s3FileName, multipartFile.getInputStream(), objMeta);
         return URLDecoder.decode(amazonS3.getUrl(bucket, s3FileName).toString(), "utf-8");
     }
-
     @Override
     public String getFileUrl(String name) {
         String preSignedURL = "";
@@ -45,15 +44,11 @@ public class AwsS3FileServerServiceImpl implements FileServerService {
         expTimeMillis += 1000 * 60 * 2;
         expiration.setTime(expTimeMillis);
 
-        try {
-            GeneratePresignedUrlRequest generatePresignedUrlRequest = new GeneratePresignedUrlRequest(bucket, name)
-                    .withMethod(HttpMethod.GET)
-                    .withExpiration(expiration);
-            URL url = amazonS3.generatePresignedUrl(generatePresignedUrlRequest);
-            preSignedURL = url.toString();
-        } catch (Exception e) {
-            log.error(e.toString());
-        }
+        GeneratePresignedUrlRequest generatePresignedUrlRequest = new GeneratePresignedUrlRequest(bucket, name)
+                .withMethod(HttpMethod.GET)
+                .withExpiration(expiration);
+        URL url = amazonS3.generatePresignedUrl(generatePresignedUrlRequest);
+        preSignedURL = url.toString();
         return preSignedURL;
     }
 

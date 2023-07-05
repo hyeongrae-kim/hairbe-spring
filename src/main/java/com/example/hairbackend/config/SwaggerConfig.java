@@ -31,6 +31,23 @@ public class SwaggerConfig {
                 .build();
     }
 
+    @Bean // swagger 문서 그룹화
+    public GroupedOpenApi reportApi() {
+        return GroupedOpenApi.builder()
+                .group("report-api")
+                .pathsToMatch("/report/**")
+                .build();
+    }
+
+    @Bean // swagger 문서 그룹화
+    public GroupedOpenApi hairApi() {
+        return GroupedOpenApi.builder()
+                .group("hair-api")
+                .pathsToMatch("/hairBook/**")
+                .build();
+    }
+
+
     @Bean // swagger 기본 정보
     public OpenAPI openAPI() {
         return new OpenAPI()

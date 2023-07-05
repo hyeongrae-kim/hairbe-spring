@@ -1,5 +1,6 @@
 package com.example.hairbackend.infrastructure.face.repository;
 
+import com.example.hairbackend.domain.common.exception.FileNotFoundException;
 import com.example.hairbackend.domain.face.entity.FaceImage;
 import com.example.hairbackend.domain.face.repository.FaceImageRepository;
 import lombok.RequiredArgsConstructor;
@@ -12,8 +13,8 @@ import java.util.Optional;
 public class FaceImageRepositoryAdapter implements FaceImageRepository {
     private final JpaFaceImageRepository jpaFaceImageRepository;
     @Override
-    public Optional<FaceImage> findByUserName(String username) {
-        return jpaFaceImageRepository.findByUserName(username);
+    public FaceImage findByUserName(String username) {
+        return jpaFaceImageRepository.findByUserName(username).orElseThrow(() -> new FileNotFoundException("파일을 찾지 못했습니다."));
     }
 
     @Override

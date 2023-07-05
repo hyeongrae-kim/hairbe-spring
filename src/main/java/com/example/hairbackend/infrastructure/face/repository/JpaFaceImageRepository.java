@@ -8,5 +8,4 @@ import java.util.Optional;
 public interface JpaFaceImageRepository extends JpaRepository<FaceImage,Long> {
     Optional<FaceImage> findByUserName(String username);
     boolean existsByUserName(String username);
-    FaceImage save(FaceImage faceImage);
 }

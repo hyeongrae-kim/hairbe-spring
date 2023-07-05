@@ -1,14 +1,14 @@
 package com.example.hairbackend.presentation.face.request;
 
-import lombok.Builder;
-import lombok.Data;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import com.example.hairbackend.domain.face.entity.JawShapeType;
+import lombok.*;
+import org.springframework.web.multipart.MultipartFile;
+
 @Getter
-@Data
+@Setter
 @NoArgsConstructor
 public class UserFaceFeatureRequest {
-    private String name;
-    private String cheekbone;
-    private String jawShape;
+    private MultipartFile file;
+    private String username;
+    private boolean cheekbone;
 }

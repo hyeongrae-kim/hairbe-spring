@@ -17,11 +17,11 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional(readOnly = true)
     public User findUserByName(String name) {
-        return userRepository.findByName(name).orElseThrow(() -> new UserNotFoundException("No host exists in this name"));
+        return userRepository.findByName(name);
     }
 
     @Override
-    public User register(User user) {
+    public User create(User user) {
         duplicatedName(user.getName());
         return userRepository.save(user);
     }

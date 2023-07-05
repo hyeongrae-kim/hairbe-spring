@@ -1,5 +1,6 @@
 package com.example.hairbackend.infrastructure.user.repository;
 
+import com.example.hairbackend.domain.common.exception.UserNotFoundException;
 import com.example.hairbackend.domain.user.entity.User;
 import com.example.hairbackend.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -13,8 +14,8 @@ import java.util.Optional;
 public class UserRepositoryAdapter implements UserRepository {
     private final JpaUserRepository jpaUserRepository;
     @Override
-    public Optional<User> findByName(String name) {
-        return jpaUserRepository.findByName(name);
+    public User findByName(String name) {
+        return jpaUserRepository.findByName(name).orElseThrow(() -> new UserNotFoundException("사용자를 찾을 수 없습니다."));
     }
 
     @Override
@@ -28,17 +29,7 @@ public class UserRepositoryAdapter implements UserRepository {
     }
 
     @Override
-    public Optional<User> findById(Long id) {
-        return jpaUserRepository.findById(id);
-    }
-
-    @Override
-    public void deleteAll() {
-        jpaUserRepository.deleteAll();
-    }
-
-    @Override
-    public List<User> findAll() {
-        return jpaUserRepository.findAll();
+    public User findById(Long id) {
+        return jpaUserRepository.findById(id).orElseThrow(() -> new UserNotFoundException("사용자를 찾을 수 없습니다."));
     }
 }

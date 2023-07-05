@@ -1,0 +1,58 @@
+package com.example.hairbackend.domain.face.entity;
+
+import com.example.hairbackend.domain.common.BaseEntity;
+import com.example.hairbackend.domain.user.entity.User;
+import lombok.AccessLevel;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+import javax.persistence.*;
+
+@Entity
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+public class FaceFeature extends BaseEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "face_features_id")
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user;
+
+    private String faceType;
+    private String faceHeightType;
+    private String faceHeightPart;
+    private String templeType;
+    private String eyesType;
+    private String philtrumType;
+    @Enumerated(EnumType.STRING)
+    private JawShapeType jawShape;
+    private Boolean cheekbone;
+    @Enumerated(EnumType.STRING)
+    private FaceShapeType faceShapeType;
+    @Enumerated(EnumType.STRING)
+    private FaceRatioType faceRatioType;
+
+    @Builder
+    public FaceFeature(String faceType, String faceHeightType, String faceHeightPart, String templeType, String eyesType, String philtrumType, JawShapeType jawShape, Boolean cheekbone){
+        this.faceType = faceType;
+        this.faceHeightType = faceHeightType;
+        this.faceHeightPart = faceHeightPart;
+        this.templeType = templeType;
+        this.eyesType = eyesType;
+        this.philtrumType = philtrumType;
+        this.jawShape = jawShape;
+        this.cheekbone = cheekbone;
+        this.faceShapeType = FaceShapeType.find(jawShape,cheekbone);
+        this.faceRatioType = faceRatioType.valueOf(faceHeightType);
+    }
+
+    public void updateJawAndCheekbone(JawShapeType jawShape, Boolean cheekbone){
+        this.jawShape = jawShape;
+        this.cheekbone = cheekbone;
+        this.faceShapeType = FaceShapeType.find(jawShape,cheekbone);
+    }
+}

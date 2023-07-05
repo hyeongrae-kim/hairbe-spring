@@ -1,0 +1,42 @@
+package com.example.hairbackend.presentation.common.exception;
+
+import com.example.hairbackend.domain.common.exception.*;
+import com.example.hairbackend.presentation.common.ApiResponse;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+@RestControllerAdvice
+public class ApiExceptionHandler {
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ExceptionHandler(DuplicateUserNameException.class)
+    public ApiResponse<Object> handler(DuplicateUserNameException e) {
+        return ApiResponse.fail("U001", e.getMessage());
+    }
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    @ExceptionHandler(UserNotFoundException.class)
+    public ApiResponse<Object> handler(UserNotFoundException e) {
+        return ApiResponse.fail("U002", e.getMessage());
+    }
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    @ExceptionHandler(FaceAnalysisNotFoundException.class)
+    public ApiResponse<Object> handler(FaceAnalysisNotFoundException e) {
+        return ApiResponse.fail("F001", e.getMessage());
+    }
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    @ExceptionHandler(FileNotFoundException.class)
+    public ApiResponse<Object> handler(FileNotFoundException e) {
+        return ApiResponse.fail("F002", e.getMessage());
+    }
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    @ExceptionHandler(ServerFileNotFoundException.class)
+    public ApiResponse<Object> handler(ServerFileNotFoundException e) {
+        return ApiResponse.fail("S001", e.getMessage());
+    }
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    @ExceptionHandler(PartReportNotFoundException.class)
+    public ApiResponse<Object> handler(PartReportNotFoundException e) {
+        return ApiResponse.fail("R001", e.getMessage());
+    }
+}

@@ -1,12 +1,12 @@
 package com.example.hairbackend.application.face;
 
 import com.example.hairbackend.domain.common.exception.DuplicateUserNameException;
-import com.example.hairbackend.domain.common.exception.FileNotFoundException;
+import com.example.hairbackend.domain.common.service.FileServerService;
 import com.example.hairbackend.domain.face.entity.FaceImage;
 import com.example.hairbackend.domain.face.repository.FaceImageRepository;
 import com.example.hairbackend.domain.face.service.FaceImageService;
-import com.example.hairbackend.domain.face.service.FileServerService;
 import com.example.hairbackend.domain.user.entity.User;
+import com.example.hairbackend.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,25 +20,29 @@ import java.util.UUID;
 public class FaceImageServiceImpl implements FaceImageService {
     private final FileServerService fileServerService;
     private final FaceImageRepository faceImageRepository;
+    private final UserRepository userRepository;
 
     @Override
-    public void createFaceImage(MultipartFile multipartFile, User user) throws IOException {
+    @Transactional
+    public FaceImage createFaceImage(MultipartFile multipartFile, String username) throws IOException {
+        User user = userRepository.findByName(username);
         String fileName = UUID.randomUUID() + multipartFile.getOriginalFilename();
+
         FaceImage faceImage = FaceImage.builder()
                 .serverFilename(fileName)
                 .originalFilename(multipartFile.getOriginalFilename())
                 .user(user)
                 .build();
 
-        faceImageRepository.save(faceImage);
+        FaceImage save_faceImage = faceImageRepository.save(faceImage);
         fileServerService.uploadFile(multipartFile, fileName);
+        return save_faceImage;
     }
 
     @Override
     public FaceImage getFaceImageFile(String username) throws Exception {
-        FaceImage faceImage = faceImageRepository.findByUserName(username).orElseThrow(() -> new FileNotFoundException("파일을 찾지 못했습니다."));
+        FaceImage faceImage = faceImageRepository.findByUserName(username);
 
-        // faceImage
         return faceImage;
     }
 

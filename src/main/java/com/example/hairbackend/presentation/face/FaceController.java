@@ -1,47 +1,40 @@
 package com.example.hairbackend.presentation.face;
 
-import com.example.hairbackend.domain.face.entity.FaceImage;
-import com.example.hairbackend.domain.face.service.FaceImageService;
-import com.example.hairbackend.application.FastApiRequestService;
-import com.example.hairbackend.domain.face.service.FileServerService;
-import com.example.hairbackend.domain.user.entity.User;
-import com.example.hairbackend.domain.user.service.UserService;
+import com.example.hairbackend.domain.face.entity.FaceAnalysis;
+import com.example.hairbackend.domain.face.entity.JawShapeType;
+import com.example.hairbackend.domain.face.service.FaceAnalysisService;
 import com.example.hairbackend.presentation.common.ApiResponse;
 import com.example.hairbackend.presentation.face.request.UserFaceFeatureRequest;
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.IOException;
-
 @Slf4j
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/face")
 public class FaceController {
-    private final FaceImageService faceImageService;
-    private final FileServerService fileServerService;
-    private final FastApiRequestService fastApiRequestService;
-    private final UserService userService;
+    private final FaceAnalysisService faceAnalysisService;
 
-    @PostMapping(value = "/image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ApiResponse uploadFaceImage(@RequestPart(value = "file", required = false ) MultipartFile faceImage,
-                                       @RequestPart(value = "userCode", required = false ) String username) throws IOException {
-        User user = userService.findUserByName(username);
-        faceImageService.createFaceImage(faceImage, user);
-        return ApiResponse.success(faceImage.getOriginalFilename());
+    @Operation(summary = "분석 사진 조회", description = "얼굴 분석 id로 사진 및 좌표값 조회")
+    @GetMapping(value = "/analysis/{faceAnalysisId}")
+    public ApiResponse getAnalysisFaceImage(@PathVariable Long faceAnalysisId) {
+        // 분석된 얼굴이미지, 좌표보기
+        FaceAnalysis faceAnalysis = faceAnalysisService.getAnalysisFace(faceAnalysisId);
+        faceAnalysis.getFaceImage();
+        return ApiResponse.success("");
     }
 
-
-    @PostMapping(value = "/analysis/report")
-    public ApiResponse analysisFaceImage(@RequestBody UserFaceFeatureRequest request) throws Exception {
-        FaceImage faceImage = faceImageService.getFaceImageFile(request.getName());
-        MultipartFile multipartFile = fileServerService.downloadFile(faceImage.getServerFilename());
-        return ApiResponse.success(
-                fastApiRequestService.requestFaceAnalysisToServer(multipartFile, request.getCheekbone(), request.getJawShape())
-        );
+    @Operation(summary = "얼굴 분석 API", description = "<<RequestPart 오류 수정해야함>> fastAPI로 얼굴분석 후 분석된 얼굴 이미지 반환")
+    @PostMapping(value = "/analysis", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ApiResponse analysisFaceImage(@RequestPart(value = "file") MultipartFile faceImage,
+                                    @RequestPart(value = "username") String username,
+                                    @RequestPart(value = "cheekbone" ) String cheekbone,
+                                    @RequestPart(value = "jawShape" ) String jawShape) throws Exception {
+        FaceAnalysis faceAnalysis = faceAnalysisService.analysisFace(faceImage, username, Boolean.parseBoolean(cheekbone), JawShapeType.valueOf(jawShape));
+        return ApiResponse.success(faceAnalysis);
     }
-
 }

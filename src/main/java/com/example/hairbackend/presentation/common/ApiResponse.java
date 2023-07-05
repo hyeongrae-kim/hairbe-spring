@@ -1,6 +1,7 @@
 package com.example.hairbackend.presentation.common;
 
 import lombok.Getter;
+import org.springframework.http.HttpStatus;
 
 @Getter
 public final class ApiResponse<T> {
