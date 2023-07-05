@@ -19,7 +19,13 @@ public class QFacePhiltrumReport extends EntityPathBase<FacePhiltrumReport> {
 
     public static final QFacePhiltrumReport facePhiltrumReport = new QFacePhiltrumReport("facePhiltrumReport");
 
+    public final StringPath description = createString("description");
+
     public final NumberPath<Long> id = createNumber("id", Long.class);
+
+    public final StringPath imgUrl = createString("imgUrl");
+
+    public final StringPath title = createString("title");
 
     public QFacePhiltrumReport(String variable) {
         super(FacePhiltrumReport.class, forVariable(variable));

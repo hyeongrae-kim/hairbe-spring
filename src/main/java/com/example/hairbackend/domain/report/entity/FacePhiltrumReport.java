@@ -14,4 +14,9 @@ public class FacePhiltrumReport {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "face_philtrum_report_id")
     private Long id;
+
+    private String imgUrl;
+
+    private String title;
+    private String description;
 }

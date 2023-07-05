@@ -63,34 +63,34 @@ public class DetailReport {
     // 6. 추천된 헤어들과 그 이유
     // 추천 스타일1 - 기장
     private HairStyle recommendedLength;
-    @OneToMany(mappedBy = "detail_report")
+    @OneToMany
     private List<DescriptionOfSelectedEffect> lengthDescription = new ArrayList<>();
 
     // 추천 스타일2 - 앞머리
     private HairStyle recommendedBang;
-    @OneToMany(mappedBy = "detail_report")
+    @OneToMany
     private List<DescriptionOfSelectedEffect> bangDescription = new ArrayList<>();
 
     // 추천 스타일3 - 레이어드
     // 레이어드와 펌은 각각 따로 추천하는 헤어를 결정하지만, 가지고 있는 내용이 적어 프론트에 둘이 묶어 전송한다.
     private HairStyle recommendedLayered;
-    @OneToMany(mappedBy = "detail_report")
+    @OneToMany
     private List<DescriptionOfSelectedEffect> layeredDescription = new ArrayList<>();
 
     // 추천 스타일4 - 펌
     private HairStyle recommendedPerm;
-    @OneToMany(mappedBy = "detail_report")
+    @OneToMany
     private List<DescriptionOfSelectedEffect> permDescription = new ArrayList<>();
 
     // 7. 피해야하는 헤어 (worst pick)와 이유들
     // 비추천 스타일1 - 가장 비추
     private HairStyle worstHairStyle;
-    @OneToMany(mappedBy = "detail_report")
+    @OneToMany
     private List<DescriptionOfSelectedEffect> worstDescription = new ArrayList<>();
 
     // 비추천 스타일2 - 두번째 비추
     private HairStyle secondWorstHairStyle;
-    @OneToMany(mappedBy = "detail_report")
+    @OneToMany
     private List<DescriptionOfSelectedEffect> secondWorstDescription = new ArrayList<>();
 
     @Builder
