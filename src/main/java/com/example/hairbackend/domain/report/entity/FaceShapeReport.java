@@ -11,20 +11,20 @@ import javax.persistence.*;
 @Entity
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class PartReport {
+public class FaceShapeReport {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "part_report_id")
+    @Column(name = "face_shape_report_id")
     private Long id;
-//    private Part part;
+
+
     @Enumerated(EnumType.STRING)
     private FaceShapeType faceShapeType;
     @Enumerated(EnumType.STRING)
     private FaceRatioType faceRatioType;
-    // 여러개의 이미지...
-//    private String imgUrl;
-    @OneToMany(mappedBy = "partReport",fetch = FetchType.LAZY)
-    private PartReportImage partReportImage;
+
+    private String imgUrl;
+
     private String title;
     private String description;
 }

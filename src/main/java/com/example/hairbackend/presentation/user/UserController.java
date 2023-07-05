@@ -24,4 +24,10 @@ public class UserController {
         return ApiResponse.success(userService.existsUserByName(name));
     }
 
+    @GetMapping("/collect")
+    public ApiResponse updatePhoneNumber(@RequestParam(value = "phoneNumber") String phoneNumber) {
+//        return ApiResponse.success(userService.existsUserByName(phoneNumber));
+        return ApiResponse.success(null);
+    }
+
 }

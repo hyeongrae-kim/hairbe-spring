@@ -27,25 +27,25 @@ public class DetailReport {
     private FaceAnalysis faceAnalysis;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "part_report_id")
-    private PartReport faceShapeReport;
+    @JoinColumn(name = "face_shape_report_id")
+    private FaceShapeReport faceShapeReport;
 
     // 상중하 분석
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "part_report_id")
-    private PartReport faceRatioReport;
+    @JoinColumn(name = "face_ratio_report_id")
+    private FaceRatioReport faceRatioReport;
 
     // 이목구비 분석
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "part_report_id")
-    private PartReport faceFeatureReport;
+    @JoinColumn(name = "face_feature_report_id")
+    private FaceFeatureReport faceFeatureReport;
 
 //    private Style
 
 
 
     @Builder
-    public DetailReport(User user, PartReport faceShapeReport, FaceAnalysis faceAnalysis){
+    public DetailReport(User user, FaceShapeReport faceShapeReport, FaceAnalysis faceAnalysis){
         this.user = user;
         this.faceShapeReport = faceShapeReport;
         this.faceAnalysis = faceAnalysis;

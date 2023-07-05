@@ -3,7 +3,7 @@ package com.example.hairbackend.application.report;
 import com.example.hairbackend.domain.face.entity.FaceAnalysis;
 import com.example.hairbackend.domain.face.repository.FaceAnalysisRepository;
 import com.example.hairbackend.domain.report.entity.DetailReport;
-import com.example.hairbackend.domain.report.entity.PartReport;
+import com.example.hairbackend.domain.report.entity.FaceShapeReport;
 import com.example.hairbackend.domain.report.repository.DetailReportRepository;
 import com.example.hairbackend.domain.report.repository.PartReportRepository;
 import com.example.hairbackend.domain.report.service.DetailReportService;
@@ -27,9 +27,9 @@ public class DetailReportServiceImpl implements DetailReportService {
         User user = userRepository.findByName(username);
         FaceAnalysis faceAnalysis = faceAnalysisRepository.findById(analysisFaceId);
 
-        PartReport partReport = partReportRepository.findByFaceRatioTypeAndFaceShapeType(faceAnalysis.getFaceFeature().getFaceRatioType(),faceAnalysis.getFaceFeature().getFaceShapeType());
+        FaceShapeReport faceShapeReport = partReportRepository.findByFaceRatioTypeAndFaceShapeType(faceAnalysis.getFaceFeature().getFaceRatioType(),faceAnalysis.getFaceFeature().getFaceShapeType());
         return detailReportRepository.save(DetailReport.builder()
-                        .faceShapeReport(partReport)
+                        .faceShapeReport(faceShapeReport)
                         .faceAnalysis(faceAnalysis)
                         .user(user)
                         .build());

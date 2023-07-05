@@ -31,11 +31,7 @@ public class User extends BaseEntity {
     @JsonIgnore
     private Role authorities;
 
-//    @OneToMany(mappedBy = "user")
-//    private List<FaceImage> faceImages = new ArrayList<>();
-//
-//    @OneToMany(mappedBy = "user")
-//    private List<FaceRatio> faceRatios = new ArrayList<>();
+    private String phoneNumber;
 
     @OneToMany(mappedBy = "user")
     private List<DetailReport> detailReports = new ArrayList<>();

@@ -1,6 +1,6 @@
 package com.example.hairbackend.presentation.report.response;
 
-import com.example.hairbackend.domain.report.entity.PartReport;
+import com.example.hairbackend.domain.report.entity.FaceShapeReport;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -12,11 +12,11 @@ public class PartReportResponse {
     private String imgUrl;
     private String title;
     private String description;
-    public static PartReportResponse fromEntity(PartReport partReport){
+    public static PartReportResponse fromEntity(FaceShapeReport faceShapeReport){
         return PartReportResponse.builder()
-                .imgUrl(partReport.getImgUrl())
-                .title(partReport.getTitle())
-                .description(partReport.getDescription())
+                .imgUrl(faceShapeReport.getImgUrl())
+                .title(faceShapeReport.getTitle())
+                .description(faceShapeReport.getDescription())
                 .build();
     }
 }

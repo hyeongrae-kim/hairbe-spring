@@ -24,7 +24,11 @@ public class QDetailReport extends EntityPathBase<DetailReport> {
 
     public final com.example.hairbackend.domain.face.entity.QFaceAnalysis faceAnalysis;
 
-    public final QPartReport faceShapeReport;
+    public final QFaceFeatureReport faceFeatureReport;
+
+    public final QFaceRatioReport faceRatioReport;
+
+    public final QFaceShapeReport faceShapeReport;
 
     public final NumberPath<Long> id = createNumber("id", Long.class);
 
@@ -49,7 +53,9 @@ public class QDetailReport extends EntityPathBase<DetailReport> {
     public QDetailReport(Class<? extends DetailReport> type, PathMetadata metadata, PathInits inits) {
         super(type, metadata, inits);
         this.faceAnalysis = inits.isInitialized("faceAnalysis") ? new com.example.hairbackend.domain.face.entity.QFaceAnalysis(forProperty("faceAnalysis"), inits.get("faceAnalysis")) : null;
-        this.faceShapeReport = inits.isInitialized("faceShapeReport") ? new QPartReport(forProperty("faceShapeReport")) : null;
+        this.faceFeatureReport = inits.isInitialized("faceFeatureReport") ? new QFaceFeatureReport(forProperty("faceFeatureReport")) : null;
+        this.faceRatioReport = inits.isInitialized("faceRatioReport") ? new QFaceRatioReport(forProperty("faceRatioReport")) : null;
+        this.faceShapeReport = inits.isInitialized("faceShapeReport") ? new QFaceShapeReport(forProperty("faceShapeReport")) : null;
         this.user = inits.isInitialized("user") ? new com.example.hairbackend.domain.user.entity.QUser(forProperty("user")) : null;
     }
 

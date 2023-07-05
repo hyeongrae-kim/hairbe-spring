@@ -10,14 +10,14 @@ import com.querydsl.core.types.Path;
 
 
 /**
- * QPartReport is a Querydsl query type for PartReport
+ * QFaceShapeReport is a Querydsl query type for FaceShapeReport
  */
 @Generated("com.querydsl.codegen.DefaultEntitySerializer")
-public class QPartReport extends EntityPathBase<PartReport> {
+public class QFaceShapeReport extends EntityPathBase<FaceShapeReport> {
 
-    private static final long serialVersionUID = 1320396245L;
+    private static final long serialVersionUID = 977880970L;
 
-    public static final QPartReport partReport = new QPartReport("partReport");
+    public static final QFaceShapeReport faceShapeReport = new QFaceShapeReport("faceShapeReport");
 
     public final StringPath description = createString("description");
 
@@ -29,20 +29,18 @@ public class QPartReport extends EntityPathBase<PartReport> {
 
     public final StringPath imgUrl = createString("imgUrl");
 
-    public final EnumPath<Part> part = createEnum("part", Part.class);
-
     public final StringPath title = createString("title");
 
-    public QPartReport(String variable) {
-        super(PartReport.class, forVariable(variable));
+    public QFaceShapeReport(String variable) {
+        super(FaceShapeReport.class, forVariable(variable));
     }
 
-    public QPartReport(Path<? extends PartReport> path) {
+    public QFaceShapeReport(Path<? extends FaceShapeReport> path) {
         super(path.getType(), path.getMetadata());
     }
 
-    public QPartReport(PathMetadata metadata) {
-        super(PartReport.class, metadata);
+    public QFaceShapeReport(PathMetadata metadata) {
+        super(FaceShapeReport.class, metadata);
     }
 
 }

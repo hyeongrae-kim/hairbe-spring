@@ -3,13 +3,12 @@ package com.example.hairbackend.presentation.report;
 import com.example.hairbackend.domain.report.entity.DetailReport;
 import com.example.hairbackend.domain.face.entity.FaceRatioType;
 import com.example.hairbackend.domain.face.entity.FaceShapeType;
-import com.example.hairbackend.domain.report.entity.PartReport;
+import com.example.hairbackend.domain.report.entity.FaceShapeReport;
 import com.example.hairbackend.domain.report.service.DetailReportService;
 import com.example.hairbackend.domain.report.service.PartReportService;
 import com.example.hairbackend.presentation.common.ApiResponse;
 import com.example.hairbackend.presentation.report.request.CreateDetailReportRequest;
 import com.example.hairbackend.presentation.report.response.DetailReportListResponse;
-import com.example.hairbackend.presentation.report.response.DetailReportResponse;
 import com.example.hairbackend.presentation.report.response.PartReportResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
@@ -27,10 +26,10 @@ public class ReportController {
 
     @Operation(summary = "요약보고서 조회", description = "공유용 요약보고서 조회")
     @GetMapping("/part")
-    public ApiResponse getPartReport(@RequestParam(value = "faceRatioType") FaceRatioType faceRatioType,
+    public ApiResponse getFaceShapeReport(@RequestParam(value = "faceRatioType") FaceRatioType faceRatioType,
                                        @RequestParam(value = "faceShapeType") FaceShapeType faceShapeType){
-        PartReport partReport = partReportService.getPartReport(faceRatioType,faceShapeType);
-        return ApiResponse.success(PartReportResponse.fromEntity(partReport));
+        FaceShapeReport faceShapeReport = partReportService.getPartReport(faceRatioType,faceShapeType);
+        return ApiResponse.success(PartReportResponse.fromEntity(faceShapeReport));
     }
 
     @Operation(summary = "상세보고서 생성", description = "얼굴 분석결과를 받아와 상세 보고서 작성")
