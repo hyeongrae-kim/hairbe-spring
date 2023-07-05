@@ -4,14 +4,14 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 
 import java.util.Arrays;
 
-public enum FaceRatioType {
+public enum FaceLengthType {
     LONG("긴형"),
     NORMAL("보통"),
     SHORT("짧은형");
 
     private final String name;
 
-    FaceRatioType(String name) {
+    FaceLengthType(String name) {
         this.name = name;
     }
 
@@ -20,8 +20,8 @@ public enum FaceRatioType {
     }
 
     @JsonCreator
-    public static FaceRatioType fromValue(String value) {
-        return Arrays.stream(FaceRatioType.values())
+    public static FaceLengthType fromValue(String value) {
+        return Arrays.stream(FaceLengthType.values())
                 .filter(type -> type.toString().equals(value))
                 .findAny()
                 .orElseThrow(() -> new IllegalArgumentException("존재하지않는 얼굴비율타입입니다."));

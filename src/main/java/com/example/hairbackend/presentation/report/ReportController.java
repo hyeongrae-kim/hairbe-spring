@@ -1,7 +1,7 @@
 package com.example.hairbackend.presentation.report;
 
+import com.example.hairbackend.domain.face.entity.FaceLengthType;
 import com.example.hairbackend.domain.report.entity.DetailReport;
-import com.example.hairbackend.domain.face.entity.FaceRatioType;
 import com.example.hairbackend.domain.face.entity.FaceShapeType;
 import com.example.hairbackend.domain.report.entity.FaceShapeReport;
 import com.example.hairbackend.domain.report.service.DetailReportService;
@@ -26,12 +26,17 @@ public class ReportController {
 
     @Operation(summary = "요약보고서 조회", description = "공유용 요약보고서 조회")
     @GetMapping("/part")
-    public ApiResponse getFaceShapeReport(@RequestParam(value = "faceRatioType") FaceRatioType faceRatioType,
+    public ApiResponse getFaceShapeReport(@RequestParam(value = "faceLengthType") FaceLengthType faceLengthType,
                                        @RequestParam(value = "faceShapeType") FaceShapeType faceShapeType){
-        FaceShapeReport faceShapeReport = partReportService.getPartReport(faceRatioType,faceShapeType);
+        FaceShapeReport faceShapeReport = partReportService.getPartReport(faceLengthType,faceShapeType);
         return ApiResponse.success(PartReportResponse.fromEntity(faceShapeReport));
     }
 
+    /**
+     * @// TODO: 2023/07/05 DetailReport(entity)로 반환 못하고, 저장되어있는 값에 이미지 url 붙여서 반환해야하므로 dto로 감싸서 보내야함.
+     * @param request
+     * @return
+     */
     @Operation(summary = "상세보고서 생성", description = "얼굴 분석결과를 받아와 상세 보고서 작성")
     @PostMapping("/create")
     public ApiResponse createDetailReport(@RequestBody CreateDetailReportRequest request){

@@ -1,6 +1,6 @@
 package com.example.hairbackend.domain.report.entity;
 
-import com.example.hairbackend.domain.face.entity.FaceRatioType;
+import com.example.hairbackend.domain.face.entity.FaceLengthType;
 import com.example.hairbackend.domain.face.entity.FaceShapeType;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -17,11 +17,10 @@ public class FaceShapeReport {
     @Column(name = "face_shape_report_id")
     private Long id;
 
-
     @Enumerated(EnumType.STRING)
     private FaceShapeType faceShapeType;
     @Enumerated(EnumType.STRING)
-    private FaceRatioType faceRatioType;
+    private FaceLengthType faceLengthType;
 
     private String imgUrl;
 

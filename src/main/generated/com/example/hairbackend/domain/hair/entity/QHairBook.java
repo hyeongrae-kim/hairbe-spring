@@ -19,9 +19,7 @@ public class QHairBook extends EntityPathBase<HairBook> {
 
     public static final QHairBook hairBook = new QHairBook("hairBook");
 
-    public final EnumPath<com.example.hairbackend.domain.hair.entity.Enum.Bang> bangType = createEnum("bangType", com.example.hairbackend.domain.hair.entity.Enum.Bang.class);
-
-    public final EnumPath<com.example.hairbackend.domain.hair.entity.Enum.Cut> cutType = createEnum("cutType", com.example.hairbackend.domain.hair.entity.Enum.Cut.class);
+    public final EnumPath<com.example.hairbackend.domain.hair.entity.Enum.HairStyle> bangType = createEnum("bangType", com.example.hairbackend.domain.hair.entity.Enum.HairStyle.class);
 
     public final StringPath description = createString("description");
 
@@ -29,9 +27,11 @@ public class QHairBook extends EntityPathBase<HairBook> {
 
     public final StringPath img_url = createString("img_url");
 
-    public final EnumPath<com.example.hairbackend.domain.hair.entity.Enum.HairLength> lengthType = createEnum("lengthType", com.example.hairbackend.domain.hair.entity.Enum.HairLength.class);
+    public final EnumPath<com.example.hairbackend.domain.hair.entity.Enum.HairStyle> layeredType = createEnum("layeredType", com.example.hairbackend.domain.hair.entity.Enum.HairStyle.class);
 
-    public final EnumPath<com.example.hairbackend.domain.hair.entity.Enum.Perm> permType = createEnum("permType", com.example.hairbackend.domain.hair.entity.Enum.Perm.class);
+    public final EnumPath<com.example.hairbackend.domain.hair.entity.Enum.HairStyle> lengthType = createEnum("lengthType", com.example.hairbackend.domain.hair.entity.Enum.HairStyle.class);
+
+    public final EnumPath<com.example.hairbackend.domain.hair.entity.Enum.HairStyle> permType = createEnum("permType", com.example.hairbackend.domain.hair.entity.Enum.HairStyle.class);
 
     public final StringPath title = createString("title");
 

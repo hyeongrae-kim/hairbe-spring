@@ -35,7 +35,7 @@ public class QFaceFeature extends EntityPathBase<FaceFeature> {
 
     public final StringPath faceHeightType = createString("faceHeightType");
 
-    public final EnumPath<FaceRatioType> faceRatioType = createEnum("faceRatioType", FaceRatioType.class);
+    public final EnumPath<FaceLengthType> faceLengthType = createEnum("faceLengthType", FaceLengthType.class);
 
     public final EnumPath<FaceShapeType> faceShapeType = createEnum("faceShapeType", FaceShapeType.class);
 

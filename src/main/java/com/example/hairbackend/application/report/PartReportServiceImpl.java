@@ -1,6 +1,6 @@
 package com.example.hairbackend.application.report;
 
-import com.example.hairbackend.domain.face.entity.FaceRatioType;
+import com.example.hairbackend.domain.face.entity.FaceLengthType;
 import com.example.hairbackend.domain.face.entity.FaceShapeType;
 import com.example.hairbackend.domain.report.entity.FaceShapeReport;
 import com.example.hairbackend.domain.report.repository.PartReportRepository;
@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 public class PartReportServiceImpl implements PartReportService {
     private final PartReportRepository partReportRepository;
     @Override
-    public FaceShapeReport getPartReport(FaceRatioType faceRatioType, FaceShapeType faceShapeType) {
-        return partReportRepository.findByFaceRatioTypeAndFaceShapeType(faceRatioType,faceShapeType);
+    public FaceShapeReport getPartReport(FaceLengthType faceLengthType, FaceShapeType faceShapeType) {
+        return partReportRepository.findByFaceRatioTypeAndFaceShapeType(faceLengthType,faceShapeType);
     }
 }

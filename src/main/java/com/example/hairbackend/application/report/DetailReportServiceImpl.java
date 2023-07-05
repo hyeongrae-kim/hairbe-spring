@@ -24,10 +24,11 @@ public class DetailReportServiceImpl implements DetailReportService {
 
     @Override
     public DetailReport create(String username,Long analysisFaceId) {
+        // 사용자 얼굴 분석 정보 활용해서 결과보고서 생성 및 저장, 반환
         User user = userRepository.findByName(username);
         FaceAnalysis faceAnalysis = faceAnalysisRepository.findById(analysisFaceId);
 
-        FaceShapeReport faceShapeReport = partReportRepository.findByFaceRatioTypeAndFaceShapeType(faceAnalysis.getFaceFeature().getFaceRatioType(),faceAnalysis.getFaceFeature().getFaceShapeType());
+        FaceShapeReport faceShapeReport = partReportRepository.findByFaceRatioTypeAndFaceShapeType(faceAnalysis.getFaceFeature().getFaceLengthType(),faceAnalysis.getFaceFeature().getFaceShapeType());
         return detailReportRepository.save(DetailReport.builder()
                         .faceShapeReport(faceShapeReport)
                         .faceAnalysis(faceAnalysis)
@@ -37,6 +38,7 @@ public class DetailReportServiceImpl implements DetailReportService {
 
     @Override
     public List<DetailReport> getDetailReportList(String username) {
+        // 사용자 정보로 생성되었던 결과보고서 조회 및 반환
         return detailReportRepository.findByUserName(username);
     }
 }

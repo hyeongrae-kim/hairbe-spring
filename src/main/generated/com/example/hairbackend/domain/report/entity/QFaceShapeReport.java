@@ -21,7 +21,7 @@ public class QFaceShapeReport extends EntityPathBase<FaceShapeReport> {
 
     public final StringPath description = createString("description");
 
-    public final EnumPath<com.example.hairbackend.domain.face.entity.FaceRatioType> faceRatioType = createEnum("faceRatioType", com.example.hairbackend.domain.face.entity.FaceRatioType.class);
+    public final EnumPath<com.example.hairbackend.domain.face.entity.FaceLengthType> faceLengthType = createEnum("faceLengthType", com.example.hairbackend.domain.face.entity.FaceLengthType.class);
 
     public final EnumPath<com.example.hairbackend.domain.face.entity.FaceShapeType> faceShapeType = createEnum("faceShapeType", com.example.hairbackend.domain.face.entity.FaceShapeType.class);
 
