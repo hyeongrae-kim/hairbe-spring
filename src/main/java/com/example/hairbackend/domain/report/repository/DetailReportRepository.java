@@ -1,6 +1,6 @@
 package com.example.hairbackend.domain.report.repository;
 
-import com.example.hairbackend.domain.report.entity.DetailReport;
+import com.example.hairbackend.domain.report.dto.DetailReport;
 
 import java.util.List;
 

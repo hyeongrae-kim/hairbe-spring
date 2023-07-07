@@ -1,7 +1,7 @@
 package com.example.hairbackend.presentation.report;
 
 import com.example.hairbackend.domain.face.entity.FaceLengthType;
-import com.example.hairbackend.domain.report.entity.DetailReport;
+import com.example.hairbackend.domain.report.dto.DetailReport;
 import com.example.hairbackend.domain.face.entity.FaceShapeType;
 import com.example.hairbackend.domain.report.entity.FaceShapeReport;
 import com.example.hairbackend.domain.report.service.DetailReportService;

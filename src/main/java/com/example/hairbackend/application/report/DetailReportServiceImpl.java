@@ -1,8 +1,9 @@
 package com.example.hairbackend.application.report;
 
 import com.example.hairbackend.domain.face.entity.FaceAnalysis;
+import com.example.hairbackend.domain.face.entity.ProcessedFaceValue;
 import com.example.hairbackend.domain.face.repository.FaceAnalysisRepository;
-import com.example.hairbackend.domain.report.entity.DetailReport;
+import com.example.hairbackend.domain.report.dto.DetailReport;
 import com.example.hairbackend.domain.report.entity.FaceShapeReport;
 import com.example.hairbackend.domain.report.repository.DetailReportRepository;
 import com.example.hairbackend.domain.report.repository.PartReportRepository;
@@ -23,10 +24,14 @@ public class DetailReportServiceImpl implements DetailReportService {
     private final UserRepository userRepository;
 
     @Override
-    public DetailReport create(String username,Long analysisFaceId) {
-        // 사용자 얼굴 분석 정보 활용해서 결과보고서 생성 및 저장, 반환
+    public DetailReport create(String username, Long analysisFaceId) {
         User user = userRepository.findByName(username);
         FaceAnalysis faceAnalysis = faceAnalysisRepository.findById(analysisFaceId);
+
+        // faceAnalysis로 사용자 얼굴값 계산 / 저장
+        Long processedFaceValueId = processFaceAnalysisAndSave(user, faceAnalysis);
+        // id -> value를 전달해주는 함수?
+
 
         FaceShapeReport faceShapeReport = partReportRepository.findByFaceRatioTypeAndFaceShapeType(faceAnalysis.getFaceFeature().getFaceLengthType(),faceAnalysis.getFaceFeature().getFaceShapeType());
         return detailReportRepository.save(DetailReport.builder()
@@ -34,6 +39,25 @@ public class DetailReportServiceImpl implements DetailReportService {
                         .faceAnalysis(faceAnalysis)
                         .user(user)
                         .build());
+    }
+
+    // ProcessedFaceValue
+    private Long processFaceAnalysisAndSave(User user, FaceAnalysis faceAnalysis){
+
+    }
+    private ProcessedFaceValue processFaceAnalysis(FaceAnalysis faceAnalysis){
+
+    }
+
+    @Override
+    private DetailReport createReportWithProcessedValueId(Long processedFaceValueId){
+
+    }
+
+    @Override
+    private ProcessedFaceValue getProcessedFaceValue(Long processedFaceValueId){
+        Long id;
+        return id;
     }
 
     @Override

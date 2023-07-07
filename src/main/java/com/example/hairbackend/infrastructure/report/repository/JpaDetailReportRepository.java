@@ -1,6 +1,6 @@
 package com.example.hairbackend.infrastructure.report.repository;
 
-import com.example.hairbackend.domain.report.entity.DetailReport;
+import com.example.hairbackend.domain.report.dto.DetailReport;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

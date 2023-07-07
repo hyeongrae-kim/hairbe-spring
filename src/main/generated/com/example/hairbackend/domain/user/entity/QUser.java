@@ -2,6 +2,7 @@ package com.example.hairbackend.domain.user.entity;
 
 import static com.querydsl.core.types.PathMetadataFactory.*;
 
+import com.example.hairbackend.domain.report.dto.DetailReport;
 import com.querydsl.core.types.dsl.*;
 
 import com.querydsl.core.types.PathMetadata;
@@ -27,7 +28,7 @@ public class QUser extends EntityPathBase<User> {
     //inherited
     public final DateTimePath<java.time.LocalDateTime> createdDate = _super.createdDate;
 
-    public final ListPath<com.example.hairbackend.domain.report.entity.DetailReport, com.example.hairbackend.domain.report.entity.QDetailReport> detailReports = this.<com.example.hairbackend.domain.report.entity.DetailReport, com.example.hairbackend.domain.report.entity.QDetailReport>createList("detailReports", com.example.hairbackend.domain.report.entity.DetailReport.class, com.example.hairbackend.domain.report.entity.QDetailReport.class, PathInits.DIRECT2);
+    public final ListPath<DetailReport, com.example.hairbackend.domain.report.entity.QDetailReport> detailReports = this.<DetailReport, com.example.hairbackend.domain.report.entity.QDetailReport>createList("detailReports", DetailReport.class, com.example.hairbackend.domain.report.entity.QDetailReport.class, PathInits.DIRECT2);
 
     public final NumberPath<Long> id = createNumber("id", Long.class);
 

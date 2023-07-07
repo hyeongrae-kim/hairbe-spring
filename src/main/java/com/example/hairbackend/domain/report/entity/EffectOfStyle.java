@@ -28,34 +28,34 @@ public class EffectOfStyle {
       */
 
     // 얼굴형
-    private float roundFaceShape;
-    private float eggFaceShape;
+    private Float roundFaceShape;
+    private Float eggFaceShape;
 
     // 이목구비 크기
-    private float featureSmall;
-    private float featureNotSmall;
-    private float featureBig;
+    private Float featureSmall;
+    private Float featureNotSmall;
+    private Float featureBig;
 
     // 옆광대
-    private float sideCheekBone;
+    private Float sideCheekBone;
     // 옆턱
-    private float sideJaw;
+    private Float sideJaw;
     // 얼굴 가로 대비 세로 비율
-    private float longFace;
-    private float shortFace;
+    private Float longFace;
+    private Float shortFace;
 
     // 상중하안부 길이
-    private float longUpperFace;
-    private float longMidFace;
-    private float longLowerFace;
-    private float shortUpperFace;
-    private float shortMidFace;
-    private float shortLowerFace;
-    private float appropriateRatio;
+    private Float longUpperFace;
+    private Float longMidFace;
+    private Float longLowerFace;
+    private Float shortUpperFace;
+    private Float shortMidFace;
+    private Float shortLowerFace;
+    private Float appropriateRatio;
 
     // 인중 긴지
-    private float isPhiltrumLong;
+    private Float isPhiltrumLong;
     // 관자놀이 여백 긴지
-    private float isTempleLong;
+    private Float isTempleLong;
 
 }

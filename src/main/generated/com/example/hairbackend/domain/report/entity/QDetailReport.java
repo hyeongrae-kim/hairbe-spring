@@ -2,6 +2,7 @@ package com.example.hairbackend.domain.report.entity;
 
 import static com.querydsl.core.types.PathMetadataFactory.*;
 
+import com.example.hairbackend.domain.report.dto.DetailReport;
 import com.querydsl.core.types.dsl.*;
 
 import com.querydsl.core.types.PathMetadata;

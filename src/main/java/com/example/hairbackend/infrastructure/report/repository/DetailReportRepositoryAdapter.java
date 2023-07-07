@@ -1,6 +1,6 @@
 package com.example.hairbackend.infrastructure.report.repository;
 
-import com.example.hairbackend.domain.report.entity.DetailReport;
+import com.example.hairbackend.domain.report.dto.DetailReport;
 import com.example.hairbackend.domain.report.repository.DetailReportRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
