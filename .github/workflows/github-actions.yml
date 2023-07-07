@@ -67,6 +67,7 @@ jobs:
                 docker rm -f $(docker ps -q -a)
                 docker pull ${{ env.DOCKER_IMAGE_DEV }}
                 nohup docker run \
+                -m 512m --memory-reservation=256m \
                 -p 8080:8080 \
                 ${{ env.DOCKER_IMAGE_DEV }} \
                 > nohup.out 2>&1 &
