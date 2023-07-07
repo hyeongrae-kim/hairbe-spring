@@ -5,7 +5,7 @@ on:
     branches: [ "dev" ]
 
 env:
-  DOCKER_IMAGE_DEV: ghcr.io/owner-of-anam-tower/hair-backend/dev
+  DOCKER_IMAGE_DEV: ghcr.io/${{ github.actor }}/hair-backend/dev
   DOCKER_IMAGE_PROD: ghcr.io/${{ github.actor }}/hair-backend/prod
 
 permissions:
