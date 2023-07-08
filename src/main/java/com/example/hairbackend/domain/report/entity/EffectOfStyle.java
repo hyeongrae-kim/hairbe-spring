@@ -2,6 +2,7 @@ package com.example.hairbackend.domain.report.entity;
 
 
 import com.example.hairbackend.domain.hair.entity.Enum.HairStyle;
+import com.example.hairbackend.domain.hair.entity.Enum.SentimentType;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -15,11 +16,15 @@ public class EffectOfStyle {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "description_of_selected_effect_id")
+    @Column(name = "description_of_effect_of_style_id")
     private Long id;
 
     private String name;
+    private String effectDescription;
     private HairStyle hairStyle;
+    private String validOn; // "긴머리", " 단발" 현재 가능
+    @Enumerated
+    private SentimentType sentimentType;
 
     /**
      * TODO : 1. jpa insert 될 때 default 값을 1로 지정하는 것이 바람직해보인다.
@@ -29,7 +34,7 @@ public class EffectOfStyle {
 
     // 얼굴형
     private Float roundFaceShape;
-    private Float eggFaceShape;
+    private Float ovalFaceShape;
 
     // 이목구비 크기
     private Float featureSmall;
@@ -56,6 +61,6 @@ public class EffectOfStyle {
     // 인중 긴지
     private Float isPhiltrumLong;
     // 관자놀이 여백 긴지
-    private Float isTempleLong;
+    private Float isTempleWide;
 
 }

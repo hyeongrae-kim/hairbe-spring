@@ -1,4 +1,4 @@
-package com.example.hairbackend.domain.face.entity;
+package com.example.hairbackend.domain.face.entity.Enum;
 
 public enum JawShapeType {
     SQUARE("사각형"),

@@ -33,16 +33,12 @@ public class FaceAnalysis {
     @OneToOne
     @JoinColumn(name = "face_feature_id")
     private FaceFeature faceFeature;
-    @OneToOne
-    @JoinColumn(name = "detail_report_id")
-    private DetailReport detailReport;
 
     @Builder
-    public FaceAnalysis(FaceImage faceImage, FaceRatio faceRatio, FacePoint facePoint, FaceFeature faceFeature, DetailReport detailReport,User user){
+    public FaceAnalysis(FaceImage faceImage, FaceRatio faceRatio, FacePoint facePoint, FaceFeature faceFeature, User user){
         this.faceImage = faceImage;
         this.faceRatio = faceRatio;
         this.facePoint = facePoint;
-        this.detailReport = detailReport;
         this.faceFeature = faceFeature;
         this.user = user;
     }

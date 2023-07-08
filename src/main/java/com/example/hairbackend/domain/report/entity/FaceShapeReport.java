@@ -1,7 +1,7 @@
 package com.example.hairbackend.domain.report.entity;
 
-import com.example.hairbackend.domain.face.entity.FaceLengthType;
-import com.example.hairbackend.domain.face.entity.FaceShapeType;
+import com.example.hairbackend.domain.face.entity.Enum.FaceLengthType;
+import com.example.hairbackend.domain.face.entity.Enum.FaceShapeType;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -24,6 +24,7 @@ public class FaceShapeReport {
 
     private String imgUrl;
 
-    private String title;
+    private String prefix;
+    private String name;
     private String description;
 }

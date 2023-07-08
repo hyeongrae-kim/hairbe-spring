@@ -2,8 +2,8 @@ package com.example.hairbackend.domain.hair.entity.Enum;
 
 public enum SentimentType {
     POSITIVE("긍정"),
-    NEGATIVE("부정"),
-    NEUTRAL("중립");
+    //    NEUTRAL("중립"),
+    NEGATIVE("부정");
 
     private final String name;
 

@@ -3,6 +3,7 @@ package com.example.hairbackend.application.face;
 import com.example.hairbackend.application.FastApiRequestService;
 import com.example.hairbackend.application.face.dto.FaceImageAnalysisDto;
 import com.example.hairbackend.domain.face.entity.*;
+import com.example.hairbackend.domain.face.entity.Enum.JawShapeType;
 import com.example.hairbackend.domain.face.repository.FaceAnalysisRepository;
 import com.example.hairbackend.domain.face.repository.FaceFeatureRepository;
 import com.example.hairbackend.domain.face.service.FaceAnalysisService;

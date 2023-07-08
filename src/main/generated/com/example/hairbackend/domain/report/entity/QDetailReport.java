@@ -23,7 +23,7 @@ public class QDetailReport extends EntityPathBase<DetailReport> {
 
     public static final QDetailReport detailReport = new QDetailReport("detailReport");
 
-    public final ListPath<DescriptionOfSelectedEffect, QDescriptionOfSelectedEffect> bangDescription = this.<DescriptionOfSelectedEffect, QDescriptionOfSelectedEffect>createList("bangDescription", DescriptionOfSelectedEffect.class, QDescriptionOfSelectedEffect.class, PathInits.DIRECT2);
+    public final ListPath<DescriptionOfEachEffect, QDescriptionOfSelectedEffect> bangDescription = this.<DescriptionOfEachEffect, QDescriptionOfSelectedEffect>createList("bangDescription", DescriptionOfEachEffect.class, QDescriptionOfSelectedEffect.class, PathInits.DIRECT2);
 
     public final com.example.hairbackend.domain.face.entity.QFaceAnalysis faceAnalysis;
 
@@ -39,11 +39,11 @@ public class QDetailReport extends EntityPathBase<DetailReport> {
 
     public final NumberPath<Long> id = createNumber("id", Long.class);
 
-    public final ListPath<DescriptionOfSelectedEffect, QDescriptionOfSelectedEffect> layeredDescription = this.<DescriptionOfSelectedEffect, QDescriptionOfSelectedEffect>createList("layeredDescription", DescriptionOfSelectedEffect.class, QDescriptionOfSelectedEffect.class, PathInits.DIRECT2);
+    public final ListPath<DescriptionOfEachEffect, QDescriptionOfSelectedEffect> layeredDescription = this.<DescriptionOfEachEffect, QDescriptionOfSelectedEffect>createList("layeredDescription", DescriptionOfEachEffect.class, QDescriptionOfSelectedEffect.class, PathInits.DIRECT2);
 
-    public final ListPath<DescriptionOfSelectedEffect, QDescriptionOfSelectedEffect> lengthDescription = this.<DescriptionOfSelectedEffect, QDescriptionOfSelectedEffect>createList("lengthDescription", DescriptionOfSelectedEffect.class, QDescriptionOfSelectedEffect.class, PathInits.DIRECT2);
+    public final ListPath<DescriptionOfEachEffect, QDescriptionOfSelectedEffect> lengthDescription = this.<DescriptionOfEachEffect, QDescriptionOfSelectedEffect>createList("lengthDescription", DescriptionOfEachEffect.class, QDescriptionOfSelectedEffect.class, PathInits.DIRECT2);
 
-    public final ListPath<DescriptionOfSelectedEffect, QDescriptionOfSelectedEffect> permDescription = this.<DescriptionOfSelectedEffect, QDescriptionOfSelectedEffect>createList("permDescription", DescriptionOfSelectedEffect.class, QDescriptionOfSelectedEffect.class, PathInits.DIRECT2);
+    public final ListPath<DescriptionOfEachEffect, QDescriptionOfSelectedEffect> permDescription = this.<DescriptionOfEachEffect, QDescriptionOfSelectedEffect>createList("permDescription", DescriptionOfEachEffect.class, QDescriptionOfSelectedEffect.class, PathInits.DIRECT2);
 
     public final EnumPath<com.example.hairbackend.domain.hair.entity.Enum.HairStyle> recommendedBang = createEnum("recommendedBang", com.example.hairbackend.domain.hair.entity.Enum.HairStyle.class);
 
@@ -53,13 +53,13 @@ public class QDetailReport extends EntityPathBase<DetailReport> {
 
     public final EnumPath<com.example.hairbackend.domain.hair.entity.Enum.HairStyle> recommendedPerm = createEnum("recommendedPerm", com.example.hairbackend.domain.hair.entity.Enum.HairStyle.class);
 
-    public final ListPath<DescriptionOfSelectedEffect, QDescriptionOfSelectedEffect> secondWorstDescription = this.<DescriptionOfSelectedEffect, QDescriptionOfSelectedEffect>createList("secondWorstDescription", DescriptionOfSelectedEffect.class, QDescriptionOfSelectedEffect.class, PathInits.DIRECT2);
+    public final ListPath<DescriptionOfEachEffect, QDescriptionOfSelectedEffect> secondWorstDescription = this.<DescriptionOfEachEffect, QDescriptionOfSelectedEffect>createList("secondWorstDescription", DescriptionOfEachEffect.class, QDescriptionOfSelectedEffect.class, PathInits.DIRECT2);
 
     public final EnumPath<com.example.hairbackend.domain.hair.entity.Enum.HairStyle> secondWorstHairStyle = createEnum("secondWorstHairStyle", com.example.hairbackend.domain.hair.entity.Enum.HairStyle.class);
 
     public final com.example.hairbackend.domain.user.entity.QUser user;
 
-    public final ListPath<DescriptionOfSelectedEffect, QDescriptionOfSelectedEffect> worstDescription = this.<DescriptionOfSelectedEffect, QDescriptionOfSelectedEffect>createList("worstDescription", DescriptionOfSelectedEffect.class, QDescriptionOfSelectedEffect.class, PathInits.DIRECT2);
+    public final ListPath<DescriptionOfEachEffect, QDescriptionOfSelectedEffect> worstDescription = this.<DescriptionOfEachEffect, QDescriptionOfSelectedEffect>createList("worstDescription", DescriptionOfEachEffect.class, QDescriptionOfSelectedEffect.class, PathInits.DIRECT2);
 
     public final EnumPath<com.example.hairbackend.domain.hair.entity.Enum.HairStyle> worstHairStyle = createEnum("worstHairStyle", com.example.hairbackend.domain.hair.entity.Enum.HairStyle.class);
 

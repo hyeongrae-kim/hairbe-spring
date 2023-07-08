@@ -1,10 +1,9 @@
 package com.example.hairbackend.presentation.face;
 
 import com.example.hairbackend.domain.face.entity.FaceAnalysis;
-import com.example.hairbackend.domain.face.entity.JawShapeType;
+import com.example.hairbackend.domain.face.entity.Enum.JawShapeType;
 import com.example.hairbackend.domain.face.service.FaceAnalysisService;
 import com.example.hairbackend.presentation.common.ApiResponse;
-import com.example.hairbackend.presentation.face.request.UserFaceFeatureRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

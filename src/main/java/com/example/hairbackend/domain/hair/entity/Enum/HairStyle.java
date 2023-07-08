@@ -3,9 +3,9 @@ package com.example.hairbackend.domain.hair.entity.Enum;
 public enum HairStyle {
     LENGTH_LONG("긴머리", Category.LENGTH),
     LENGTH_MEDIUM("중단발", Category.LENGTH),
-    LENGTH_ABOVE_CHIN("턱 위 기장", Category.LENGTH),
-    LENGTH_AROUND_CHIN("턱 위 기장", Category.LENGTH),
-    LENGTH_BELOW_CHIN("턱 밑 기장", Category.LENGTH),
+    LENGTH_ABOVE_CHIN("턱 위 기장 단발", Category.LENGTH),
+    LENGTH_AROUND_CHIN("턱 선 기장 단발", Category.LENGTH),
+    LENGTH_BELOW_CHIN("턱 밑 기장 단발", Category.LENGTH),
     LENGTH_SHORT("숏컷", Category.LENGTH),
 
     BANG_FULL("풀뱅", Category.BANG),

@@ -1,15 +1,13 @@
 package com.example.hairbackend.domain.report.dto;
 
-import com.example.hairbackend.domain.face.entity.*;
 import com.example.hairbackend.domain.report.entity.*;
-import com.example.hairbackend.domain.user.entity.User;
-import lombok.AccessLevel;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.*;
+
+import javax.swing.text.Style;
 
 @Getter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@Setter
+@NoArgsConstructor(access = AccessLevel.PUBLIC)
 public class DetailReport {
     /**
         이게 더이상 entity가 아니고 그냥 반환하는 결과보고서 dto
@@ -31,15 +29,22 @@ public class DetailReport {
     // 5. 인중 길이 분석 보고서
     private FacePhiltrumReport facePhiltrumReport;
 
-    // 6. 추천된 헤어들과 그 이유
-    // 추천 스타일1 - 기장
-    private RecommendStyles recommendStyle;
+    // 6. 추천 스타일들
+    private RecommendedStyles recommendedStyles;
 
+    // 6. 비추천 스타일들
     private StylesToAvoid stylesToAvoid;
 
     @Builder
-    public DetailReport(User user, FaceShapeReport faceShapeReport, FaceAnalysis faceAnalysis){
+    public DetailReport(FaceShapeReport faceShapeReport, FaceRatioReport faceRatioReport, FaceFeatureReport faceFeatureReport,
+                        FacePhiltrumReport facePhiltrumReport, FaceTempleReport faceTempleReport,
+                        RecommendedStyles recommendedStyles, StylesToAvoid stylesToAvoid){
         this.faceShapeReport = faceShapeReport;
+        this.faceRatioReport = faceRatioReport;
+        this.faceFeatureReport = faceFeatureReport;
+        this.facePhiltrumReport = facePhiltrumReport;
+        this.faceTempleReport = faceTempleReport;
+        this.recommendedStyles = recommendedStyles;
+        this.stylesToAvoid = stylesToAvoid;
     }
-
 }

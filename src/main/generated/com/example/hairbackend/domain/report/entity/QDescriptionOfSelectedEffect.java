@@ -13,7 +13,7 @@ import com.querydsl.core.types.Path;
  * QDescriptionOfSelectedEffect is a Querydsl query type for DescriptionOfSelectedEffect
  */
 @Generated("com.querydsl.codegen.DefaultEntitySerializer")
-public class QDescriptionOfSelectedEffect extends EntityPathBase<DescriptionOfSelectedEffect> {
+public class QDescriptionOfSelectedEffect extends EntityPathBase<DescriptionOfEachEffect> {
 
     private static final long serialVersionUID = 1124389073L;
 
@@ -30,15 +30,15 @@ public class QDescriptionOfSelectedEffect extends EntityPathBase<DescriptionOfSe
     public final StringPath subMessage = createString("subMessage");
 
     public QDescriptionOfSelectedEffect(String variable) {
-        super(DescriptionOfSelectedEffect.class, forVariable(variable));
+        super(DescriptionOfEachEffect.class, forVariable(variable));
     }
 
-    public QDescriptionOfSelectedEffect(Path<? extends DescriptionOfSelectedEffect> path) {
+    public QDescriptionOfSelectedEffect(Path<? extends DescriptionOfEachEffect> path) {
         super(path.getType(), path.getMetadata());
     }
 
     public QDescriptionOfSelectedEffect(PathMetadata metadata) {
-        super(DescriptionOfSelectedEffect.class, metadata);
+        super(DescriptionOfEachEffect.class, metadata);
     }
 
 }

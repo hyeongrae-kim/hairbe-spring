@@ -1,4 +1,4 @@
-package com.example.hairbackend.domain.face.entity;
+package com.example.hairbackend.domain.face.entity.Enum;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 

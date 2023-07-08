@@ -2,6 +2,9 @@ package com.example.hairbackend.domain.face.entity;
 
 import static com.querydsl.core.types.PathMetadataFactory.*;
 
+import com.example.hairbackend.domain.face.entity.Enum.FaceLengthType;
+import com.example.hairbackend.domain.face.entity.Enum.FaceShapeType;
+import com.example.hairbackend.domain.face.entity.Enum.JawShapeType;
 import com.querydsl.core.types.dsl.*;
 
 import com.querydsl.core.types.PathMetadata;

@@ -1,10 +1,10 @@
-package com.example.hairbackend.domain.face.entity;
+package com.example.hairbackend.domain.face.entity.Enum;
 
-import com.fasterxml.jackson.annotation.JsonCreator;
+import lombok.Getter;
 
 import java.util.Arrays;
-import java.util.Optional;
 
+@Getter
 public enum FaceShapeType {
     SQUARE("사각형", JawShapeType.SQUARE, true),
     OVAL("계란형", JawShapeType.OVAL, false),
