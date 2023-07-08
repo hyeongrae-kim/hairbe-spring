@@ -93,20 +93,10 @@ public class DetailReportServiceImpl implements DetailReportService {
 
         // 3. 모든 스타일별 효과에 대해 유효한 효과들 계산 후 UserValidEffects 에 저장
         List<EffectOfStyle> allEffects = effectOfStyleRepository.getAllEffectOfStyle();
-//        List<UserValidEffects> validEffectsOnLength = new ArrayList<>();
-        for(EffectOfStyle effect : allEffects){
-            Float effectScore = calculateEffectScore(processedFaceValue, effect);
-            // 기장에 대해서만 값 가져옴
-            if(isValidEffect(effect, effectScore) && effect.getHairStyle().getCategory().equals(Category.LENGTH)){
-                validEffectsOnLength.add(UserValidEffects.builder().build());
-            }
-        }
-        // 기장 중 가장 괜찮은 것은 어떤 것인지 검사
-        HairStyle bestInLength;
         for(EffectOfStyle effect : allEffects){
             Float effectScore = calculateEffectScore(processedFaceValue, effect);
             // 유효한지 확인
-            if(isValidEffect(effect, effectScore) && isValidEffectOnSpecificHairStyle(effect, bestInLength)){
+            if(isValidEffect(effect, effectScore)){
                 userValidEffectsRepository.save(UserValidEffects.builder()
                         .userFaceAnalysisResults(userFaceAnalysisResults)
                         .effectOfStyle(effect)
@@ -116,8 +106,6 @@ public class DetailReportServiceImpl implements DetailReportService {
         // 이번 검사 id 값 반환
         return userFaceAnalysisResults.getId();
     }
-
-
 
     // 유효한 효과인지 확인
     private boolean isValidEffect(EffectOfStyle effect, Float effectScore){
@@ -165,7 +153,7 @@ public class DetailReportServiceImpl implements DetailReportService {
         }
         // 옆광대
         JawShapeType jst = fst.getJawShape();
-        if(jst.equals(JawShapeType.SQUARE) || jst.equals(JawShapeType.DIAMOND){
+        if(jst.equals(JawShapeType.SQUARE) || jst.equals(JawShapeType.DIAMOND)){
             result *= effectValues.getSideJaw();
         }
 
@@ -227,40 +215,30 @@ public class DetailReportServiceImpl implements DetailReportService {
                 .faceFeatureReport(userFaceAnalysisResults.getFaceFeatureReport())
                 .facePhiltrumReport(userFaceAnalysisResults.getFacePhiltrumReport())
                 .faceTempleReport(userFaceAnalysisResults.getFaceTempleReport())
-                .recommendedStyles(recommendStyles(userValidEffects))
-                .stylesToAvoid(selectStylesToAvoid(userValidEffects))
+//                .recommendedStyles(recommendStyles(userValidEffects))
+//                .stylesToAvoid(selectStylesToAvoid(userValidEffects))
                 .build();
     }
 
-    private RecommendedStyles recommendStyles(List<UserValidEffects> userValidEffects){
-        SelectedStyleDetailedInfo length = getSSDInfo(userValidEffects.stream().filter(self->self.getEffectOfStyle().getHairStyle().getCategory().equals(Category.LENGTH)).collect(Collectors.toList()), pro);
-        // UserValidEffects에서 id 조회해서 유효한 값 모조리 긁어온 다음, -> 리스트
-        // 각 값이 가진 속성에 맞게 RecommendStyles 채워서 반환
-
-        // 가진 값 계산하는 함수도 따로 빼서
-
-        // 기장 추천
-        // 앞머리 추천
-        // 레이어드 추천
-        // 펌 추천
-
-
-    }
-
-    private HairStyle getBestStyleInCategory(List<UserValidEffects> userValidEffects){
-        for(UserValidEffects effects : userValidEffects){
-
-        }
-    }
-
-    private SelectedStyleDetailedInfo getSSDInfo(List<UserValidEffects> userValidEffects, ProcessedFaceValue processedFaceValue){
-
-    }
-
-    private StylesToAvoid selectStylesToAvoid(List<UserValidEffects> userValidEffects){
-
-        // 뒤에서 가장 최악 2개 고르기
-    }
+//    private RecommendedStyles recommendStyles(List<UserValidEffects> userValidEffects){
+////        SelectedStyleDetailedInfo length = getSSDInfo(userValidEffects.stream().filter(self->self.getEffectOfStyle().getHairStyle().getCategory().equals(Category.LENGTH)).collect(Collectors.toList()), pro);
+//        // UserValidEffects에서 id 조회해서 유효한 값 모조리 긁어온 다음, -> 리스트
+//        // 각 값이 가진 속성에 맞게 RecommendStyles 채워서 반환
+//
+//        // 가진 값 계산하는 함수도 따로 빼서
+//
+//        // 기장 추천
+//        // 앞머리 추천
+//        // 레이어드 추천
+//        // 펌 추천
+//
+//
+//    }
+//
+//    private StylesToAvoid selectStylesToAvoid(List<UserValidEffects> userValidEffects){
+//
+//        // 뒤에서 가장 최악 2개 고르기
+//    }
 
 
 
