@@ -47,20 +47,17 @@ public class User extends BaseEntity {
         this.password = password;
         return this;
     }
-        public void addDetailReport(DetailReport detailReport){
+
+    public User updatePhoneNumber(String phoneNumber){
+        this.phoneNumber = phoneNumber;
+        return this;
+    }
+
+    public void addDetailReport(DetailReport detailReport){
         this.detailReports.add(detailReport);
         detailReport.setUser(this);
     }
 
-//    public void addFaceImage(FaceImage faceImage){
-//        this.faceImage.add(faceImage);
-//        faceImage.setUser(this);
-//    }
-//
-//    public void addFaceRatio(FaceRatio faceRatio){
-//        this.faceRatio.add(faceRatio);
-//        faceRatio.setUser(this);
-//    }
 
     public static User anonymousUser(){
         String name = String.valueOf(UUID.randomUUID());
