@@ -28,12 +28,15 @@ public class AwsS3FileServerServiceImpl implements FileServerService {
     @Value("${cloud.aws.s3.bucket}")
     private String bucket;
 
+    @Value("${cloud.aws.s3.env.path}")
+    private String path;
+
     @Override
     public String uploadFile(MultipartFile multipartFile, String s3FileName) throws IOException {
         ObjectMetadata objMeta = new ObjectMetadata();
 
         objMeta.setContentLength(multipartFile.getInputStream().available());
-        amazonS3.putObject(bucket, s3FileName, multipartFile.getInputStream(), objMeta);
+        amazonS3.putObject(bucket, path+s3FileName, multipartFile.getInputStream(), objMeta);
         return URLDecoder.decode(amazonS3.getUrl(bucket, s3FileName).toString(), "utf-8");
     }
     @Override
