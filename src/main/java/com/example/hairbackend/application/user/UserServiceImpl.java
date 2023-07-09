@@ -34,6 +34,13 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public User updatePhoneNumber(String phoneNumber,String username) {
+        User user = userRepository.findByName(username);
+        user.updatePhoneNumber(phoneNumber);
+        return user;
+    }
+
+    @Override
     @Transactional(readOnly = true)
     public boolean existsUserByName(String name) {
         return userRepository.existsByName(name);

@@ -47,20 +47,16 @@ public class User extends BaseEntity {
     }
     // DetailReport 는 더 이상 저장하지 X
     // 따라서 사용자 검사 결과인 UserFaceAnalysisResults 를 연결
-    public void addUserFaceAnalysisResults(UserFaceAnalysisResults userFaceAnalysisResults){
+    public void addUserFaceAnalysisResults(UserFaceAnalysisResults userFaceAnalysisResults) {
         this.userFaceAnalysisResultsList.add(userFaceAnalysisResults);
         userFaceAnalysisResults.setUser(this);
     }
 
-//    public void addFaceImage(FaceImage faceImage){
-//        this.faceImage.add(faceImage);
-//        faceImage.setUser(this);
-//    }
-//
-//    public void addFaceRatio(FaceRatio faceRatio){
-//        this.faceRatio.add(faceRatio);
-//        faceRatio.setUser(this);
-//    }
+    public User updatePhoneNumber(String phoneNumber){
+        this.phoneNumber = phoneNumber;
+        return this;
+    }
+
 
     public static User anonymousUser(){
         String name = String.valueOf(UUID.randomUUID());
