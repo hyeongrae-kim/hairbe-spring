@@ -2,8 +2,6 @@ package com.example.hairbackend.domain.report.entity;
 
 import static com.querydsl.core.types.PathMetadataFactory.*;
 
-import com.example.hairbackend.domain.face.entity.Enum.FaceLengthType;
-import com.example.hairbackend.domain.face.entity.Enum.FaceShapeType;
 import com.querydsl.core.types.dsl.*;
 
 import com.querydsl.core.types.PathMetadata;
@@ -23,15 +21,17 @@ public class QFaceShapeReport extends EntityPathBase<FaceShapeReport> {
 
     public final StringPath description = createString("description");
 
-    public final EnumPath<FaceLengthType> faceLengthType = createEnum("faceLengthType", FaceLengthType.class);
+    public final EnumPath<com.example.hairbackend.domain.face.entity.Enum.FaceLengthType> faceLengthType = createEnum("faceLengthType", com.example.hairbackend.domain.face.entity.Enum.FaceLengthType.class);
 
-    public final EnumPath<FaceShapeType> faceShapeType = createEnum("faceShapeType", FaceShapeType.class);
+    public final EnumPath<com.example.hairbackend.domain.face.entity.Enum.FaceShapeType> faceShapeType = createEnum("faceShapeType", com.example.hairbackend.domain.face.entity.Enum.FaceShapeType.class);
 
     public final NumberPath<Long> id = createNumber("id", Long.class);
 
     public final StringPath imgUrl = createString("imgUrl");
 
-    public final StringPath title = createString("title");
+    public final StringPath name = createString("name");
+
+    public final StringPath prefix = createString("prefix");
 
     public QFaceShapeReport(String variable) {
         super(FaceShapeReport.class, forVariable(variable));

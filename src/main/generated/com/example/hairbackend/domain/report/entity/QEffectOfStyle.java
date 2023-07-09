@@ -21,7 +21,7 @@ public class QEffectOfStyle extends EntityPathBase<EffectOfStyle> {
 
     public final NumberPath<Float> appropriateRatio = createNumber("appropriateRatio", Float.class);
 
-    public final NumberPath<Float> eggFaceShape = createNumber("eggFaceShape", Float.class);
+    public final StringPath effectDescription = createString("effectDescription");
 
     public final NumberPath<Float> featureBig = createNumber("featureBig", Float.class);
 
@@ -35,7 +35,7 @@ public class QEffectOfStyle extends EntityPathBase<EffectOfStyle> {
 
     public final NumberPath<Float> isPhiltrumLong = createNumber("isPhiltrumLong", Float.class);
 
-    public final NumberPath<Float> isTempleLong = createNumber("isTempleLong", Float.class);
+    public final NumberPath<Float> isTempleWide = createNumber("isTempleWide", Float.class);
 
     public final NumberPath<Float> longFace = createNumber("longFace", Float.class);
 
@@ -47,7 +47,11 @@ public class QEffectOfStyle extends EntityPathBase<EffectOfStyle> {
 
     public final StringPath name = createString("name");
 
+    public final NumberPath<Float> ovalFaceShape = createNumber("ovalFaceShape", Float.class);
+
     public final NumberPath<Float> roundFaceShape = createNumber("roundFaceShape", Float.class);
+
+    public final EnumPath<com.example.hairbackend.domain.hair.entity.Enum.SentimentType> sentimentType = createEnum("sentimentType", com.example.hairbackend.domain.hair.entity.Enum.SentimentType.class);
 
     public final NumberPath<Float> shortFace = createNumber("shortFace", Float.class);
 
@@ -60,6 +64,8 @@ public class QEffectOfStyle extends EntityPathBase<EffectOfStyle> {
     public final NumberPath<Float> sideCheekBone = createNumber("sideCheekBone", Float.class);
 
     public final NumberPath<Float> sideJaw = createNumber("sideJaw", Float.class);
+
+    public final StringPath validOn = createString("validOn");
 
     public QEffectOfStyle(String variable) {
         super(EffectOfStyle.class, forVariable(variable));

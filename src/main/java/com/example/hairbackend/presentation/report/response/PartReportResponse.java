@@ -15,7 +15,7 @@ public class PartReportResponse {
     public static PartReportResponse fromEntity(FaceShapeReport faceShapeReport){
         return PartReportResponse.builder()
                 .imgUrl(faceShapeReport.getImgUrl())
-                .title(faceShapeReport.getTitle())
+                .title(faceShapeReport.getName())
                 .description(faceShapeReport.getDescription())
                 .build();
     }

@@ -2,7 +2,6 @@ package com.example.hairbackend.domain.user.entity;
 
 import static com.querydsl.core.types.PathMetadataFactory.*;
 
-import com.example.hairbackend.domain.report.dto.DetailReport;
 import com.querydsl.core.types.dsl.*;
 
 import com.querydsl.core.types.PathMetadata;
@@ -28,8 +27,6 @@ public class QUser extends EntityPathBase<User> {
     //inherited
     public final DateTimePath<java.time.LocalDateTime> createdDate = _super.createdDate;
 
-    public final ListPath<DetailReport, com.example.hairbackend.domain.report.entity.QDetailReport> detailReports = this.<DetailReport, com.example.hairbackend.domain.report.entity.QDetailReport>createList("detailReports", DetailReport.class, com.example.hairbackend.domain.report.entity.QDetailReport.class, PathInits.DIRECT2);
-
     public final NumberPath<Long> id = createNumber("id", Long.class);
 
     //inherited
@@ -40,6 +37,8 @@ public class QUser extends EntityPathBase<User> {
     public final StringPath password = createString("password");
 
     public final StringPath phoneNumber = createString("phoneNumber");
+
+    public final ListPath<com.example.hairbackend.domain.report.entity.UserFaceAnalysisResults, com.example.hairbackend.domain.report.entity.QUserFaceAnalysisResults> userFaceAnalysisResultsList = this.<com.example.hairbackend.domain.report.entity.UserFaceAnalysisResults, com.example.hairbackend.domain.report.entity.QUserFaceAnalysisResults>createList("userFaceAnalysisResultsList", com.example.hairbackend.domain.report.entity.UserFaceAnalysisResults.class, com.example.hairbackend.domain.report.entity.QUserFaceAnalysisResults.class, PathInits.DIRECT2);
 
     public QUser(String variable) {
         super(User.class, forVariable(variable));

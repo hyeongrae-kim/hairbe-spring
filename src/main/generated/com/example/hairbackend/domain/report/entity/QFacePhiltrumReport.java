@@ -21,6 +21,8 @@ public class QFacePhiltrumReport extends EntityPathBase<FacePhiltrumReport> {
 
     public final StringPath description = createString("description");
 
+    public final EnumPath<com.example.hairbackend.domain.face.entity.Enum.FacePhiltrumType> facePhiltrumType = createEnum("facePhiltrumType", com.example.hairbackend.domain.face.entity.Enum.FacePhiltrumType.class);
+
     public final NumberPath<Long> id = createNumber("id", Long.class);
 
     public final StringPath imgUrl = createString("imgUrl");

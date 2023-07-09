@@ -22,8 +22,6 @@ public class QFaceAnalysis extends EntityPathBase<FaceAnalysis> {
 
     public static final QFaceAnalysis faceAnalysis = new QFaceAnalysis("faceAnalysis");
 
-    public final com.example.hairbackend.domain.report.entity.QDetailReport detailReport;
-
     public final QFaceFeature faceFeature;
 
     public final QFaceImage faceImage;
@@ -54,7 +52,6 @@ public class QFaceAnalysis extends EntityPathBase<FaceAnalysis> {
 
     public QFaceAnalysis(Class<? extends FaceAnalysis> type, PathMetadata metadata, PathInits inits) {
         super(type, metadata, inits);
-        this.detailReport = inits.isInitialized("detailReport") ? new com.example.hairbackend.domain.report.entity.QDetailReport(forProperty("detailReport"), inits.get("detailReport")) : null;
         this.faceFeature = inits.isInitialized("faceFeature") ? new QFaceFeature(forProperty("faceFeature"), inits.get("faceFeature")) : null;
         this.faceImage = inits.isInitialized("faceImage") ? new QFaceImage(forProperty("faceImage"), inits.get("faceImage")) : null;
         this.facePoint = inits.isInitialized("facePoint") ? new QFacePoint(forProperty("facePoint")) : null;

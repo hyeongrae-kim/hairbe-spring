@@ -19,7 +19,15 @@ public class QFaceRatioReport extends EntityPathBase<FaceRatioReport> {
 
     public static final QFaceRatioReport faceRatioReport = new QFaceRatioReport("faceRatioReport");
 
+    public final StringPath description = createString("description");
+
+    public final EnumPath<com.example.hairbackend.domain.face.entity.Enum.FaceRatioType> faceRatioType = createEnum("faceRatioType", com.example.hairbackend.domain.face.entity.Enum.FaceRatioType.class);
+
     public final NumberPath<Long> id = createNumber("id", Long.class);
+
+    public final StringPath imgUrl = createString("imgUrl");
+
+    public final StringPath title = createString("title");
 
     public QFaceRatioReport(String variable) {
         super(FaceRatioReport.class, forVariable(variable));

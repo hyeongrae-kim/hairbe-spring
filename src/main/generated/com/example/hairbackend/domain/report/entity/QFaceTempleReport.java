@@ -19,7 +19,15 @@ public class QFaceTempleReport extends EntityPathBase<FaceTempleReport> {
 
     public static final QFaceTempleReport faceTempleReport = new QFaceTempleReport("faceTempleReport");
 
+    public final StringPath description = createString("description");
+
+    public final EnumPath<com.example.hairbackend.domain.face.entity.Enum.FaceTempleType> faceTempleType = createEnum("faceTempleType", com.example.hairbackend.domain.face.entity.Enum.FaceTempleType.class);
+
     public final NumberPath<Long> id = createNumber("id", Long.class);
+
+    public final StringPath imgUrl = createString("imgUrl");
+
+    public final StringPath title = createString("title");
 
     public QFaceTempleReport(String variable) {
         super(FaceTempleReport.class, forVariable(variable));

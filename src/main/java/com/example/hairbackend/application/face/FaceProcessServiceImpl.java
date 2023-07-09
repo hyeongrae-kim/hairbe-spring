@@ -5,8 +5,12 @@ import com.example.hairbackend.domain.face.entity.FaceAnalysis;
 import com.example.hairbackend.domain.face.entity.FaceFeature;
 import com.example.hairbackend.domain.face.service.FaceProcessService;
 import com.example.hairbackend.application.face.dto.ProcessedFaceValue;
+import lombok.RequiredArgsConstructor;
 import org.apache.commons.codec.binary.StringUtils;
+import org.springframework.stereotype.Service;
 
+@Service
+@RequiredArgsConstructor
 public class FaceProcessServiceImpl implements FaceProcessService {
 
     // FaceAnalysis 에서 필요한 정보만 빼내서 반환

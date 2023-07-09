@@ -29,7 +29,7 @@ public class UserValidEffects extends BaseEntity {
 
     // 유효한 검사 결과 컬럼
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_face_analysis_results_id")
+    @JoinColumn(name = "effect_of_style_id")
     private EffectOfStyle effectOfStyle;
 
     // 효과 검사 결과

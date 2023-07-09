@@ -29,7 +29,7 @@ public class ReportController {
     @GetMapping("/part")
     public ApiResponse getFaceShapeReport(@RequestParam(value = "faceLengthType") FaceLengthType faceLengthType,
                                        @RequestParam(value = "faceShapeType") FaceShapeType faceShapeType){
-        FaceShapeReport faceShapeReport = partReportService.getPartReport(faceLengthType,faceShapeType);
+        FaceShapeReport faceShapeReport = partReportService.getPartReport(faceLengthType, faceShapeType);
         return ApiResponse.success(PartReportResponse.fromEntity(faceShapeReport));
     }
 

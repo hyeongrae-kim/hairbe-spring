@@ -2,9 +2,6 @@ package com.example.hairbackend.domain.face.entity;
 
 import static com.querydsl.core.types.PathMetadataFactory.*;
 
-import com.example.hairbackend.domain.face.entity.Enum.FaceLengthType;
-import com.example.hairbackend.domain.face.entity.Enum.FaceShapeType;
-import com.example.hairbackend.domain.face.entity.Enum.JawShapeType;
 import com.querydsl.core.types.dsl.*;
 
 import com.querydsl.core.types.PathMetadata;
@@ -38,15 +35,15 @@ public class QFaceFeature extends EntityPathBase<FaceFeature> {
 
     public final StringPath faceHeightType = createString("faceHeightType");
 
-    public final EnumPath<FaceLengthType> faceLengthType = createEnum("faceLengthType", FaceLengthType.class);
+    public final EnumPath<com.example.hairbackend.domain.face.entity.Enum.FaceLengthType> faceLengthType = createEnum("faceLengthType", com.example.hairbackend.domain.face.entity.Enum.FaceLengthType.class);
 
-    public final EnumPath<FaceShapeType> faceShapeType = createEnum("faceShapeType", FaceShapeType.class);
+    public final EnumPath<com.example.hairbackend.domain.face.entity.Enum.FaceShapeType> faceShapeType = createEnum("faceShapeType", com.example.hairbackend.domain.face.entity.Enum.FaceShapeType.class);
 
     public final StringPath faceType = createString("faceType");
 
     public final NumberPath<Long> id = createNumber("id", Long.class);
 
-    public final EnumPath<JawShapeType> jawShape = createEnum("jawShape", JawShapeType.class);
+    public final EnumPath<com.example.hairbackend.domain.face.entity.Enum.JawShapeType> jawShape = createEnum("jawShape", com.example.hairbackend.domain.face.entity.Enum.JawShapeType.class);
 
     //inherited
     public final DateTimePath<java.time.LocalDateTime> modifiedDate = _super.modifiedDate;
