@@ -3,6 +3,9 @@ package com.example.hairbackend.presentation.common.exception;
 import com.example.hairbackend.domain.common.exception.*;
 import com.example.hairbackend.presentation.common.ApiResponse;
 import org.springframework.http.HttpStatus;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -38,5 +41,13 @@ public class ApiExceptionHandler {
     @ExceptionHandler(PartReportNotFoundException.class)
     public ApiResponse<Object> handler(PartReportNotFoundException e) {
         return ApiResponse.fail("R001", e.getMessage());
+    }
+
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ApiResponse<Object> methodArgumentNotValidException(MethodArgumentNotValidException e) {
+        BindingResult bindingResult = e.getBindingResult();
+        FieldError fieldError = bindingResult.getFieldError();
+        return ApiResponse.fail("B001", fieldError.getDefaultMessage());
     }
 }

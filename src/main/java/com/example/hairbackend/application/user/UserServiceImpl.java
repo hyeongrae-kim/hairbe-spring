@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @RequiredArgsConstructor
+@Transactional
 @Service
 public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
@@ -45,5 +46,4 @@ public class UserServiceImpl implements UserService {
     public boolean existsUserByName(String name) {
         return userRepository.existsByName(name);
     }
-
 }

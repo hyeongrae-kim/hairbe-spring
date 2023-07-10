@@ -3,11 +3,13 @@ package com.example.hairbackend.presentation.user;
 import com.example.hairbackend.domain.user.entity.User;
 import com.example.hairbackend.domain.user.service.UserService;
 import com.example.hairbackend.presentation.common.ApiResponse;
+import com.example.hairbackend.presentation.user.request.UserPhoneNumberRequest;
 import com.example.hairbackend.presentation.user.response.UserResponse;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
 
 @RequiredArgsConstructor
 @RequestMapping("/user")
@@ -29,9 +31,8 @@ public class UserController {
     }
 
     @Operation(summary = "핸드폰 번호 수집", description = "")
-    @GetMapping("/phoneNumber")
-    public ApiResponse<UserResponse> updatePhoneNumber(@RequestBody String phoneNumber,
-                                         @RequestBody String username) {
-        return ApiResponse.success(UserResponse.fromEntity(userService.updatePhoneNumber(phoneNumber, username)));
+    @PostMapping("/phoneNumber")
+    public ApiResponse<UserResponse> updatePhoneNumber(@Valid @RequestBody UserPhoneNumberRequest request) {
+        return ApiResponse.success(UserResponse.fromEntity(userService.updatePhoneNumber(request.getPhoneNumber(), request.getUsername())));
     }
 }
