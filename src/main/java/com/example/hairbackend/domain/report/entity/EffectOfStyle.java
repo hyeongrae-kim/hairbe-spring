@@ -21,7 +21,7 @@ public class EffectOfStyle {
     @Column(name = "effect_of_style_id")
     private Long id;
 
-    @OneToMany(mappedBy = "effect_of_style")
+    @OneToMany(mappedBy = "effectOfStyle")
     private List<DescriptionOfEffect> descriptionOfEffects = new ArrayList<>();
 
     private String name;

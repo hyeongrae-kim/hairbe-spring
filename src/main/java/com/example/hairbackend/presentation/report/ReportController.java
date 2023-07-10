@@ -55,10 +55,14 @@ public class ReportController {
     @Operation(summary = "상세보고서 목록", description = "상세보고서 목록 보기 - 최대 5건 조회가능")
     @GetMapping("/{username}")
     public ApiResponse getDetailReportList(@PathVariable String username) throws Exception {
-        List<FaceAnalysisReport> faceAnalysisResults = faceAnalysisReportService.getAllFaceAnalysisReport(username);
-        List<UserFaceAnalysisResultsResponse> responses = faceAnalysisResults.stream().map(
-                UserFaceAnalysisResultsResponse::fromEntity
-                ).collect(Collectors.toList()).subList(0, 5);
+        List<FaceAnalysisReport> faceAnalysisReports = faceAnalysisReportService.getLatestFaceAnalysisReport(username);
+//
+//        List<UserFaceAnalysisResultsResponse> responses = faceAnalysisResults.stream().map(
+//                UserFaceAnalysisResultsResponse::fromEntity
+//                ).collect(Collectors.toList()).subList(0, 5);
+        List<UserFaceAnalysisResultsResponse> responses = faceAnalysisReports.stream().map(
+                        report -> UserFaceAnalysisResultsResponse.fromEntity(report))
+                .collect(Collectors.toList());
         return ApiResponse.success(responses);
     }
 }

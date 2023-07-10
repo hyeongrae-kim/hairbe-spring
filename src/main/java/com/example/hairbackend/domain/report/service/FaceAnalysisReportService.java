@@ -8,5 +8,5 @@ import java.util.List;
 public interface FaceAnalysisReportService {
     FaceAnalysisReportDto create(String username, Long analysisFaceId);
     FaceAnalysisReportDto createFaceAnalysisReportDto(Long userFaceAnalysisResultsId);
-    List<FaceAnalysisReport> getAllFaceAnalysisReport(String username);
+    List<FaceAnalysisReport> getLatestFaceAnalysisReport(String username);
 }

@@ -26,10 +26,11 @@ public class EffectOfStyleRepositoryAdapter implements EffectOfStyleRepository {
         return jpaEffectOfStyleRepository.findAll();
     }
 
-    @Override
-    public List<EffectOfStyle> getEffectsByCategory(Category category) {
-        return jpaEffectOfStyleRepository.findEffectOfStyleByHairStyleCategory(category);
-    }
+//    불가능한 검색임 -> enum형에서 또 find하고 싶으면 findEffectOfStyleByHairStyle 을 진행하고 enum내에서 category를 찾아야함
+//    @Override
+//    public List<EffectOfStyle> getEffectsByCategory(Category category) {
+//        return jpaEffectOfStyleRepository.findEffectOfStyleByHairStyleCategory(category);
+//    }
 
     @Override
     public List<EffectOfStyle> getEffectsByHairStyle(HairStyle hairStyle) {

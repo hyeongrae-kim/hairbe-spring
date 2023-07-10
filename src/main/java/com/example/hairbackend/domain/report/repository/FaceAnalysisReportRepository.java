@@ -9,5 +9,6 @@ public interface FaceAnalysisReportRepository {
     FaceAnalysisReport save(FaceAnalysisReport faceAnalysisReport);
     FaceAnalysisReport findById(Long userFaceAnalysisResultsId);
     List<FaceAnalysisReport> findAllByUserId(Long userId);
+    List<FaceAnalysisReport> findByUserIdOrderByCreatedDateDesc(Long userId);
 
 }

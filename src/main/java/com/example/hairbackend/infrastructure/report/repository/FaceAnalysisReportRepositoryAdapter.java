@@ -28,4 +28,9 @@ public class FaceAnalysisReportRepositoryAdapter implements FaceAnalysisReportRe
     public List<FaceAnalysisReport> findAllByUserId(Long userId) {
         return jpaFaceAnalysisReportRepository.findByUserId(userId);
     }
+
+    @Override
+    public List<FaceAnalysisReport> findByUserIdOrderByCreatedDateDesc(Long userId) {
+        return jpaFaceAnalysisReportRepository.findTop5ByUserIdOrderByCreatedDateDesc(userId);
+    }
 }

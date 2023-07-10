@@ -10,6 +10,6 @@ public interface EffectOfStyleRepository {
 
     EffectOfStyle getEffectOfStyleById(Long effectOfStyleId);
     List<EffectOfStyle> getAllEffectOfStyle();
-    List<EffectOfStyle> getEffectsByCategory(Category category);
+//    List<EffectOfStyle> getEffectsByCategory(Category category);
     List<EffectOfStyle> getEffectsByHairStyle(HairStyle hairStyle);
 }

@@ -73,7 +73,7 @@ public class FaceAnalysisReport extends BaseEntity {
     private String secondWorstWasEffectedBy;
 
     // 7. 사용자가 추천 / 비추천 받은 스타일들에 대한 추천 이유 / 비추천 이유 설명글 id
-    @OneToMany(mappedBy = "face_analysis_report")
+    @OneToMany(mappedBy = "faceAnalysisReport")
     private List<ValidDescriptionOfEffect> ValidDescriptionOfEffects = new ArrayList<>();
 
     @Builder

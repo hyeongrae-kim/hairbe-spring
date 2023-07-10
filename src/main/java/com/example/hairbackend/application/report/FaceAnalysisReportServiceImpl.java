@@ -15,6 +15,7 @@ import com.example.hairbackend.domain.user.entity.User;
 import com.example.hairbackend.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -57,17 +58,19 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
      * @return
      */
     @Override
-    public List<FaceAnalysisReport> getAllFaceAnalysisReport(String username){
+    public List<FaceAnalysisReport> getLatestFaceAnalysisReport(String username){
         User user = userRepository.findByName(username);
-        // 사용자의 모든 과거 검사 결과값 id를 반환
-        List<FaceAnalysisReport> faceAnalysisReportList = faceAnalysisReportRepository.findAllByUserId(user.getId());
-        // 가장 최신순으로 정렬해서 반환
-        faceAnalysisReportList.sort(new Comparator<FaceAnalysisReport>() {
-            @Override
-            public int compare(FaceAnalysisReport o1, FaceAnalysisReport o2) {
-                return o2.getCreatedDate().compareTo(o1.getCreatedDate());
-            }
-        });
+        // 사용자의 모든 과거 검사 결과값을 최신순으로 정렬해서 반환
+        List<FaceAnalysisReport> faceAnalysisReportList = faceAnalysisReportRepository.findByUserIdOrderByCreatedDateDesc(user.getId());
+
+//        List<FaceAnalysisReport> faceAnalysisReportList = user.getFaceAnalysisReportList();
+//        // 가장 최신순으로 정렬해서 반환
+//        faceAnalysisReportList.sort(new Comparator<FaceAnalysisReport>() {
+//            @Override
+//            public int compare(FaceAnalysisReport o1, FaceAnalysisReport o2) {
+//                return o2.getCreatedDate().compareTo(o1.getCreatedDate());
+//            }
+//        });
         return faceAnalysisReportList;
     }
 
