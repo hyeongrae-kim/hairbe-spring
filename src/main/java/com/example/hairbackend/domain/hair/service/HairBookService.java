@@ -6,5 +6,5 @@ import com.example.hairbackend.domain.hair.entity.HairBook;
 import java.util.List;
 
 public interface HairBookService {
-    List<HairBook> getHairBookListBySearch(HairStyle hairLength, HairStyle hairStyle, HairStyle layered, HairStyle perm);
+    List<HairBook> getHairBookListBySearch(HairStyle hairLength, HairStyle bang, HairStyle layered, HairStyle perm);
 }

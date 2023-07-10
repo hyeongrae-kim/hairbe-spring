@@ -8,6 +8,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
@@ -16,13 +18,16 @@ public class EffectOfStyle {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "description_of_effect_of_style_id")
+    @Column(name = "effect_of_style_id")
     private Long id;
+
+    @OneToMany(mappedBy = "effect_of_style")
+    private List<DescriptionOfEffect> descriptionOfEffects = new ArrayList<>();
 
     private String name;
     private String effectDescription;
     private HairStyle hairStyle;
-    private String validOn; // "긴머리", " 단발" 현재 가능
+    private HairStyle validOnSpecificLength; // 특정 기장에 대해서만 유효해지는 효과를 구분하기 위함
     @Enumerated
     private SentimentType sentimentType;
 

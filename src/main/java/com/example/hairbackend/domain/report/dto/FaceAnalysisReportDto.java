@@ -3,16 +3,11 @@ package com.example.hairbackend.domain.report.dto;
 import com.example.hairbackend.domain.report.entity.*;
 import lombok.*;
 
-import javax.swing.text.Style;
-
 @Getter
 @Setter
 @NoArgsConstructor(access = AccessLevel.PUBLIC)
-public class DetailReport {
-    /**
-        이게 더이상 entity가 아니고 그냥 반환하는 결과보고서 dto
-        형한데 줬던 json 맞춰서 작성되어야함.
-     */
+// 얼굴형 분석 결과보고서 전달하는 DTO
+public class FaceAnalysisReportDto {
 
     // 1. 얼굴형 분석 보고서
     private FaceShapeReport faceShapeReport;
@@ -36,9 +31,9 @@ public class DetailReport {
     private StylesToAvoid stylesToAvoid;
 
     @Builder
-    public DetailReport(FaceShapeReport faceShapeReport, FaceRatioReport faceRatioReport, FaceFeatureReport faceFeatureReport,
-                        FacePhiltrumReport facePhiltrumReport, FaceTempleReport faceTempleReport,
-                        RecommendedStyles recommendedStyles, StylesToAvoid stylesToAvoid){
+    public FaceAnalysisReportDto(FaceShapeReport faceShapeReport, FaceRatioReport faceRatioReport, FaceFeatureReport faceFeatureReport,
+                                 FacePhiltrumReport facePhiltrumReport, FaceTempleReport faceTempleReport,
+                                 RecommendedStyles recommendedStyles, StylesToAvoid stylesToAvoid){
         this.faceShapeReport = faceShapeReport;
         this.faceRatioReport = faceRatioReport;
         this.faceFeatureReport = faceFeatureReport;

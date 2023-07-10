@@ -11,16 +11,16 @@ import com.querydsl.core.types.dsl.PathInits;
 
 
 /**
- * QDescriptionOfEachEffect is a Querydsl query type for DescriptionOfEachEffect
+ * QDescriptionOfEffect is a Querydsl query type for DescriptionOfEffect
  */
 @Generated("com.querydsl.codegen.DefaultEntitySerializer")
-public class QDescriptionOfEachEffect extends EntityPathBase<DescriptionOfEachEffect> {
+public class QDescriptionOfEffect extends EntityPathBase<DescriptionOfEffect> {
 
-    private static final long serialVersionUID = -1899510217L;
+    private static final long serialVersionUID = 553985878L;
 
     private static final PathInits INITS = PathInits.DIRECT2;
 
-    public static final QDescriptionOfEachEffect descriptionOfEachEffect = new QDescriptionOfEachEffect("descriptionOfEachEffect");
+    public static final QDescriptionOfEffect descriptionOfEffect = new QDescriptionOfEffect("descriptionOfEffect");
 
     public final QEffectOfStyle effectOfStyle;
 
@@ -32,23 +32,23 @@ public class QDescriptionOfEachEffect extends EntityPathBase<DescriptionOfEachEf
 
     public final StringPath subMessage = createString("subMessage");
 
-    public QDescriptionOfEachEffect(String variable) {
-        this(DescriptionOfEachEffect.class, forVariable(variable), INITS);
+    public QDescriptionOfEffect(String variable) {
+        this(DescriptionOfEffect.class, forVariable(variable), INITS);
     }
 
-    public QDescriptionOfEachEffect(Path<? extends DescriptionOfEachEffect> path) {
+    public QDescriptionOfEffect(Path<? extends DescriptionOfEffect> path) {
         this(path.getType(), path.getMetadata(), PathInits.getFor(path.getMetadata(), INITS));
     }
 
-    public QDescriptionOfEachEffect(PathMetadata metadata) {
+    public QDescriptionOfEffect(PathMetadata metadata) {
         this(metadata, PathInits.getFor(metadata, INITS));
     }
 
-    public QDescriptionOfEachEffect(PathMetadata metadata, PathInits inits) {
-        this(DescriptionOfEachEffect.class, metadata, inits);
+    public QDescriptionOfEffect(PathMetadata metadata, PathInits inits) {
+        this(DescriptionOfEffect.class, metadata, inits);
     }
 
-    public QDescriptionOfEachEffect(Class<? extends DescriptionOfEachEffect> type, PathMetadata metadata, PathInits inits) {
+    public QDescriptionOfEffect(Class<? extends DescriptionOfEffect> type, PathMetadata metadata, PathInits inits) {
         super(type, metadata, inits);
         this.effectOfStyle = inits.isInitialized("effectOfStyle") ? new QEffectOfStyle(forProperty("effectOfStyle")) : null;
     }

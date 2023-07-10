@@ -1,12 +1,7 @@
 package com.example.hairbackend.domain.report.entity;
 
 import com.example.hairbackend.domain.common.BaseEntity;
-import com.example.hairbackend.domain.face.entity.Enum.FaceTempleType;
-import com.example.hairbackend.domain.face.entity.FaceImage;
-import com.example.hairbackend.domain.report.repository.FaceRatioReportRepository;
-import com.example.hairbackend.domain.report.repository.FaceShapeReportRepository;
-import com.example.hairbackend.domain.report.repository.FaceTempleReportRepository;
-import com.example.hairbackend.domain.report.repository.UserFaceAnalysisResultRepository;
+import com.example.hairbackend.domain.hair.entity.Enum.HairStyle;
 import com.example.hairbackend.domain.user.entity.User;
 import lombok.Builder;
 import lombok.Getter;
@@ -14,19 +9,19 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import javax.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 
-// 이게 DetailReport이 하던 entity의 역할을 하게 될 것.
-// 1 ~ 5번 결과만 있는 enttity id 저장
-// 그리고 사용자별 유효한 특징 저장해놓은 곳에 자체 id 조회해 결과 가져와서 dto로 묶어서 전송
 @Entity
 @Getter
 @Setter
 @NoArgsConstructor
-public class UserFaceAnalysisResults extends BaseEntity {
+// 얼굴형 분석 결과보고서.
+public class FaceAnalysisReport extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "user_face_analysis_results_id")
+    @Column(name = "face_analysis_report_id")
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -58,8 +53,31 @@ public class UserFaceAnalysisResults extends BaseEntity {
     @JoinColumn(name = "face_philtrum_report_id")
     private FacePhiltrumReport facePhiltrumReport;
 
+    // 6. 사용자 추천 / 비추천 헤어
+    private HairStyle RecommendedLength;
+    private String lengthWasEffectedBy;
+
+    private HairStyle RecommendedBang;
+    private String bangWasEffectedBy;
+
+    private HairStyle RecommendedLayered;
+    private String layeredWasEffectedBy;
+
+    private HairStyle RecommendedPerm;
+    private String permWasEffectedBy;
+
+    private HairStyle worstStyle;
+    private String worstWasEffectedBy;
+
+    private HairStyle secondWorstStyle;
+    private String secondWorstWasEffectedBy;
+
+    // 7. 사용자가 추천 / 비추천 받은 스타일들에 대한 추천 이유 / 비추천 이유 설명글 id
+    @OneToMany(mappedBy = "face_analysis_report")
+    private List<ValidDescriptionOfEffect> ValidDescriptionOfEffects = new ArrayList<>();
+
     @Builder
-    UserFaceAnalysisResults(User user, FaceShapeReport faceShapeReport, FaceRatioReport faceRatioReport, FaceFeatureReport faceFeatureReport, FaceTempleReport faceTempleReport, FacePhiltrumReport facePhiltrumReport){
+    FaceAnalysisReport(User user, FaceShapeReport faceShapeReport, FaceRatioReport faceRatioReport, FaceFeatureReport faceFeatureReport, FaceTempleReport faceTempleReport, FacePhiltrumReport facePhiltrumReport){
         this.user = user;
         this.faceShapeReport = faceShapeReport;
         this.faceRatioReport = faceRatioReport;

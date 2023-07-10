@@ -7,6 +7,7 @@ import com.querydsl.core.types.dsl.*;
 import com.querydsl.core.types.PathMetadata;
 import javax.annotation.processing.Generated;
 import com.querydsl.core.types.Path;
+import com.querydsl.core.types.dsl.PathInits;
 
 
 /**
@@ -20,6 +21,8 @@ public class QEffectOfStyle extends EntityPathBase<EffectOfStyle> {
     public static final QEffectOfStyle effectOfStyle = new QEffectOfStyle("effectOfStyle");
 
     public final NumberPath<Float> appropriateRatio = createNumber("appropriateRatio", Float.class);
+
+    public final ListPath<DescriptionOfEffect, QDescriptionOfEffect> descriptionOfEffects = this.<DescriptionOfEffect, QDescriptionOfEffect>createList("descriptionOfEffects", DescriptionOfEffect.class, QDescriptionOfEffect.class, PathInits.DIRECT2);
 
     public final StringPath effectDescription = createString("effectDescription");
 
@@ -65,7 +68,7 @@ public class QEffectOfStyle extends EntityPathBase<EffectOfStyle> {
 
     public final NumberPath<Float> sideJaw = createNumber("sideJaw", Float.class);
 
-    public final StringPath validOn = createString("validOn");
+    public final EnumPath<com.example.hairbackend.domain.hair.entity.Enum.HairStyle> validOnSpecificLength = createEnum("validOnSpecificLength", com.example.hairbackend.domain.hair.entity.Enum.HairStyle.class);
 
     public QEffectOfStyle(String variable) {
         super(EffectOfStyle.class, forVariable(variable));

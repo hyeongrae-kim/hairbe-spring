@@ -1,4 +1,4 @@
-package com.example.hairbackend.application.face.dto;
+package com.example.hairbackend.domain.report.dto;
 
 // 사용자 값 확인하는데 내가 필요한 정보만으로 생성한 객체
 

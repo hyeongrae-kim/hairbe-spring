@@ -1,11 +1,11 @@
 package com.example.hairbackend.presentation.report;
 
 import com.example.hairbackend.domain.face.entity.Enum.FaceLengthType;
-import com.example.hairbackend.domain.report.dto.DetailReport;
+import com.example.hairbackend.domain.report.dto.FaceAnalysisReportDto;
 import com.example.hairbackend.domain.face.entity.Enum.FaceShapeType;
 import com.example.hairbackend.domain.report.entity.FaceShapeReport;
-import com.example.hairbackend.domain.report.entity.UserFaceAnalysisResults;
-import com.example.hairbackend.domain.report.service.DetailReportService;
+import com.example.hairbackend.domain.report.entity.FaceAnalysisReport;
+import com.example.hairbackend.domain.report.service.FaceAnalysisReportService;
 import com.example.hairbackend.domain.report.service.PartReportService;
 import com.example.hairbackend.presentation.common.ApiResponse;
 import com.example.hairbackend.presentation.report.request.CreateDetailReportRequest;
@@ -23,7 +23,7 @@ import java.util.stream.Collectors;
 @RequestMapping("/report")
 public class ReportController {
     private final PartReportService partReportService;
-    private final DetailReportService detailReportService;
+    private final FaceAnalysisReportService faceAnalysisReportService;
 
     @Operation(summary = "요약보고서 조회", description = "공유용 요약보고서 조회")
     @GetMapping("/part")
@@ -41,22 +41,22 @@ public class ReportController {
     @Operation(summary = "상세보고서 생성", description = "얼굴 분석결과를 받아와 상세 보고서 작성")
     @PostMapping("/create")
     public ApiResponse createDetailReport(@RequestBody CreateDetailReportRequest request){
-        DetailReport detailReport = detailReportService.create(request.getUsername(),request.getAnalysisFaceId());
-        return ApiResponse.success(detailReport);
+        FaceAnalysisReportDto faceAnalysisReportDTO = faceAnalysisReportService.create(request.getUsername(),request.getAnalysisFaceId());
+        return ApiResponse.success(faceAnalysisReportDTO);
     }
 
     @Operation(summary = "개발 진행중 - 상세보고서 단건 조회", description = "상세보고서 단건 조회")
     @GetMapping("/{detailReportId}") // detailReportId == userFaceAnalysisResultsId
     public ApiResponse getDetailReport(@PathVariable Long detailReportId) throws Exception {
-        DetailReport detailReport = detailReportService.createDetailReport(detailReportId);
-        return ApiResponse.success(detailReport);
+        FaceAnalysisReportDto faceAnalysisReportDTO = faceAnalysisReportService.createFaceAnalysisReportDto(detailReportId);
+        return ApiResponse.success(faceAnalysisReportDTO);
     }
 
     @Operation(summary = "상세보고서 목록", description = "상세보고서 목록 보기 - 최대 5건 조회가능")
     @GetMapping("/{username}")
     public ApiResponse getDetailReportList(@PathVariable String username) throws Exception {
-        List<UserFaceAnalysisResults> userFaceAnalysisResults = detailReportService.getAllUserFaceAnalysisResults(username);
-        List<UserFaceAnalysisResultsResponse> responses = userFaceAnalysisResults.stream().map(
+        List<FaceAnalysisReport> faceAnalysisResults = faceAnalysisReportService.getAllFaceAnalysisReport(username);
+        List<UserFaceAnalysisResultsResponse> responses = faceAnalysisResults.stream().map(
                 UserFaceAnalysisResultsResponse::fromEntity
                 ).collect(Collectors.toList()).subList(0, 5);
         return ApiResponse.success(responses);

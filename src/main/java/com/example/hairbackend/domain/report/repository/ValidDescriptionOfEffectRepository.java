@@ -1,0 +1,11 @@
+package com.example.hairbackend.domain.report.repository;
+
+import com.example.hairbackend.domain.report.entity.ValidDescriptionOfEffect;
+
+import java.util.List;
+
+public interface ValidDescriptionOfEffectRepository {
+
+    ValidDescriptionOfEffect save(ValidDescriptionOfEffect validDescriptionOfEffect);
+    List<ValidDescriptionOfEffect> findByFaceAnalysisReportId(Long userFaceAnalysisReportId);
+}
