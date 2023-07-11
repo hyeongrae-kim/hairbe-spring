@@ -35,7 +35,6 @@ public class FastApiRequestService {
         RestTemplate restTemplate = new RestTemplate();
         ResponseEntity<FaceImageAnalysisApiDto> response = restTemplate.exchange(url+"/face/analyze", HttpMethod.POST, requestEntity, FaceImageAnalysisApiDto.class);
         FaceImageAnalysisApiDto faceImageAnalysisApiDto = response.getBody();
-        System.out.println(faceImageAnalysisApiDto.getImage());
         return faceImageAnalysisApiDto;
     }
 }

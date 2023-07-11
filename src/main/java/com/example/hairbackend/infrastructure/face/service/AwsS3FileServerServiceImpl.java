@@ -26,7 +26,7 @@ import java.util.Date;
 @RequiredArgsConstructor
 public class AwsS3FileServerServiceImpl implements FileServerService {
     private final AmazonS3 amazonS3;
-    public static final long URL_EXPIRATION_TIME = 3600000;
+    public static final long URL_EXPIRATION_TIME = 1800000;
 
     @Value("${cloud.aws.s3.bucket}")
     private String bucket;
