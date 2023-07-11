@@ -43,8 +43,7 @@ public class FaceImageServiceImpl implements FaceImageService {
 
         MultipartFile cropImageFile = convertBase64ImageToMultipartFile(base64Image,cropFileName);
 
-        String url=fileServerService.uploadFile(imageFile, fileName);
-        System.out.println(url);
+        fileServerService.uploadFile(imageFile, fileName);
         fileServerService.uploadFile(cropImageFile, cropFileName);
         return save_faceImage;
     }
