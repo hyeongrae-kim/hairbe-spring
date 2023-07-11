@@ -55,6 +55,7 @@ public class FaceAnalysisReport extends BaseEntity {
     private FacePhiltrumReport facePhiltrumReport;
 
     // 6. 선택된 헤어스타일들 / 그 이유
+    @Embedded
     private SelectedStyles selectedStyles;
 
     // 7. 사용자가 추천 / 비추천 받은 스타일들에 대한 추천 이유 / 비추천 이유 설명글 id

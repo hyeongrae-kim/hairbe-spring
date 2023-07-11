@@ -20,12 +20,13 @@ public class EffectOfStyle {
     @Column(name = "effect_of_style_id")
     private Long id;
 
-    private String name;
     private String effectDetail;
     @NotNull
+    @Enumerated(EnumType.STRING)
     private HairStyle hairStyle;
+    @Enumerated(EnumType.STRING)
     private HairStyle validOnSpecificLength; // 특정 기장에 대해서만 유효해지는 효과를 구분하기 위함
-    @Enumerated
+    @Enumerated(EnumType.STRING)
     private SentimentType sentimentType;
 
     @OneToOne(mappedBy = "effectOfStyle")
