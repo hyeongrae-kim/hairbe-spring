@@ -32,7 +32,7 @@ public class User extends BaseEntity {
     private String phoneNumber;
 
     @OneToMany(mappedBy = "user")
-    private List<FaceAnalysisReport> faceAnalysisReportList = new ArrayList<>();
+    private final List<FaceAnalysisReport> faceAnalysisReportList = new ArrayList<>();
 
     @Builder
     public User(String name, String password, Role authorities) {
@@ -45,9 +45,8 @@ public class User extends BaseEntity {
         this.password = password;
         return this;
     }
-    // DetailReport 는 더 이상 저장하지 X
     // 따라서 사용자 검사 결과인 UserFaceAnalysisResults 를 연결
-    public void addUserFaceAnalysisResults(FaceAnalysisReport faceAnalysisReport) {
+    public void addFaceAnalysisReport(FaceAnalysisReport faceAnalysisReport) {
         this.faceAnalysisReportList.add(faceAnalysisReport);
         faceAnalysisReport.setUser(this);
     }

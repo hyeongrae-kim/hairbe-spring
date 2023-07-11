@@ -13,7 +13,7 @@ public class DetailReportResponse {
 
     public static DetailReportResponse fromEntity(FaceAnalysisReportDto faceAnalysisReportDTO){
         return DetailReportResponse.builder()
-                .faceShapeReport(PartReportResponse.fromEntity(faceAnalysisReportDTO.getFaceShapeReport()))
+                .faceShapeReport(PartReportResponse.fromEntity(faceAnalysisReportDTO.getFaceShapeReportDto()))
                 .build();
     }
 }

@@ -24,8 +24,6 @@ public class QFaceAnalysisReport extends EntityPathBase<FaceAnalysisReport> {
 
     public final com.example.hairbackend.domain.common.QBaseEntity _super = new com.example.hairbackend.domain.common.QBaseEntity(this);
 
-    public final StringPath bangWasEffectedBy = createString("bangWasEffectedBy");
-
     //inherited
     public final DateTimePath<java.time.LocalDateTime> createdDate = _super.createdDate;
 
@@ -41,34 +39,14 @@ public class QFaceAnalysisReport extends EntityPathBase<FaceAnalysisReport> {
 
     public final NumberPath<Long> id = createNumber("id", Long.class);
 
-    public final StringPath layeredWasEffectedBy = createString("layeredWasEffectedBy");
-
-    public final StringPath lengthWasEffectedBy = createString("lengthWasEffectedBy");
-
     //inherited
     public final DateTimePath<java.time.LocalDateTime> modifiedDate = _super.modifiedDate;
 
-    public final StringPath permWasEffectedBy = createString("permWasEffectedBy");
-
-    public final EnumPath<com.example.hairbackend.domain.hair.entity.Enum.HairStyle> RecommendedBang = createEnum("RecommendedBang", com.example.hairbackend.domain.hair.entity.Enum.HairStyle.class);
-
-    public final EnumPath<com.example.hairbackend.domain.hair.entity.Enum.HairStyle> RecommendedLayered = createEnum("RecommendedLayered", com.example.hairbackend.domain.hair.entity.Enum.HairStyle.class);
-
-    public final EnumPath<com.example.hairbackend.domain.hair.entity.Enum.HairStyle> RecommendedLength = createEnum("RecommendedLength", com.example.hairbackend.domain.hair.entity.Enum.HairStyle.class);
-
-    public final EnumPath<com.example.hairbackend.domain.hair.entity.Enum.HairStyle> RecommendedPerm = createEnum("RecommendedPerm", com.example.hairbackend.domain.hair.entity.Enum.HairStyle.class);
-
-    public final EnumPath<com.example.hairbackend.domain.hair.entity.Enum.HairStyle> secondWorstStyle = createEnum("secondWorstStyle", com.example.hairbackend.domain.hair.entity.Enum.HairStyle.class);
-
-    public final StringPath secondWorstWasEffectedBy = createString("secondWorstWasEffectedBy");
+    public final com.example.hairbackend.domain.report.entity.embeddable.QSelectedStyles selectedStyles;
 
     public final com.example.hairbackend.domain.user.entity.QUser user;
 
     public final ListPath<ValidDescriptionOfEffect, QValidDescriptionOfEffect> ValidDescriptionOfEffects = this.<ValidDescriptionOfEffect, QValidDescriptionOfEffect>createList("ValidDescriptionOfEffects", ValidDescriptionOfEffect.class, QValidDescriptionOfEffect.class, PathInits.DIRECT2);
-
-    public final EnumPath<com.example.hairbackend.domain.hair.entity.Enum.HairStyle> worstStyle = createEnum("worstStyle", com.example.hairbackend.domain.hair.entity.Enum.HairStyle.class);
-
-    public final StringPath worstWasEffectedBy = createString("worstWasEffectedBy");
 
     public QFaceAnalysisReport(String variable) {
         this(FaceAnalysisReport.class, forVariable(variable), INITS);
@@ -93,6 +71,7 @@ public class QFaceAnalysisReport extends EntityPathBase<FaceAnalysisReport> {
         this.faceRatioReport = inits.isInitialized("faceRatioReport") ? new QFaceRatioReport(forProperty("faceRatioReport")) : null;
         this.faceShapeReport = inits.isInitialized("faceShapeReport") ? new QFaceShapeReport(forProperty("faceShapeReport")) : null;
         this.faceTempleReport = inits.isInitialized("faceTempleReport") ? new QFaceTempleReport(forProperty("faceTempleReport")) : null;
+        this.selectedStyles = inits.isInitialized("selectedStyles") ? new com.example.hairbackend.domain.report.entity.embeddable.QSelectedStyles(forProperty("selectedStyles"), inits.get("selectedStyles")) : null;
         this.user = inits.isInitialized("user") ? new com.example.hairbackend.domain.user.entity.QUser(forProperty("user")) : null;
     }
 

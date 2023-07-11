@@ -9,36 +9,36 @@ import lombok.*;
 public class FaceAnalysisReportDto {
 
     // 1. 얼굴형 분석 보고서
-    private FaceShapeReport faceShapeReport;
+    private FaceShapeReport faceShapeReportDto;
 
     // 2. 상중하 분석 보고서
-    private FaceRatioReport faceRatioReport;
+    private FaceRatioReport faceRatioReportDto;
 
     // 3. 눈 크기 분석 보고서
-    private FaceFeatureReport faceFeatureReport;
+    private FaceFeatureReport faceFeatureReportDto;
 
     // 4. 관자놀이 여백 분석 보고서
-    private FaceTempleReport faceTempleReport;
+    private FaceTempleReport faceTempleReportDto;
 
     // 5. 인중 길이 분석 보고서
-    private FacePhiltrumReport facePhiltrumReport;
+    private FacePhiltrumReport facePhiltrumReportDto;
 
     // 6. 추천 스타일들
-    private RecommendedStyles recommendedStyles;
+    private RecommendedStylesDto recommendedStylesDto;
 
     // 6. 비추천 스타일들
-    private StylesToAvoid stylesToAvoid;
+    private StylesToAvoidDto stylesToAvoidDto;
 
     @Builder
-    public FaceAnalysisReportDto(FaceShapeReport faceShapeReport, FaceRatioReport faceRatioReport, FaceFeatureReport faceFeatureReport,
-                                 FacePhiltrumReport facePhiltrumReport, FaceTempleReport faceTempleReport,
-                                 RecommendedStyles recommendedStyles, StylesToAvoid stylesToAvoid){
-        this.faceShapeReport = faceShapeReport;
-        this.faceRatioReport = faceRatioReport;
-        this.faceFeatureReport = faceFeatureReport;
-        this.facePhiltrumReport = facePhiltrumReport;
-        this.faceTempleReport = faceTempleReport;
-        this.recommendedStyles = recommendedStyles;
-        this.stylesToAvoid = stylesToAvoid;
+    public FaceAnalysisReportDto(FaceShapeReport faceShapeReportDto, FaceRatioReport faceRatioReportDto, FaceFeatureReport faceFeatureReportDto,
+                                 FacePhiltrumReport facePhiltrumReportDto, FaceTempleReport faceTempleReportDto,
+                                 RecommendedStylesDto recommendedStylesDto, StylesToAvoidDto stylesToAvoidDto){
+        this.faceShapeReportDto = faceShapeReportDto;
+        this.faceRatioReportDto = faceRatioReportDto;
+        this.faceFeatureReportDto = faceFeatureReportDto;
+        this.facePhiltrumReportDto = facePhiltrumReportDto;
+        this.faceTempleReportDto = faceTempleReportDto;
+        this.recommendedStylesDto = recommendedStylesDto;
+        this.stylesToAvoidDto = stylesToAvoidDto;
     }
 }

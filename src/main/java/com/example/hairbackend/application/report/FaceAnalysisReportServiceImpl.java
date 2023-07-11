@@ -10,6 +10,10 @@ import com.example.hairbackend.domain.hair.entity.Enum.SentimentType;
 import com.example.hairbackend.domain.hair.service.HairBookService;
 import com.example.hairbackend.domain.report.dto.*;
 import com.example.hairbackend.domain.report.entity.*;
+import com.example.hairbackend.domain.report.entity.comparator.HairStyleScoreComparator;
+import com.example.hairbackend.domain.report.entity.embeddable.RecommendedStyles;
+import com.example.hairbackend.domain.report.entity.embeddable.SelectedStyles;
+import com.example.hairbackend.domain.report.entity.embeddable.StylesToAvoid;
 import com.example.hairbackend.domain.report.repository.*;
 import com.example.hairbackend.domain.report.service.FaceAnalysisReportService;
 import com.example.hairbackend.domain.user.entity.User;
@@ -17,6 +21,7 @@ import com.example.hairbackend.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import javax.swing.text.Style;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -53,22 +58,27 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
     }
 
     /**
-     * 사용자 이름 받아 사용자의 과거 검사 기록(UserFaceAnalysisResults)의 값을 리스트로 반환
-     * @param username
-     * @return
+     * @param username 사용자 이름
+     * @return 특정 user 의 FaceAnalysisReport 들의 리스트를 최신순으로 정렬하여 반환함
      */
     @Override
     public List<FaceAnalysisReport> getLatestFaceAnalysisReport(String username){
         User user = userRepository.findByName(username);
-        // 사용자의 모든 과거 검사 결과값을 최신순으로 정렬해서 반환
 
         return faceAnalysisReportRepository.findByUserIdOrderByCreatedDateDesc(user.getId());
     }
 
-    // 사용자 얼굴형 검사 결과 생성, 저장 후 id 반환
+    /**
+     * @param user 사용자
+     * @param processedFaceValue 가공된 얼굴 분석 값
+     * @return FaceAnalysisReport 를 생성, 생성된 것의 ID 를 반환
+     */
     public Long createFaceAnalysisReport(User user, ProcessedFaceValue processedFaceValue){
 
-        // 1. 얼굴형 검사 결과보고서 생성 / 1 ~ 5번은 바로 생성)
+        // 추천 / 비추천 스타일 선별
+        SelectedStyles selectedStyles = selectStyles(processedFaceValue);
+
+        // 얼굴형 ~ 인중 결과보고서 알맞게 초기화
         FaceAnalysisReport faceAnalysisReport = FaceAnalysisReport.builder()
                 .user(user)
                 .faceShapeReport(faceShapeReportRepository.getFaceShapeReportByType(processedFaceValue.getFaceShapeType(), processedFaceValue.getFaceLengthType()))
@@ -76,63 +86,108 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
                 .faceFeatureReport(faceFeatureReportRepository.getFaceFeatureReportByType(processedFaceValue.getFaceFeatureType()))
                 .faceTempleReport(faceTempleReportRepository.getFaceTempleReportByType(processedFaceValue.getFaceTempleType()))
                 .facePhiltrumReport(facePhiltrumReportRepository.getFacePhiltrumReportByType(processedFaceValue.getFacePhiltrumType()))
+                .selectedStyles(selectedStyles)
                 .build();
 
-        // 2. 추천 / 비추천 스타일 선정
-        SelectedStyles selectedStyles = selectStyles(processedFaceValue, faceAnalysisReport);
-
-        // 3. 추천 / 비추천 스타일에 대해 유효한 효과와 그 효과에 대한 설명 -> 유효한 효과 설명으로 저장
-        saveValidDescriptionOfEffect(selectedStyles.getRecommended(), true, processedFaceValue, faceAnalysisReport);
-        saveValidDescriptionOfEffect(selectedStyles.getWorst(), false, processedFaceValue, faceAnalysisReport);
+        // 3. 추천 / 비추천 스타일에 대해 유효한 효과 / 효과 설명 (DescriptionOfEffect) -> ValidDescriptionEffect 에 저장
+        saveValidDescriptionOfEffect(selectedStylesToHairStyleList(selectedStyles), processedFaceValue, faceAnalysisReport);
 
         // 이번 검사 id 값 반환
         return faceAnalysisReportRepository.save(faceAnalysisReport).getId();
     }
 
-    private SelectedStyles selectStyles(ProcessedFaceValue processedFaceValue, FaceAnalysisReport faceAnalysisReport){
+    private List<HairStyle> selectedStylesToHairStyleList(SelectedStyles selectedStyles){
+        List<HairStyle> hairStyles = new ArrayList<>();
+        hairStyles.add(selectedStyles.getRecommendedStyles().getRecommendedLength());
+        hairStyles.add(selectedStyles.getRecommendedStyles().getRecommendedBang());
+        hairStyles.add(selectedStyles.getRecommendedStyles().getRecommendedLayered());
+        hairStyles.add(selectedStyles.getRecommendedStyles().getRecommendedPerm());
+        hairStyles.add(selectedStyles.getStylesToAvoid().getWorstStyle());
+        hairStyles.add(selectedStyles.getStylesToAvoid().getSecondWorstStyle());
+        return hairStyles;
+    }
+
+    private SelectedStyles selectStyles(ProcessedFaceValue processedFaceValue){
         List<EffectOfStyle> effects = effectOfStyleRepository.getAllEffectOfStyle();
-        List<HairStyleScore> styleScores = createAllHairScoreList();
-        for(EffectOfStyle effect : effects){
+        // 모든 헤어스타일 MAP 에 삽입, 점수는 1.0으로 초기화
+        Map<HairStyle, Float> scoreProduct = initScoreMap();
+
+        // 모든 효과에 대한 점수를 계산하며, 유효하다면 같은 헤어스타일에 대해 누적곱을 진행한다.
+        for(EffectOfStyle effect : effects) {
             Float score = calculateEffectScore(processedFaceValue, effect);
             if (!(isValidEffect(effect, score)))
                 continue;
-            for(HairStyleScore styleScore : styleScores) {
-                if (!effect.getHairStyle().equals(styleScore.getHairStyle()))
-                    continue;
-                styleScore.setScore(styleScore.getScore() * score);
-                break;
-            }
+            scoreProduct.replace(effect.getHairStyle(), scoreProduct.get(effect.getHairStyle()) * score);
         }
-        List<HairStyle> recommended = new ArrayList<>();
-        recommended.add(styleScores.stream().filter(self->self.getHairStyle().getCategory().equals(Category.LENGTH)).sorted(Comparator.comparing(HairStyleScore::getScore)).collect(Collectors.toList()).get(0).getHairStyle());
-        faceAnalysisReport.setRecommendedLength(recommended.get(0));
-        faceAnalysisReport.setLengthWasEffectedBy(writeEffectedBy(recommended.get(0), processedFaceValue));
+        // 같은 헤어스타일에 대한 점수 누적 곱이 끝났으니 Map -> List 변경
+        List<HairStyleScore> scoreList = transferScoreMapToList(scoreProduct);
 
-        recommended.add(styleScores.stream().filter(self->self.getHairStyle().getCategory().equals(Category.BANG)).sorted(Comparator.comparing(HairStyleScore::getScore)).collect(Collectors.toList()).get(0).getHairStyle());
-        faceAnalysisReport.setRecommendedBang(recommended.get(1));
-        faceAnalysisReport.setBangWasEffectedBy(writeEffectedBy(recommended.get(1), processedFaceValue));
+        RecommendedStyles recommendedStyles = recommendStyles(scoreList, processedFaceValue);
+        StylesToAvoid stylesToAvoid = selectStylesToAvoid(scoreList, processedFaceValue);
 
-        recommended.add(styleScores.stream().filter(self->self.getHairStyle().getCategory().equals(Category.LAYERED)).sorted(Comparator.comparing(HairStyleScore::getScore)).collect(Collectors.toList()).get(0).getHairStyle());
-        faceAnalysisReport.setRecommendedLayered(recommended.get(2));
-        faceAnalysisReport.setLayeredWasEffectedBy(writeEffectedBy(recommended.get(2), processedFaceValue));
-
-        recommended.add(styleScores.stream().filter(self->self.getHairStyle().getCategory().equals(Category.PERM)).sorted(Comparator.comparing(HairStyleScore::getScore)).collect(Collectors.toList()).get(0).getHairStyle());
-        faceAnalysisReport.setRecommendedPerm(recommended.get(3));
-        faceAnalysisReport.setPermWasEffectedBy(writeEffectedBy(recommended.get(3), processedFaceValue));
-
-        List<HairStyleScore> worstTemp = styleScores.stream().sorted(Comparator.comparing(HairStyleScore::getScore).reversed()).collect(Collectors.toList()).subList(0,2);
-        List<HairStyle> worst = worstTemp.stream().map(HairStyleScore::getHairStyle).collect(Collectors.toList());
-
-        return new SelectedStyles(recommended, worst);
+        return SelectedStyles.builder()
+                .recommendedStyles(recommendedStyles)
+                .stylesToAvoid(stylesToAvoid)
+                .build();
     }
 
-    private List<HairStyleScore> createAllHairScoreList(){
-        List<HairStyleScore> styleScores = new ArrayList<>();
+    private Map<HairStyle, Float> initScoreMap(){
+        Map<HairStyle, Float> scoreList = new HashMap<>();
         HairStyle[] allStyles = HairStyle.values();
         for(HairStyle hairStyle : allStyles){
-            styleScores.add(new HairStyleScore(hairStyle, 1.0F));
+            scoreList.put(hairStyle, 1.0F);
         }
-        return styleScores;
+        return scoreList;
+    }
+
+    private List<HairStyleScore> transferScoreMapToList(Map<HairStyle, Float> scoreProduct){
+        List<HairStyleScore> hairStyleScores = new ArrayList<>();
+
+        HairStyle[] allStyles = HairStyle.values();
+        for(HairStyle hairStyle : allStyles){
+            hairStyleScores.add(new HairStyleScore(hairStyle, scoreProduct.get(hairStyle)));
+        }
+        return hairStyleScores;
+    }
+
+    private RecommendedStyles recommendStyles(List<HairStyleScore> scores, ProcessedFaceValue processedFaceValue){
+        HairStyle bestInLength = pickBestInCategory(Category.LENGTH, scores);
+        HairStyle bestInBang = pickBestInCategory(Category.BANG, scores);
+        HairStyle bestInLayered = pickBestInCategory(Category.LAYERED, scores);
+        HairStyle bestInPerm = pickBestInCategory(Category.PERM, scores);
+        return RecommendedStyles.builder()
+                .recommendedLength(bestInLength)
+                .lengthWasEffectedBy(writeEffectedBy(bestInLength, processedFaceValue))
+                .recommendedLength(bestInBang)
+                .lengthWasEffectedBy(writeEffectedBy(bestInBang, processedFaceValue))
+                .recommendedLayered(bestInLayered)
+                .layeredWasEffectedBy(writeEffectedBy(bestInLayered, processedFaceValue))
+                .recommendedPerm(bestInPerm)
+                .permWasEffectedBy(writeEffectedBy(bestInPerm, processedFaceValue))
+                .build();
+    }
+
+    private HairStyle pickBestInCategory(Category category, List<HairStyleScore> scores){
+        List<HairStyleScore> sameCategoryScores = scores.stream().filter(self->self.getHairStyle().getCategory().equals(category)).collect(Collectors.toList());
+        sameCategoryScores.sort(new HairStyleScoreComparator().reversed());
+        return sameCategoryScores.get(0).getHairStyle();
+    }
+
+    private StylesToAvoid selectStylesToAvoid(List<HairStyleScore> scores, ProcessedFaceValue processedFaceValue){
+        HairStyle worstStyle = pickWorstInAll(0, scores);
+        HairStyle secondWorstStyle = pickWorstInAll(1, scores);
+        return StylesToAvoid.builder()
+                .worstStyle(worstStyle)
+                .worstWasEffectedBy(writeEffectedBy(worstStyle, processedFaceValue))
+                .secondWorstStyle(secondWorstStyle)
+                .secondWorstWasEffectedBy(writeEffectedBy(secondWorstStyle, processedFaceValue))
+                .build();
+    }
+
+    private HairStyle pickWorstInAll(int worstIdx, List<HairStyleScore> scores){
+        List<HairStyleScore> allScores = scores;
+        allScores.sort(new HairStyleScoreComparator());
+        return allScores.get(worstIdx).getHairStyle();
     }
 
     private String writeEffectedBy(HairStyle hairStyle, ProcessedFaceValue processedFaceValue){
@@ -144,12 +199,13 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
                 continue;
             faceFeatureNames.addAll(getValidFaceFeature(processedFaceValue, effect)) ;
         }
+        // 중복된 얼굴 특징 제거
         Set<String> set = new HashSet<>(faceFeatureNames);
         StringBuilder ret = new StringBuilder();
         for(String s : set) {
             ret.append(s).append(", ");
         }
-        ret.delete(ret.length() - 2, ret.length() - 1);
+        ret.delete(ret.length() - 2, ret.length());
         return ret.toString();
     }
 
@@ -227,18 +283,17 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
         return ret;
     }
 
-
-    private void saveValidDescriptionOfEffect(List<HairStyle> hairStyles, Boolean isRecommended, ProcessedFaceValue processedFaceValue, FaceAnalysisReport faceAnalysisReport){
+    private void saveValidDescriptionOfEffect(List<HairStyle> hairStyles, ProcessedFaceValue processedFaceValue, FaceAnalysisReport faceAnalysisReport){
         for(HairStyle hairStyle : hairStyles){
             List<EffectOfStyle> effects = effectOfStyleRepository.getEffectsByHairStyle(hairStyle);
             for(EffectOfStyle effect : effects){
                 Float effectScore = calculateEffectScore(processedFaceValue, effect);
-                if(isValidEffect(effect, effectScore)){
-                    validDescriptionOfEffectRepository.save(ValidDescriptionOfEffect.builder()
-                           .descriptionOfEffect(descriptionOfEffectRepository.getDescriptionOfEffectByEffectIdAndIsRecommended(effect, isRecommended))
-                           .faceAnalysisReport(faceAnalysisReport)
-                           .build());
-                }
+                if(!isValidEffect(effect, effectScore))
+                    continue;
+                validDescriptionOfEffectRepository.save(ValidDescriptionOfEffect.builder()
+                       .descriptionOfEffect(descriptionOfEffectRepository.getDescriptionOfEffect(effect.getDescriptionOfEffect().getId()))
+                       .faceAnalysisReport(faceAnalysisReport)
+                       .build());
             }
         }
     }
@@ -257,7 +312,7 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
 
     // 각 효과별 한줄계산
     private Float calculateEffectScore(ProcessedFaceValue processedFaceValue, EffectOfStyle effectValues){
-        Float result = 1.0F;
+        float result = 1.0F;
 
         // 얼굴형
         FaceShapeType fst = processedFaceValue.getFaceShapeType();
@@ -330,26 +385,30 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
         return result;
     }
 
-    // 여기서부터는 구분되어야하는 함수
-    // 이미 만들어진 결과보고서의 id로 DTO 만들어서 반환함.
+    /**
+     * FaceAnalysisReportDto 반환
+     */
     @Override
     public FaceAnalysisReportDto createFaceAnalysisReportDto(Long faceAnalysisReportId){
         FaceAnalysisReport faceAnalysisReport = faceAnalysisReportRepository.findById(faceAnalysisReportId);
 
         return FaceAnalysisReportDto.builder()
-                .faceShapeReport(faceAnalysisReport.getFaceShapeReport())
-                .faceRatioReport(faceAnalysisReport.getFaceRatioReport())
-                .faceFeatureReport(faceAnalysisReport.getFaceFeatureReport())
-                .facePhiltrumReport(faceAnalysisReport.getFacePhiltrumReport())
-                .faceTempleReport(faceAnalysisReport.getFaceTempleReport())
-                .recommendedStyles(writeRecommendedStyle(faceAnalysisReport))
-                .stylesToAvoid(writeStylesToAvoid(faceAnalysisReport))
+                .faceShapeReportDto(faceAnalysisReport.getFaceShapeReport())
+                .faceRatioReportDto(faceAnalysisReport.getFaceRatioReport())
+                .faceFeatureReportDto(faceAnalysisReport.getFaceFeatureReport())
+                .facePhiltrumReportDto(faceAnalysisReport.getFacePhiltrumReport())
+                .faceTempleReportDto(faceAnalysisReport.getFaceTempleReport())
+                .recommendedStylesDto(writeRecommendedStyle(faceAnalysisReport))
+                .stylesToAvoidDto(writeStylesToAvoid(faceAnalysisReport))
                 .build();
     }
 
-    private RecommendedStyles writeRecommendedStyle(FaceAnalysisReport faceAnalysisReport){
+    /**
+     * FaceAnalysisReportDto . RecommendedStyles 을 반환
+     */
+    private RecommendedStylesDto writeRecommendedStyle(FaceAnalysisReport faceAnalysisReport){
 
-        return RecommendedStyles.builder()
+        return RecommendedStylesDto.builder()
                 .length(writeRecommendedStyleAndReason(faceAnalysisReport, Category.LENGTH))
                 .bang(writeRecommendedStyleAndReason(faceAnalysisReport, Category.BANG))
                 .layered(writeRecommendedStyleAndReason(faceAnalysisReport, Category.LAYERED))
@@ -357,15 +416,20 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
                 .build();
     }
 
+    /**
+     * FaceAnalysisReportDto . StylesToAvoid 를 반환
+     */
+    private StylesToAvoidDto writeStylesToAvoid(FaceAnalysisReport faceAnalysisReport){
 
-    private StylesToAvoid writeStylesToAvoid(FaceAnalysisReport faceAnalysisReport){
-
-        return StylesToAvoid.builder()
+        return StylesToAvoidDto.builder()
                 .worst(writeAvoidedStyleAndReason(faceAnalysisReport, 1))
                 .secondWorst(writeAvoidedStyleAndReason(faceAnalysisReport, 2))
                 .build();
     }
 
+    /**
+     * FaceAnalysisReportDto . RecommendedStyles . SelectedStyleAndReason 을 반환
+     */
     private SelectedStyleAndReason writeRecommendedStyleAndReason(FaceAnalysisReport faceAnalysisReport, Category category){
         SelectedReason selectedReason = writeSelectedReason(faceAnalysisReport, getRecommendedHair(faceAnalysisReport, category), true);
 
@@ -378,6 +442,9 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
                 .build();
     }
 
+    /**
+     * FaceAnalysisReportDto . StylesToAvoid . SelectedStyleAndReason 을 반환
+     */
     private SelectedStyleAndReason writeAvoidedStyleAndReason(FaceAnalysisReport faceAnalysisReport, int worstRank){
         SelectedReason selectedReason = writeSelectedReason(faceAnalysisReport, getWorstHair(faceAnalysisReport, worstRank), false);
 
@@ -390,50 +457,60 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
                 .build();
     }
 
-    private HairStyle getWorstHair(FaceAnalysisReport faceAnalysisReport, int worstRank){
-        if(worstRank == 1){
-            return faceAnalysisReport.getWorstStyle();
+    /**
+     * ======== writeRecommendedStyleAndReason() / writeAvoidedStyleAndReason() 종속 함수 ========
+     */
+
+    private HairStyle getRecommendedHair(FaceAnalysisReport faceAnalysisReport, Category category){
+        RecommendedStyles recommendedStyles = faceAnalysisReport.getSelectedStyles().getRecommendedStyles();
+
+        if(category.equals(Category.LENGTH)){
+            return recommendedStyles.getRecommendedLength();
         }
-        return faceAnalysisReport.getSecondWorstStyle();
+        else if(category.equals(Category.BANG)){
+            return recommendedStyles.getRecommendedBang();
+        }
+        else if(category.equals(Category.LAYERED)){
+            return recommendedStyles.getRecommendedLayered();
+        }
+        return recommendedStyles.getRecommendedPerm();
+    }
+
+
+    private String getRecommendedEffectedBy(FaceAnalysisReport faceAnalysisReport, Category category){
+        RecommendedStyles recommendedStyles = faceAnalysisReport.getSelectedStyles().getRecommendedStyles();
+
+        if(category.equals(Category.LENGTH)){
+            return recommendedStyles.getLengthWasEffectedBy();
+        }
+        else if(category.equals(Category.BANG)){
+            return recommendedStyles.getBangWasEffectedBy();
+        }
+        else if(category.equals(Category.LAYERED)){
+            return recommendedStyles.getLayeredWasEffectedBy();
+        }
+        return recommendedStyles.getPermWasEffectedBy();
+    }
+
+    private HairStyle getWorstHair(FaceAnalysisReport faceAnalysisReport, int worstRank){
+        StylesToAvoid stylesToAvoid = faceAnalysisReport.getSelectedStyles().getStylesToAvoid();
+
+        if(worstRank == 1){
+            return stylesToAvoid.getWorstStyle();
+        }
+        return stylesToAvoid.getSecondWorstStyle();
     }
 
     private String getWorstEffectedBy(FaceAnalysisReport faceAnalysisReport, int worstRank){
+        StylesToAvoid stylesToAvoid = faceAnalysisReport.getSelectedStyles().getStylesToAvoid();
          if(worstRank == 1){
-            return faceAnalysisReport.getWorstWasEffectedBy();
+            return stylesToAvoid.getWorstWasEffectedBy();
         }
-        return faceAnalysisReport.getSecondWorstWasEffectedBy();
-    }
-    private HairStyle getRecommendedHair(FaceAnalysisReport faceAnalysisReport, Category category){
-        if(category.equals(Category.LENGTH)){
-            return faceAnalysisReport.getRecommendedLength();
-        }
-        else if(category.equals(Category.BANG)){
-            return faceAnalysisReport.getRecommendedBang();
-        }
-        else if(category.equals(Category.LAYERED)){
-            return faceAnalysisReport.getRecommendedLayered();
-        }
-        return faceAnalysisReport.getRecommendedPerm();
-    }
-    private String getRecommendedEffectedBy(FaceAnalysisReport faceAnalysisReport, Category category){
-        if(category.equals(Category.LENGTH)){
-            return faceAnalysisReport.getLengthWasEffectedBy();
-        }
-        else if(category.equals(Category.BANG)){
-            return faceAnalysisReport.getBangWasEffectedBy();
-        }
-        else if(category.equals(Category.LAYERED)){
-            return faceAnalysisReport.getLayeredWasEffectedBy();
-        }
-        return faceAnalysisReport.getPermWasEffectedBy();
+        return stylesToAvoid.getSecondWorstWasEffectedBy();
     }
 
     private String writeEffectedBy(String effectedBy){
         return effectedBy + "(이)가 영향을 미쳤어요.";
-    }
-
-    private String writeWrittenAbout(String effectedBy){
-        return "다양한 추천 이유 중, " + effectedBy + "의 특징을 반영해서 작성하였어요.";
     }
 
     private String getSingleImgUrl(List<String> imgUrls){
@@ -442,8 +519,17 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
         return imgUrls.get(0);
     }
 
+    /**
+     * ==========================================================================================
+     */
+
+    /**
+     * FaceAnalysisReportDto . RecommendedStyles / StylesToAvoid . SelectedStyleAndReason . SelectedReason 을 반환
+     */
     private SelectedReason writeSelectedReason(FaceAnalysisReport faceAnalysisReport, HairStyle hairStyle, Boolean isRecommended){
-        List<ValidDescriptionOfEffect> descriptionOfEffects = validDescriptionOfEffectRepository.findByFaceAnalysisReportIdAndHairStyle(faceAnalysisReport.getId(), hairStyle);
+        List<ValidDescriptionOfEffect> validDescriptionOfEffectList = faceAnalysisReport.getValidDescriptionOfEffects().stream()
+                .filter(self->self.getDescriptionOfEffect().getEffectOfStyle().getHairStyle().equals(hairStyle))
+                .collect(Collectors.toList());
 
         SelectedReasonBody reason = SelectedReasonBody.builder()
                 .title(getReasonTitle(hairStyle, isRecommended)).build();
@@ -451,40 +537,61 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
         SelectedReasonBody preferredStyling = SelectedReasonBody.builder()
                 .title(getPreferredStylingTitle(hairStyle, isRecommended)).build();
 
-        for (ValidDescriptionOfEffect vEffect : descriptionOfEffects){
-            SentimentType sentimentType = vEffect.getDescriptionOfEffect().getEffectOfStyle().getSentimentType();
-            // 1. 긍정인 경우
-            if(isDescriptionForReason(sentimentType, isRecommended)){
-                // List 도 외부에서 값을 추가하는 건 피해야하는 행위인가?
-                reason.getSummery().add(vEffect.getDescriptionOfEffect().getSubMessage()); // 추천하는 이유 한줄요약
-                reason.getParagraphs().add(vEffect.getDescriptionOfEffect().getMessage()); // 추천하는 이유 설명
+        for (ValidDescriptionOfEffect validEffect : validDescriptionOfEffectList){
+            SentimentType sentimentType = validEffect.getDescriptionOfEffect().getEffectOfStyle().getSentimentType();
+            // 1. 추천 && 긍정
+            if(isRecommended && sentimentType.equals(SentimentType.POSITIVE)){
+                reason.getSummery().add(validEffect.getDescriptionOfEffect().getSubMessageForRecommended());
+                reason.getParagraphs().add(validEffect.getDescriptionOfEffect().getMessageForRecommended());
             }
-            // 2. 부정인 경우
+            // 2. 추천 && 부정
+            else if(isRecommended){
+                preferredStyling.getSummery().add(validEffect.getDescriptionOfEffect().getSubMessageForRecommended());
+                preferredStyling.getParagraphs().add(validEffect.getDescriptionOfEffect().getMessageForRecommended());
+            }
+            // 3. 비추 && 긍정
+            else if(!isRecommended && sentimentType.equals(SentimentType.POSITIVE)){
+                preferredStyling.getSummery().add(validEffect.getDescriptionOfEffect().getSubMessageForToAvoid());
+                preferredStyling.getParagraphs().add(validEffect.getDescriptionOfEffect().getMessageForToAvoid());
+            }
+            // 4. 비추 && 부정
             else {
-                preferredStyling.getSummery().add(vEffect.getDescriptionOfEffect().getSubMessage()); // 더 어울릴 수 있는 스타일링 한줄요약
-                preferredStyling.getParagraphs().add(vEffect.getDescriptionOfEffect().getMessage()); // 더 어울릴 수 있는 스타일링 설명
+                reason.getSummery().add(validEffect.getDescriptionOfEffect().getSubMessageForToAvoid());
+                reason.getParagraphs().add(validEffect.getDescriptionOfEffect().getMessageForToAvoid());
             }
         }
 
         return SelectedReason.builder()
                 .reason(reason)
                 .preferredStyling(preferredStyling)
-                .writtenAbout(writeWrittenAbout(getEffectedBy(faceAnalysisReport, hairStyle)))
+                .writtenAbout(writeWrittenAbout(getFaceAnalysisReportEffectedBy(faceAnalysisReport, hairStyle)))
                 .imgUrls(hairBookService.getHairImgUrlListByHairStyle(hairStyle))
                 .build();
     }
 
-    private String getEffectedBy(FaceAnalysisReport faceAnalysisReport, HairStyle hairStyle){
-        if(hairStyle.getCategory().equals(Category.LENGTH)) {
-            return faceAnalysisReport.getLengthWasEffectedBy();
+    /**
+     * ============================== writeSelectionReason() 종속 함수 ==============================
+    */
+
+    private String getFaceAnalysisReportEffectedBy(FaceAnalysisReport faceAnalysisReport, HairStyle hairStyle){
+        RecommendedStyles recommendedStyles = faceAnalysisReport.getSelectedStyles().getRecommendedStyles();
+        StylesToAvoid stylesToAvoid = faceAnalysisReport.getSelectedStyles().getStylesToAvoid();
+        if(hairStyle.equals(recommendedStyles.getRecommendedLength())) {
+            return recommendedStyles.getLengthWasEffectedBy();
         }
-        else if(hairStyle.getCategory().equals(Category.BANG)){
-            return faceAnalysisReport.getBangWasEffectedBy();
+        else if(hairStyle.equals(recommendedStyles.getRecommendedBang())) {
+            return recommendedStyles.getBangWasEffectedBy();
         }
-        else if(hairStyle.getCategory().equals(Category.LAYERED)){
-            return faceAnalysisReport.getLayeredWasEffectedBy();
+        else if(hairStyle.equals(recommendedStyles.getRecommendedLayered())) {
+            return recommendedStyles.getLayeredWasEffectedBy();
         }
-        return faceAnalysisReport.getPermWasEffectedBy();
+        else if(hairStyle.equals(recommendedStyles.getRecommendedPerm())) {
+            return recommendedStyles.getPermWasEffectedBy();
+        }
+        else if(hairStyle.equals(stylesToAvoid.getWorstStyle())){
+            return stylesToAvoid.getWorstWasEffectedBy();
+        }
+        return stylesToAvoid.getSecondWorstWasEffectedBy();
     }
     private boolean isDescriptionForReason(SentimentType sentimentType, Boolean isRecommended){
         int ret;
@@ -495,6 +602,10 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
         if(!isRecommended)
             ret *= -1;
         return ret >= 0;
+    }
+
+    private String writeWrittenAbout(String effectedBy){
+        return "다양한 추천 이유 중, " + effectedBy + "의 특징을 반영해서 작성하였어요.";
     }
 
     private String getReasonTitle(HairStyle hairStyle, Boolean isRecommended){
@@ -509,6 +620,9 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
         return hairStyle.getName() + " 대신 할 수 있는 스타일";
     }
 
+    /**
+     * ==========================================================================================
+    */
 
 
 

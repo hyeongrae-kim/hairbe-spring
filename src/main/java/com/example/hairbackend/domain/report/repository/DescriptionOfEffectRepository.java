@@ -5,5 +5,5 @@ import com.example.hairbackend.domain.report.entity.EffectOfStyle;
 
 public interface DescriptionOfEffectRepository {
     DescriptionOfEffect getDescriptionOfEffect(Long effectId);
-    DescriptionOfEffect getDescriptionOfEffectByEffectIdAndIsRecommended(EffectOfStyle effect, Boolean isRecommended);
+//    DescriptionOfEffect getDescriptionOfEffectByEffectIdAndIsRecommended(EffectOfStyle effect, Boolean isRecommended);
 }

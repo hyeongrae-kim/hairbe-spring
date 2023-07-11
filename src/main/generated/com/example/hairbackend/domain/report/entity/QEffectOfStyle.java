@@ -18,13 +18,15 @@ public class QEffectOfStyle extends EntityPathBase<EffectOfStyle> {
 
     private static final long serialVersionUID = 1134606779L;
 
+    private static final PathInits INITS = PathInits.DIRECT2;
+
     public static final QEffectOfStyle effectOfStyle = new QEffectOfStyle("effectOfStyle");
 
     public final NumberPath<Float> appropriateRatio = createNumber("appropriateRatio", Float.class);
 
-    public final ListPath<DescriptionOfEffect, QDescriptionOfEffect> descriptionOfEffects = this.<DescriptionOfEffect, QDescriptionOfEffect>createList("descriptionOfEffects", DescriptionOfEffect.class, QDescriptionOfEffect.class, PathInits.DIRECT2);
+    public final QDescriptionOfEffect descriptionOfEffect;
 
-    public final StringPath effectDescription = createString("effectDescription");
+    public final StringPath effectDetail = createString("effectDetail");
 
     public final NumberPath<Float> featureBig = createNumber("featureBig", Float.class);
 
@@ -71,15 +73,24 @@ public class QEffectOfStyle extends EntityPathBase<EffectOfStyle> {
     public final EnumPath<com.example.hairbackend.domain.hair.entity.Enum.HairStyle> validOnSpecificLength = createEnum("validOnSpecificLength", com.example.hairbackend.domain.hair.entity.Enum.HairStyle.class);
 
     public QEffectOfStyle(String variable) {
-        super(EffectOfStyle.class, forVariable(variable));
+        this(EffectOfStyle.class, forVariable(variable), INITS);
     }
 
     public QEffectOfStyle(Path<? extends EffectOfStyle> path) {
-        super(path.getType(), path.getMetadata());
+        this(path.getType(), path.getMetadata(), PathInits.getFor(path.getMetadata(), INITS));
     }
 
     public QEffectOfStyle(PathMetadata metadata) {
-        super(EffectOfStyle.class, metadata);
+        this(metadata, PathInits.getFor(metadata, INITS));
+    }
+
+    public QEffectOfStyle(PathMetadata metadata, PathInits inits) {
+        this(EffectOfStyle.class, metadata, inits);
+    }
+
+    public QEffectOfStyle(Class<? extends EffectOfStyle> type, PathMetadata metadata, PathInits inits) {
+        super(type, metadata, inits);
+        this.descriptionOfEffect = inits.isInitialized("descriptionOfEffect") ? new QDescriptionOfEffect(forProperty("descriptionOfEffect"), inits.get("descriptionOfEffect")) : null;
     }
 
 }

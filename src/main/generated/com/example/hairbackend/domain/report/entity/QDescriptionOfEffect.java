@@ -26,11 +26,13 @@ public class QDescriptionOfEffect extends EntityPathBase<DescriptionOfEffect> {
 
     public final NumberPath<Long> id = createNumber("id", Long.class);
 
-    public final BooleanPath isRecommended = createBoolean("isRecommended");
+    public final StringPath MessageForRecommended = createString("MessageForRecommended");
 
-    public final StringPath message = createString("message");
+    public final StringPath MessageForToAvoid = createString("MessageForToAvoid");
 
-    public final StringPath subMessage = createString("subMessage");
+    public final StringPath subMessageForRecommended = createString("subMessageForRecommended");
+
+    public final StringPath subMessageForToAvoid = createString("subMessageForToAvoid");
 
     public QDescriptionOfEffect(String variable) {
         this(DescriptionOfEffect.class, forVariable(variable), INITS);
@@ -50,7 +52,7 @@ public class QDescriptionOfEffect extends EntityPathBase<DescriptionOfEffect> {
 
     public QDescriptionOfEffect(Class<? extends DescriptionOfEffect> type, PathMetadata metadata, PathInits inits) {
         super(type, metadata, inits);
-        this.effectOfStyle = inits.isInitialized("effectOfStyle") ? new QEffectOfStyle(forProperty("effectOfStyle")) : null;
+        this.effectOfStyle = inits.isInitialized("effectOfStyle") ? new QEffectOfStyle(forProperty("effectOfStyle"), inits.get("effectOfStyle")) : null;
     }
 
 }

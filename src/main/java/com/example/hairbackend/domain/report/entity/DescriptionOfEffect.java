@@ -12,16 +12,18 @@ import javax.persistence.*;
 public class DescriptionOfEffect {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+//    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "description_of_effect_id")
     private Long id;
 
-    @ManyToOne
+    @OneToOne
+    @MapsId
     @JoinColumn(name = "effect_of_style_id")
     private EffectOfStyle effectOfStyle;
 
-    private Boolean isRecommended;
-    private String subMessage;
-    private String message;
+    private String subMessageForRecommended;
+    private String MessageForRecommended;
 
+    private String subMessageForToAvoid;
+    private String MessageForToAvoid;
 }

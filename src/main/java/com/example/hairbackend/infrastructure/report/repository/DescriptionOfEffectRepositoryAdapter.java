@@ -6,18 +6,15 @@ import com.example.hairbackend.domain.report.repository.DescriptionOfEffectRepos
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.NoSuchElementException;
+
 @Component
 @RequiredArgsConstructor
 public class DescriptionOfEffectRepositoryAdapter implements DescriptionOfEffectRepository {
 
     private final JpaDescriptionOfEffectRepository jpaDescriptionOfEffectRepository;
     @Override
-    public DescriptionOfEffect getDescriptionOfEffect(Long effectId) {
-        return jpaDescriptionOfEffectRepository.findById(effectId).get();
-    }
-
-    @Override
-    public DescriptionOfEffect getDescriptionOfEffectByEffectIdAndIsRecommended(EffectOfStyle effect, Boolean isRecommended) {
-        return jpaDescriptionOfEffectRepository.findDescriptionOfEffectByEffectOfStyleAndIsRecommended(effect, isRecommended);
+    public DescriptionOfEffect getDescriptionOfEffect(Long descriptionOfEffectId) {
+        return jpaDescriptionOfEffectRepository.findById(descriptionOfEffectId).orElseThrow(NoSuchElementException::new);
     }
 }

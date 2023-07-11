@@ -2,11 +2,13 @@ package com.example.hairbackend.domain.report.entity;
 
 import com.example.hairbackend.domain.common.BaseEntity;
 import com.example.hairbackend.domain.hair.entity.Enum.HairStyle;
+import com.example.hairbackend.domain.report.entity.embeddable.RecommendedStyles;
+import com.example.hairbackend.domain.report.entity.embeddable.SelectedStyles;
+import com.example.hairbackend.domain.report.entity.embeddable.StylesToAvoid;
 import com.example.hairbackend.domain.user.entity.User;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import javax.persistence.*;
 import java.util.ArrayList;
@@ -14,7 +16,6 @@ import java.util.List;
 
 @Entity
 @Getter
-@Setter
 @NoArgsConstructor
 // 얼굴형 분석 결과보고서.
 public class FaceAnalysisReport extends BaseEntity {
@@ -53,37 +54,25 @@ public class FaceAnalysisReport extends BaseEntity {
     @JoinColumn(name = "face_philtrum_report_id")
     private FacePhiltrumReport facePhiltrumReport;
 
-    // 6. 사용자 추천 / 비추천 헤어
-    private HairStyle RecommendedLength;
-    private String lengthWasEffectedBy;
-
-    private HairStyle RecommendedBang;
-    private String bangWasEffectedBy;
-
-    private HairStyle RecommendedLayered;
-    private String layeredWasEffectedBy;
-
-    private HairStyle RecommendedPerm;
-    private String permWasEffectedBy;
-
-    private HairStyle worstStyle;
-    private String worstWasEffectedBy;
-
-    private HairStyle secondWorstStyle;
-    private String secondWorstWasEffectedBy;
+    // 6. 선택된 헤어스타일들 / 그 이유
+    private SelectedStyles selectedStyles;
 
     // 7. 사용자가 추천 / 비추천 받은 스타일들에 대한 추천 이유 / 비추천 이유 설명글 id
     @OneToMany(mappedBy = "faceAnalysisReport")
     private List<ValidDescriptionOfEffect> ValidDescriptionOfEffects = new ArrayList<>();
 
     @Builder
-    FaceAnalysisReport(User user, FaceShapeReport faceShapeReport, FaceRatioReport faceRatioReport, FaceFeatureReport faceFeatureReport, FaceTempleReport faceTempleReport, FacePhiltrumReport facePhiltrumReport){
+    FaceAnalysisReport(User user, FaceShapeReport faceShapeReport, FaceRatioReport faceRatioReport, FaceFeatureReport faceFeatureReport, FaceTempleReport faceTempleReport, FacePhiltrumReport facePhiltrumReport, SelectedStyles selectedStyles){
         this.user = user;
         this.faceShapeReport = faceShapeReport;
         this.faceRatioReport = faceRatioReport;
         this.faceFeatureReport = faceFeatureReport;
         this.faceTempleReport = faceTempleReport;
         this.facePhiltrumReport = facePhiltrumReport;
+        this.selectedStyles = selectedStyles;
     }
 
+    public void setUser(User user) {
+        this.user = user;
+    }
 }

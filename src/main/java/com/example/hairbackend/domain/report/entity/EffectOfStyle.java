@@ -8,8 +8,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
-import java.util.ArrayList;
-import java.util.List;
+import javax.validation.constraints.NotNull;
 
 @Entity
 @Getter
@@ -21,15 +20,17 @@ public class EffectOfStyle {
     @Column(name = "effect_of_style_id")
     private Long id;
 
-    @OneToMany(mappedBy = "effectOfStyle")
-    private List<DescriptionOfEffect> descriptionOfEffects = new ArrayList<>();
-
     private String name;
-    private String effectDescription;
+    private String effectDetail;
+    @NotNull
     private HairStyle hairStyle;
     private HairStyle validOnSpecificLength; // 특정 기장에 대해서만 유효해지는 효과를 구분하기 위함
     @Enumerated
     private SentimentType sentimentType;
+
+    @OneToOne(mappedBy = "effectOfStyle")
+    @PrimaryKeyJoinColumn
+    private DescriptionOfEffect descriptionOfEffect;
 
     /**
      * TODO : 1. jpa insert 될 때 default 값을 1로 지정하는 것이 바람직해보인다.
