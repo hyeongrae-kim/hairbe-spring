@@ -4,7 +4,6 @@ import com.example.hairbackend.domain.report.entity.*;
 import lombok.*;
 
 @Getter
-@Setter
 @NoArgsConstructor(access = AccessLevel.PUBLIC)
 // 얼굴형 분석 결과보고서 전달하는 DTO
 public class FaceAnalysisReportDto {

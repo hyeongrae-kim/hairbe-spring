@@ -1,15 +1,14 @@
 package com.example.hairbackend.domain.report.dto;
 
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
+import java.util.ArrayList;
 import java.util.List;
 @Getter
-@Setter
-@NoArgsConstructor
+@Builder
+@AllArgsConstructor
 public class SelectedReasonBody {
     private String title;
-    private List<String> summery;
-    private List<String> paragraphs;
+    private List<String> summery = new ArrayList<>();
+    private List<String> paragraphs = new ArrayList<>();
 }

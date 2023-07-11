@@ -1,12 +1,10 @@
 package com.example.hairbackend.domain.report.dto;
 
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Getter
-@Setter
-@NoArgsConstructor
+@Builder
+@AllArgsConstructor
 public class StylesToAvoid {
     private SelectedStyleAndReason worst;
     private SelectedStyleAndReason secondWorst;

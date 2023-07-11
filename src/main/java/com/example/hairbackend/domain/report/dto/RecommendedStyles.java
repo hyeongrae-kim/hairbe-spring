@@ -1,18 +1,19 @@
 package com.example.hairbackend.domain.report.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Getter
-@Setter
 @NoArgsConstructor
-@AllArgsConstructor
 public class RecommendedStyles {
     private SelectedStyleAndReason length;
     private SelectedStyleAndReason bang;
     private SelectedStyleAndReason layered;
     private SelectedStyleAndReason perm;
-
+    @Builder
+    RecommendedStyles(SelectedStyleAndReason length, SelectedStyleAndReason bang, SelectedStyleAndReason layered, SelectedStyleAndReason perm){
+        this.length = length;
+        this.bang = bang;
+        this.layered = layered;
+        this.perm = perm;
+    }
 }

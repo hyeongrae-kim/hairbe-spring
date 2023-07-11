@@ -1,4 +1,4 @@
-package com.example.hairbackend.application.util;
+package com.example.hairbackend.domain.report.dto.util;
 
 import org.springframework.web.multipart.MultipartFile;
 
