@@ -7,8 +7,8 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 
 public interface FaceImageService{
-    FaceImage createFaceImage(MultipartFile multipartFile, String username) throws IOException;
-    FaceImage getFaceImageFile(String userId) throws Exception;
+    FaceImage createFaceImage(MultipartFile multipartFile,String imgByteArray, String username) throws IOException;
+    String getFaceImageFile(String imgFileName) throws Exception;
     boolean existsFaceImageByUserName(String username);
     boolean existsFaceImageByImageName(String imageName);
     void duplicatedImageName(String imageName);

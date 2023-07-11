@@ -18,6 +18,11 @@ public class FaceImageRepositoryAdapter implements FaceImageRepository {
     }
 
     @Override
+    public FaceImage findById(Long id) {
+        return jpaFaceImageRepository.findById(id).orElseThrow(() -> new FileNotFoundException("파일을 찾지 못했습니다."));
+    }
+
+    @Override
     public boolean existsByUserName(String username) {
         return jpaFaceImageRepository.existsByUserName(username);
     }

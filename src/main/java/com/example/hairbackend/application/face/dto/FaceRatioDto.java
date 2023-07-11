@@ -1,11 +1,12 @@
 package com.example.hairbackend.application.face.dto;
 
 import com.example.hairbackend.domain.face.entity.FaceRatio;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 @Getter
-@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class FaceRatioDto {
     private Float upperFace;
     private Float midFace;
@@ -26,6 +27,19 @@ public class FaceRatioDto {
                 .faceWidth(faceWidth)
                 .eyesRatio(eyesRatio)
                 .philtrumRatio(philtrumRatio)
+                .build();
+    }
+
+    public static FaceRatioDto fromEntity(FaceRatio faceRatio){
+        return FaceRatioDto.builder()
+                .upperFace(faceRatio.getUpperFace())
+                .midFace(faceRatio.getMidFace())
+                .lowerFace(faceRatio.getLowerFace())
+                .templeRatio(faceRatio.getTempleRatio())
+                .faceHeight(faceRatio.getFaceHeight())
+                .faceWidth(faceRatio.getFaceWidth())
+                .eyesRatio(faceRatio.getEyesRatio())
+                .philtrumRatio(faceRatio.getPhiltrumRatio())
                 .build();
     }
 }
