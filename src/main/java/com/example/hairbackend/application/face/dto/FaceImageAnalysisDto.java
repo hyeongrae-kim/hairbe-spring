@@ -1,20 +1,21 @@
 package com.example.hairbackend.application.face.dto;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
+import com.example.hairbackend.domain.face.entity.FaceAnalysis;
+import lombok.Builder;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 @Getter
-@Setter
-@NoArgsConstructor
+@Builder
 public class FaceImageAnalysisDto {
-    @JsonProperty("face_ratio")
     private FaceRatioDto faceRatio;
-    @JsonProperty("face_point")
     private FacePointDto facePoint;
-    @JsonProperty("face_feature")
-    private FaceFeatureDto faceFeature;
-    @JsonProperty("image")
-    private String image;
+    private String imgPath;
+
+    public static FaceImageAnalysisDto of(FaceAnalysis faceAnalysis, String imgPath){
+        return FaceImageAnalysisDto.builder()
+                .faceRatio(FaceRatioDto.fromEntity(faceAnalysis.getFaceRatio()))
+                .facePoint(FacePointDto.fromEntity(faceAnalysis.getFacePoint()))
+                .imgPath(imgPath)
+                .build();
+    }
 }

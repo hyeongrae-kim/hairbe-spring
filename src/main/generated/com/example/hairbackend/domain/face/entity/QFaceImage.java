@@ -27,7 +27,7 @@ public class QFaceImage extends EntityPathBase<FaceImage> {
     //inherited
     public final DateTimePath<java.time.LocalDateTime> createdDate = _super.createdDate;
 
-    public final StringPath cropFilePath = createString("cropFilePath");
+    public final StringPath cropFilename = createString("cropFilename");
 
     public final NumberPath<Long> id = createNumber("id", Long.class);
 
@@ -35,8 +35,6 @@ public class QFaceImage extends EntityPathBase<FaceImage> {
     public final DateTimePath<java.time.LocalDateTime> modifiedDate = _super.modifiedDate;
 
     public final StringPath originalFilename = createString("originalFilename");
-
-    public final StringPath originalFilePath = createString("originalFilePath");
 
     public final StringPath serverFilename = createString("serverFilename");
 
