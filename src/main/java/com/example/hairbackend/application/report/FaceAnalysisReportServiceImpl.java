@@ -42,6 +42,12 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
     private final FacePhiltrumReportRepository facePhiltrumReportRepository;
     private final HairBookService hairBookService;
 
+    /**
+     * ==================================== create() ====================================
+     * @param username
+     * @param analysisFaceId
+     * @return
+     */
     @Override
     public FaceAnalysisReportDto create(String username, Long analysisFaceId) {
         User user = userRepository.findByName(username);
@@ -69,13 +75,14 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
     }
 
     /**
+     * =================== create () . createFaceAnalysisReport() =================
      * @param user 사용자
      * @param processedFaceValue 가공된 얼굴 분석 값
-     * @return FaceAnalysisReport 를 생성, 생성된 것의 ID 를 반환
+     * @return FaceAnalysisReport 를 생성, 생성된 FaceAnalysisReport 의 ID 를 반환
      */
     public Long createFaceAnalysisReport(User user, ProcessedFaceValue processedFaceValue){
 
-        // 추천 / 비추천 스타일 선별
+        // 추천 / 비추천 헤어스타일 선별
         SelectedStyles selectedStyles = selectStyles(processedFaceValue);
 
         // 얼굴형 ~ 인중 결과보고서 알맞게 초기화
@@ -96,17 +103,11 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
         return faceAnalysisReportRepository.save(faceAnalysisReport).getId();
     }
 
-    private List<HairStyle> selectedStylesToHairStyleList(SelectedStyles selectedStyles){
-        List<HairStyle> hairStyles = new ArrayList<>();
-        hairStyles.add(selectedStyles.getRecommendedStyles().getRecommendedLength());
-        hairStyles.add(selectedStyles.getRecommendedStyles().getRecommendedBang());
-        hairStyles.add(selectedStyles.getRecommendedStyles().getRecommendedLayered());
-        hairStyles.add(selectedStyles.getRecommendedStyles().getRecommendedPerm());
-        hairStyles.add(selectedStyles.getStylesToAvoid().getWorstStyle());
-        hairStyles.add(selectedStyles.getStylesToAvoid().getSecondWorstStyle());
-        return hairStyles;
-    }
-
+    /**
+     * ======= create() . createFaceAnalysisReport() . selectStyles() =======
+     * @param processedFaceValue
+     * @return
+     */
     private SelectedStyles selectStyles(ProcessedFaceValue processedFaceValue){
         List<EffectOfStyle> effects = effectOfStyleRepository.getAllEffectOfStyle();
         // 모든 헤어스타일 MAP 에 삽입, 점수는 1.0으로 초기화
@@ -129,6 +130,12 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
                 .recommendedStyles(recommendedStyles)
                 .stylesToAvoid(stylesToAvoid)
                 .build();
+    }
+
+    // 유효한 효과인지 확인
+    private boolean isValidEffect(EffectOfStyle effect, Float effectScore){
+        return (effect.getSentimentType().equals(SentimentType.NEGATIVE) && effectScore < 1.0)
+                || (effect.getSentimentType().equals(SentimentType.POSITIVE) && effectScore > 1.0);
     }
 
     private Map<HairStyle, Float> initScoreMap(){
@@ -209,108 +216,18 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
         return ret.toString();
     }
 
-    private List<String> getValidFaceFeature(ProcessedFaceValue processedFaceValue, EffectOfStyle effectValues){
-        List<String> ret = new ArrayList<>();
-
-        // 얼굴형
-        FaceShapeType fst = processedFaceValue.getFaceShapeType();
-        if(fst.equals(FaceShapeType.ROUND) && effectValues.getRoundFaceShape() != 1.0){
-            ret.add("'둥근형 얼굴'");
-        }
-        else if(fst.equals(FaceShapeType.OVAL) && effectValues.getOvalFaceShape() != 1.0){
-            ret.add("'계란형 얼굴'");
-        }
-
-        // 이목구비 크기
-        FaceFeatureType fft = processedFaceValue.getFaceFeatureType();
-        if(fft.equals(FaceFeatureType.LARGE_EYE) && effectValues.getFeatureBig() != 1.0){
-            ret.add("'큰 눈'");
-        }
-        else if(fft.equals(FaceFeatureType.SMALL_EYE)){
-            ret.add("'수수한 눈'");
-        }
-        else if(fft.equals(FaceFeatureType.WELL_PROPORTIONED)){
-            ret.add("'적절한 크기의 눈'");
-        }
-        // 옆광대
-        if(fst.getCheekbone()){
-            ret.add("'옆 광대'");
-        }
-        // 옆광대
-        JawShapeType jst = fst.getJawShape();
-        if(jst.equals(JawShapeType.SQUARE) || jst.equals(JawShapeType.DIAMOND)){
-            ret.add("'옆 턱'");
-        }
-
-        // 얼굴 가로 세로 비율
-        FaceLengthType flt = processedFaceValue.getFaceLengthType();
-        if(flt.equals(FaceLengthType.SHORT)){
-            ret.add("'짧은 얼굴'");
-        }
-        else if(flt.equals(FaceLengthType.LONG)) {
-            ret.add("'긴 얼굴'");
-        }
-
-        // 상 중 하안부
-        FaceRatioType frt = processedFaceValue.getFaceRatioType();
-        if(frt.equals(FaceRatioType.LONG_UPPER)){
-            ret.add("'긴 상안부'");
-        }
-        else if(frt.equals(FaceRatioType.LONG_MIDDLE)){
-            ret.add("'긴 중안부'");
-        }
-        else if(frt.equals(FaceRatioType.LONG_LOWER)){
-            ret.add("'긴 하안부'");
-        }
-        else if(frt.equals(FaceRatioType.SHORT_UPPER)){
-            ret.add("'짧은 상안부'");
-        }
-        else if(frt.equals(FaceRatioType.SHORT_MIDDLE)){
-            ret.add("'짧은 중안부'");
-        }
-        else if(frt.equals(FaceRatioType.SHORT_LOWER)){
-            ret.add("'짧은 하안부'");
-        }
-
-        // 인중 긴지
-        if(processedFaceValue.getFacePhiltrumType().equals(FacePhiltrumType.LONG)){
-            ret.add("'긴 인중'");
-        }
-        // 관자놀이 여백 있는지
-        if(processedFaceValue.getFaceTempleType().equals(FaceTempleType.WIDE)){
-            ret.add("'관자놀이 쪽 여백'");
-        }
-        return ret;
+    private List<HairStyle> selectedStylesToHairStyleList(SelectedStyles selectedStyles){
+        List<HairStyle> hairStyles = new ArrayList<>();
+        hairStyles.add(selectedStyles.getRecommendedStyles().getRecommendedLength());
+        hairStyles.add(selectedStyles.getRecommendedStyles().getRecommendedBang());
+        hairStyles.add(selectedStyles.getRecommendedStyles().getRecommendedLayered());
+        hairStyles.add(selectedStyles.getRecommendedStyles().getRecommendedPerm());
+        hairStyles.add(selectedStyles.getStylesToAvoid().getWorstStyle());
+        hairStyles.add(selectedStyles.getStylesToAvoid().getSecondWorstStyle());
+        return hairStyles;
     }
 
-    private void saveValidDescriptionOfEffect(List<HairStyle> hairStyles, ProcessedFaceValue processedFaceValue, FaceAnalysisReport faceAnalysisReport){
-        for(HairStyle hairStyle : hairStyles){
-            List<EffectOfStyle> effects = effectOfStyleRepository.getEffectsByHairStyle(hairStyle);
-            for(EffectOfStyle effect : effects){
-                Float effectScore = calculateEffectScore(processedFaceValue, effect);
-                if(!isValidEffect(effect, effectScore))
-                    continue;
-                validDescriptionOfEffectRepository.save(ValidDescriptionOfEffect.builder()
-                       .descriptionOfEffect(descriptionOfEffectRepository.getDescriptionOfEffect(effect.getDescriptionOfEffect().getId()))
-                       .faceAnalysisReport(faceAnalysisReport)
-                       .build());
-            }
-        }
-    }
-
-    // 유효한 효과인지 확인
-    private boolean isValidEffect(EffectOfStyle effect, Float effectScore){
-        return (effect.getSentimentType().equals(SentimentType.NEGATIVE) && effectScore < 1.0)
-                || (effect.getSentimentType().equals(SentimentType.POSITIVE) && effectScore > 1.0);
-    }
-
-    private boolean isValidEffectOnSpecificHairStyle(EffectOfStyle effect, HairStyle hairStyle){
-        if(effect.getValidOnSpecificLength() == null)
-            return true;
-        return hairStyle.equals(effect.getValidOnSpecificLength());
-    }
-
-    // 각 효과별 한줄계산
+    // 각 효과별 사용자의 얼굴 특징에 맞게 점수 계산
     private Float calculateEffectScore(ProcessedFaceValue processedFaceValue, EffectOfStyle effectValues){
         float result = 1.0F;
 
@@ -385,8 +302,117 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
         return result;
     }
 
+    // ('짧은 얼굴', '옆 턱'가 영향을 미쳤어요) - 어떠한 얼굴 특징으로 인해 헤어가 추천되었는지 요소들을 String List 로 반환해주는 함수
+    private List<String> getValidFaceFeature(ProcessedFaceValue processedFaceValue, EffectOfStyle effectValues){
+        List<String> ret = new ArrayList<>();
+
+        // 얼굴형
+        FaceShapeType fst = processedFaceValue.getFaceShapeType();
+        if(fst.equals(FaceShapeType.ROUND) && effectValues.getRoundFaceShape() != 1.0){
+            ret.add("'둥근형 얼굴'");
+        }
+        else if(fst.equals(FaceShapeType.OVAL) && effectValues.getOvalFaceShape() != 1.0){
+            ret.add("'계란형 얼굴'");
+        }
+
+        // 이목구비 크기
+        FaceFeatureType fft = processedFaceValue.getFaceFeatureType();
+        if(fft.equals(FaceFeatureType.LARGE_EYE) && effectValues.getFeatureBig() != 1.0){
+            ret.add("'큰 눈'");
+        }
+        else if(fft.equals(FaceFeatureType.SMALL_EYE)){
+            ret.add("'수수한 눈'");
+        }
+        else if(fft.equals(FaceFeatureType.WELL_PROPORTIONED)){
+            ret.add("'적절한 크기의 눈'");
+        }
+        // 옆광대
+        if(fst.getCheekbone()){
+            ret.add("'옆 광대'");
+        }
+        // 옆광대
+        JawShapeType jst = fst.getJawShape();
+        if(jst.equals(JawShapeType.SQUARE) || jst.equals(JawShapeType.DIAMOND)){
+            ret.add("'옆 턱'");
+        }
+
+        // 얼굴 가로 세로 비율
+        FaceLengthType flt = processedFaceValue.getFaceLengthType();
+        if(flt.equals(FaceLengthType.SHORT)){
+            ret.add("'짧은 얼굴'");
+        }
+        else if(flt.equals(FaceLengthType.LONG)) {
+            ret.add("'긴 얼굴'");
+        }
+
+        // 상 중 하안부
+        FaceRatioType frt = processedFaceValue.getFaceRatioType();
+        if(frt.equals(FaceRatioType.LONG_UPPER)){
+            ret.add("'긴 상안부'");
+        }
+        else if(frt.equals(FaceRatioType.LONG_MIDDLE)){
+            ret.add("'긴 중안부'");
+        }
+        else if(frt.equals(FaceRatioType.LONG_LOWER)){
+            ret.add("'긴 하안부'");
+        }
+        else if(frt.equals(FaceRatioType.SHORT_UPPER)){
+            ret.add("'짧은 상안부'");
+        }
+        else if(frt.equals(FaceRatioType.SHORT_MIDDLE)){
+            ret.add("'짧은 중안부'");
+        }
+        else if(frt.equals(FaceRatioType.SHORT_LOWER)){
+            ret.add("'짧은 하안부'");
+        }
+
+        // 인중 긴지
+        if(processedFaceValue.getFacePhiltrumType().equals(FacePhiltrumType.LONG)){
+            ret.add("'긴 인중'");
+        }
+        // 관자놀이 여백 있는지
+        if(processedFaceValue.getFaceTempleType().equals(FaceTempleType.WIDE)){
+            ret.add("'관자놀이 쪽 여백'");
+        }
+        return ret;
+    }
+
     /**
+     * ======= creat() . createFaceAnalysisReport() . saveValidDescriptionOfEffect() =======
+     * 선별된 헤어스타일들의 효과들 중, 사용자에게 유효한 값을 선별하여 validDescriptionOfEffect 를 생성, 저장한다.
+     * @param hairStyles 선별된 헤어스타일 리스트
+     * @param processedFaceValue
+     * @param faceAnalysisReport
+     */
+
+    private void saveValidDescriptionOfEffect(List<HairStyle> hairStyles, ProcessedFaceValue processedFaceValue, FaceAnalysisReport faceAnalysisReport){
+        for(HairStyle hairStyle : hairStyles){
+            List<EffectOfStyle> effects = effectOfStyleRepository.getEffectsByHairStyle(hairStyle);
+            for(EffectOfStyle effect : effects){
+                Float effectScore = calculateEffectScore(processedFaceValue, effect);
+                if(!isValidEffect(effect, effectScore))
+                    continue;
+                validDescriptionOfEffectRepository.save(ValidDescriptionOfEffect.builder()
+                       .descriptionOfEffect(descriptionOfEffectRepository.getDescriptionOfEffect(effect.getDescriptionOfEffect().getId()))
+                       .faceAnalysisReport(faceAnalysisReport)
+                       .build());
+            }
+        }
+    }
+
+
+    // 추후 특정 헤어가 선택된 경우에 대해서만 유효한 효과를 확인하는 로직 적용되면 들어갈 예정
+//    private boolean isValidEffectOnSpecificHairStyle(EffectOfStyle effect, HairStyle hairStyle){
+//        if(effect.getValidOnSpecificLength() == null)
+//            return true;
+//        return hairStyle.equals(effect.getValidOnSpecificLength());
+//    }
+
+    /**
+     * =============== create() . createFaceAnalysisReportDto() =============
      * FaceAnalysisReportDto 반환
+     * @param faceAnalysisReportId
+     * @return
      */
     @Override
     public FaceAnalysisReportDto createFaceAnalysisReportDto(Long faceAnalysisReportId){
@@ -457,10 +483,6 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
                 .build();
     }
 
-    /**
-     * ======== writeRecommendedStyleAndReason() / writeAvoidedStyleAndReason() 종속 함수 ========
-     */
-
     private HairStyle getRecommendedHair(FaceAnalysisReport faceAnalysisReport, Category category){
         RecommendedStyles recommendedStyles = faceAnalysisReport.getSelectedStyles().getRecommendedStyles();
 
@@ -520,10 +542,6 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
     }
 
     /**
-     * ==========================================================================================
-     */
-
-    /**
      * FaceAnalysisReportDto . RecommendedStyles / StylesToAvoid . SelectedStyleAndReason . SelectedReason 을 반환
      */
     private SelectedReason writeSelectedReason(FaceAnalysisReport faceAnalysisReport, HairStyle hairStyle, Boolean isRecommended){
@@ -550,7 +568,7 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
                 preferredStyling.getParagraphs().add(validEffect.getDescriptionOfEffect().getMessageForRecommended());
             }
             // 3. 비추 && 긍정
-            else if(!isRecommended && sentimentType.equals(SentimentType.POSITIVE)){
+            else if(sentimentType.equals(SentimentType.POSITIVE)){
                 preferredStyling.getSummery().add(validEffect.getDescriptionOfEffect().getSubMessageForToAvoid());
                 preferredStyling.getParagraphs().add(validEffect.getDescriptionOfEffect().getMessageForToAvoid());
             }
@@ -568,10 +586,6 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
                 .imgUrls(hairBookService.getHairImgUrlListByHairStyle(hairStyle))
                 .build();
     }
-
-    /**
-     * ============================== writeSelectionReason() 종속 함수 ==============================
-    */
 
     private String getFaceAnalysisReportEffectedBy(FaceAnalysisReport faceAnalysisReport, HairStyle hairStyle){
         RecommendedStyles recommendedStyles = faceAnalysisReport.getSelectedStyles().getRecommendedStyles();
@@ -593,16 +607,6 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
         }
         return stylesToAvoid.getSecondWorstWasEffectedBy();
     }
-    private boolean isDescriptionForReason(SentimentType sentimentType, Boolean isRecommended){
-        int ret;
-        if(sentimentType.equals(SentimentType.POSITIVE))
-            ret = 1;
-        else
-            ret = -1;
-        if(!isRecommended)
-            ret *= -1;
-        return ret >= 0;
-    }
 
     private String writeWrittenAbout(String effectedBy){
         return "다양한 추천 이유 중, " + effectedBy + "의 특징을 반영해서 작성하였어요.";
@@ -619,10 +623,6 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
             return "이렇게 하면 " + hairStyle.getName() + " 더 어울릴 수 있어요";
         return hairStyle.getName() + " 대신 할 수 있는 스타일";
     }
-
-    /**
-     * ==========================================================================================
-    */
 
 
 
