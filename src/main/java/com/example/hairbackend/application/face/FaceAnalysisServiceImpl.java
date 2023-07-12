@@ -1,6 +1,7 @@
 package com.example.hairbackend.application.face;
 
 import com.example.hairbackend.application.FastApiRequestService;
+import com.example.hairbackend.application.face.dto.FaceImageAnalysisApiDto;
 import com.example.hairbackend.application.face.dto.FaceImageAnalysisDto;
 import com.example.hairbackend.domain.face.entity.*;
 import com.example.hairbackend.domain.face.entity.Enum.JawShapeType;
@@ -33,13 +34,13 @@ public class FaceAnalysisServiceImpl implements FaceAnalysisService {
         User user = userService.findUserByName(username);
 
         //얼굴 분석
-        FaceImageAnalysisDto faceImageAnalysisDto = fastApiRequestService.requestFaceImageAnalysis(imageFile);
+        FaceImageAnalysisApiDto faceImageAnalysisApiDto = fastApiRequestService.requestFaceImageAnalysis(imageFile);
 
         //결과 저장
-        FaceRatio faceRatio = faceRatioService.createFaceRatio(faceImageAnalysisDto.getFaceRatio().toEntity());
-        FacePoint facePoint = facePointService.createFacePoint(faceImageAnalysisDto.getFacePoint().toEntity());
-        FaceImage faceImage = faceImageService.createFaceImage(imageFile, username);
-        FaceFeature faceFeature = faceImageAnalysisDto.getFaceFeature().toEntity();
+        FaceRatio faceRatio = faceRatioService.createFaceRatio(faceImageAnalysisApiDto.getFaceRatio().toEntity());
+        FacePoint facePoint = facePointService.createFacePoint(faceImageAnalysisApiDto.getFacePoint().toEntity());
+        FaceImage faceImage = faceImageService.createFaceImage(imageFile, faceImageAnalysisApiDto.getImage(), username);
+        FaceFeature faceFeature = faceImageAnalysisApiDto.getFaceFeature().toEntity();
         faceFeature.updateJawAndCheekbone(jawShape,cheekboon);
         FaceFeature s_faceFeature = faceFeatureRepository.save(faceFeature);
 
@@ -54,8 +55,10 @@ public class FaceAnalysisServiceImpl implements FaceAnalysisService {
     }
 
     @Override
-    public FaceAnalysis getAnalysisFace(Long faceAnalysisId) {
-        return faceAnalysisRepository.findById(faceAnalysisId);
+    @Transactional(readOnly = true)
+    public FaceImageAnalysisDto getAnalysisFace(Long faceAnalysisId) throws Exception {
+        FaceAnalysis faceAnalysis = faceAnalysisRepository.findById(faceAnalysisId);
+        String filePath = faceImageService.getFaceImageFile(faceAnalysis.getFaceImage().getCropFilename());
+        return FaceImageAnalysisDto.of(faceAnalysis,filePath);
     }
-
 }

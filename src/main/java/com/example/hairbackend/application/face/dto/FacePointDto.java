@@ -2,11 +2,12 @@ package com.example.hairbackend.application.face.dto;
 
 import com.example.hairbackend.domain.face.entity.FacePoint;
 import com.example.hairbackend.domain.face.entity.FaceRatio;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 @Getter
-@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class FacePointDto {
     private int upper_y;
     private int middle_y;
@@ -29,6 +30,20 @@ public class FacePointDto {
                 .face_right_x(face_right_x)
                 .eye_x(eye_x)
                 .eye_y(eye_y)
+                .build();
+    }
+
+    public static FacePointDto fromEntity(FacePoint facePoint){
+        return FacePointDto.builder()
+                .upper_y(facePoint.getUpper_y())
+                .middle_y(facePoint.getMiddle_y())
+                .lower_y(facePoint.getLower_y())
+                .bottom_y(facePoint.getBottom_y())
+                .lib_y(facePoint.getLib_y())
+                .face_left_x(facePoint.getFace_left_x())
+                .face_right_x(facePoint.getFace_right_x())
+                .eye_x(facePoint.getEye_x())
+                .eye_y(facePoint.getEye_y())
                 .build();
     }
 }

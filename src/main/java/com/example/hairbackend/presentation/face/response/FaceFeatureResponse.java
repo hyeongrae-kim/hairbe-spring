@@ -5,8 +5,11 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
+
+/*
+    사용 x
+*/
 @Getter
-@Setter
 @Builder
 public class FaceFeatureResponse {
     private String faceType;

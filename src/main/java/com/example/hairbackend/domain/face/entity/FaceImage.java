@@ -21,21 +21,20 @@ public class FaceImage extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
     private User user;
-
     private String originalFilename;
     private String serverFilename;
-
-    private String originalFilePath;
-    private String cropFilePath;
+    private String cropFilename;
 
     public void setUser(User user){
         this.user = user;
     }
 
+
     @Builder
-        public FaceImage(String originalFilename,String serverFilename,User user){
+        public FaceImage(String originalFilename,String serverFilename,String cropFilename, User user){
         this.originalFilename = originalFilename;
         this.serverFilename = serverFilename;
+        this.cropFilename = cropFilename;
         this.user = user;
     }
 }

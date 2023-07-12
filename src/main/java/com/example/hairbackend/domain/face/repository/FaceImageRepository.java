@@ -6,6 +6,7 @@ import java.util.Optional;
 
 public interface FaceImageRepository{
     FaceImage findByUserName(String username);
+    FaceImage findById(Long id);
     boolean existsByUserName(String username);
     FaceImage save(FaceImage faceImage);
 }

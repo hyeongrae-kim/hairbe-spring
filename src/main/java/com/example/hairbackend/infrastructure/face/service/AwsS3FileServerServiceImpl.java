@@ -4,8 +4,9 @@ import com.amazonaws.HttpMethod;
 import com.amazonaws.services.s3.AmazonS3;
 import com.amazonaws.services.s3.model.*;
 import com.amazonaws.util.IOUtils;
+import com.example.hairbackend.domain.common.exception.FileNotFoundException;
 import com.example.hairbackend.domain.common.service.FileServerService;
-import com.example.hairbackend.domain.report.dto.util.CustomMultipartFile;
+import com.example.hairbackend.application.util.CustomMultipartFile;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -24,32 +25,32 @@ import java.util.Date;
 @RequiredArgsConstructor
 public class AwsS3FileServerServiceImpl implements FileServerService {
     private final AmazonS3 amazonS3;
+    public static final long URL_EXPIRATION_TIME = 1800000;
 
     @Value("${cloud.aws.s3.bucket}")
     private String bucket;
 
+    @Value("${cloud.aws.s3.env.path}")
+    private String path;
+
     @Override
     public String uploadFile(MultipartFile multipartFile, String s3FileName) throws IOException {
         ObjectMetadata objMeta = new ObjectMetadata();
-
         objMeta.setContentLength(multipartFile.getInputStream().available());
-        amazonS3.putObject(bucket, s3FileName, multipartFile.getInputStream(), objMeta);
+        amazonS3.putObject(bucket, path+s3FileName, multipartFile.getInputStream(), objMeta);
         return URLDecoder.decode(amazonS3.getUrl(bucket, s3FileName).toString(), "utf-8");
     }
     @Override
     public String getFileUrl(String name) {
-        String preSignedURL = "";
-        Date expiration = new Date();
-        Long expTimeMillis = expiration.getTime();
-        expTimeMillis += 1000 * 60 * 2;
-        expiration.setTime(expTimeMillis);
+        fileExists(name);
+        Date expiration = new Date(System.currentTimeMillis() + URL_EXPIRATION_TIME);
 
-        GeneratePresignedUrlRequest generatePresignedUrlRequest = new GeneratePresignedUrlRequest(bucket, name)
+        GeneratePresignedUrlRequest generatePresignedUrlRequest = new GeneratePresignedUrlRequest(bucket, path+name)
                 .withMethod(HttpMethod.GET)
                 .withExpiration(expiration);
+
         URL url = amazonS3.generatePresignedUrl(generatePresignedUrlRequest);
-        preSignedURL = url.toString();
-        return preSignedURL;
+        return url.toString();
     }
 
     @Override
@@ -65,5 +66,10 @@ public class AwsS3FileServerServiceImpl implements FileServerService {
         return multipartFile;
     }
 
-
+    private boolean fileExists(String s3FileName) {
+        if (!amazonS3.doesObjectExist(bucket, path + s3FileName)){
+            throw new FileNotFoundException("존재하지 않는 파일입니다.");
+        }
+        return true;
+    }
 }

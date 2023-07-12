@@ -1,6 +1,6 @@
 package com.example.hairbackend.application;
 
-import com.example.hairbackend.application.face.dto.FaceImageAnalysisDto;
+import com.example.hairbackend.application.face.dto.FaceImageAnalysisApiDto;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.*;
@@ -16,7 +16,7 @@ public class FastApiRequestService {
     @Value("${server.fastapi.url}")
     private String url;
 
-    public FaceImageAnalysisDto requestFaceImageAnalysis(MultipartFile file) throws Exception {
+    public FaceImageAnalysisApiDto requestFaceImageAnalysis(MultipartFile file) throws Exception {
         ByteArrayResource fileResource = new ByteArrayResource(file.getBytes()) {
             @Override
             public String getFilename() {
@@ -33,8 +33,8 @@ public class FastApiRequestService {
         HttpEntity<MultiValueMap<String, Object>> requestEntity = new HttpEntity<>(body, httpHeaders);
 
         RestTemplate restTemplate = new RestTemplate();
-        ResponseEntity<FaceImageAnalysisDto> response = restTemplate.exchange(url+"/face/analyze", HttpMethod.POST, requestEntity, FaceImageAnalysisDto.class);
-        FaceImageAnalysisDto faceImageAnalysisDto = response.getBody();
-        return faceImageAnalysisDto;
+        ResponseEntity<FaceImageAnalysisApiDto> response = restTemplate.exchange(url+"/face/analyze", HttpMethod.POST, requestEntity, FaceImageAnalysisApiDto.class);
+        FaceImageAnalysisApiDto faceImageAnalysisApiDto = response.getBody();
+        return faceImageAnalysisApiDto;
     }
 }
