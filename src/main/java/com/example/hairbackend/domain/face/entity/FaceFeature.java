@@ -49,7 +49,6 @@ public class FaceFeature extends BaseEntity {
         this.philtrumType = philtrumType;
         this.jawShape = jawShape;
         this.cheekbone = cheekbone;
-        this.faceShapeType = FaceShapeType.find(jawShape,cheekbone);
         this.faceLengthType = FaceLengthType.valueOf(faceType);
     }
 

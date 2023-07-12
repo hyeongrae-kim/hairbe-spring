@@ -18,11 +18,6 @@ public enum FaceShapeType {
     private final JawShapeType jawShape;
     private final Boolean cheekbone;
 
-
-    public String getName() {
-        return name();
-    }
-
     FaceShapeType(String name,JawShapeType jawShape, Boolean cheekbone) {
         this.name = name;
         this.jawShape = jawShape;
@@ -30,12 +25,13 @@ public enum FaceShapeType {
     }
 
     public static FaceShapeType find(JawShapeType jawShape, Boolean cheekbone) {
-        return Arrays.stream(values())
-                .filter(accountStatus -> accountStatus.jawShape.equals(jawShape))
-                .filter(accountStatus -> accountStatus.cheekbone.equals(cheekbone))
-                .findAny()
-                .orElse(null);
+        return Arrays.stream(FaceShapeType.values())
+                .filter(type -> type.getJawShape().equals(jawShape))
+                .filter(type -> type.getCheekbone().equals(cheekbone))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("존재하지않는 얼굴형입니다."));
     }
+
 //    @JsonCreator
 //    public static FaceShapeType fromValue(String value) {
 //        return Arrays.stream(FaceShapeType.values())
