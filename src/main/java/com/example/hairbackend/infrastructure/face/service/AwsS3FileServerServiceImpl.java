@@ -4,7 +4,6 @@ import com.amazonaws.HttpMethod;
 import com.amazonaws.services.s3.AmazonS3;
 import com.amazonaws.services.s3.model.*;
 import com.amazonaws.util.IOUtils;
-import com.example.hairbackend.domain.common.exception.DuplicateUserNameException;
 import com.example.hairbackend.domain.common.exception.FileNotFoundException;
 import com.example.hairbackend.domain.common.service.FileServerService;
 import com.example.hairbackend.application.util.CustomMultipartFile;

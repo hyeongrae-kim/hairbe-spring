@@ -2,7 +2,7 @@ package com.example.hairbackend.presentation.face;
 
 import com.example.hairbackend.application.face.dto.FaceImageAnalysisDto;
 import com.example.hairbackend.domain.face.entity.FaceAnalysis;
-import com.example.hairbackend.domain.face.entity.JawShapeType;
+import com.example.hairbackend.domain.face.entity.Enum.JawShapeType;
 import com.example.hairbackend.domain.face.service.FaceAnalysisService;
 import com.example.hairbackend.presentation.common.ApiResponse;
 import com.example.hairbackend.presentation.face.response.CreateFaceAnalysisResponse;

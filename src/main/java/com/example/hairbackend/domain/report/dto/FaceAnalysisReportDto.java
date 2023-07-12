@@ -1,0 +1,44 @@
+package com.example.hairbackend.domain.report.dto;
+
+import com.example.hairbackend.domain.report.entity.*;
+import lombok.*;
+
+@Getter
+@NoArgsConstructor(access = AccessLevel.PUBLIC)
+// 얼굴형 분석 결과보고서 전달하는 DTO
+public class FaceAnalysisReportDto {
+
+    // 1. 얼굴형 분석 보고서
+    private FaceShapeReport faceShapeReportDto;
+
+    // 2. 상중하 분석 보고서
+    private FaceRatioReport faceRatioReportDto;
+
+    // 3. 눈 크기 분석 보고서
+    private FaceFeatureReport faceFeatureReportDto;
+
+    // 4. 관자놀이 여백 분석 보고서
+    private FaceTempleReport faceTempleReportDto;
+
+    // 5. 인중 길이 분석 보고서
+    private FacePhiltrumReport facePhiltrumReportDto;
+
+    // 6. 추천 스타일들
+    private RecommendedStylesDto recommendedStylesDto;
+
+    // 6. 비추천 스타일들
+    private StylesToAvoidDto stylesToAvoidDto;
+
+    @Builder
+    public FaceAnalysisReportDto(FaceShapeReport faceShapeReportDto, FaceRatioReport faceRatioReportDto, FaceFeatureReport faceFeatureReportDto,
+                                 FacePhiltrumReport facePhiltrumReportDto, FaceTempleReport faceTempleReportDto,
+                                 RecommendedStylesDto recommendedStylesDto, StylesToAvoidDto stylesToAvoidDto){
+        this.faceShapeReportDto = faceShapeReportDto;
+        this.faceRatioReportDto = faceRatioReportDto;
+        this.faceFeatureReportDto = faceFeatureReportDto;
+        this.facePhiltrumReportDto = facePhiltrumReportDto;
+        this.faceTempleReportDto = faceTempleReportDto;
+        this.recommendedStylesDto = recommendedStylesDto;
+        this.stylesToAvoidDto = stylesToAvoidDto;
+    }
+}

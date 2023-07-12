@@ -1,9 +1,6 @@
 package com.example.hairbackend.domain.hair.entity;
 
-import com.example.hairbackend.domain.hair.entity.Enum.Bang;
-import com.example.hairbackend.domain.hair.entity.Enum.Cut;
-import com.example.hairbackend.domain.hair.entity.Enum.HairLength;
-import com.example.hairbackend.domain.hair.entity.Enum.Perm;
+import com.example.hairbackend.domain.hair.entity.Enum.HairStyle;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -24,13 +21,18 @@ public class HairBook {
     private String title;
     private String description;
     private String img_url;
+    /**
+     * TODO: 각 컬럼에 들어가는 값이 카테고리 별로 철저하게 구분되어서 들어가야함...
+     *      이러면 잘못 들어가는 경우 '앞머리' 컬럼에 '단발' 이 들어갈수도...
+     *      다른 카테고리에 있는 스타일을 하나로 합치다보니 이렇게 됐는데...
+     *      어떻게 구성하는게 가장 깔끔하지?
+     */
     @Enumerated(EnumType.STRING)
-    private HairLength lengthType;
+    private HairStyle lengthType;
     @Enumerated(EnumType.STRING)
-    private Bang bangType;
+    private HairStyle bangType;
     @Enumerated(EnumType.STRING)
-    private Cut cutType;
+    private HairStyle layeredType;
     @Enumerated(EnumType.STRING)
-    private Perm permType;
-
+    private HairStyle permType;
 }

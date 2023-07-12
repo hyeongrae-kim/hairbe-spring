@@ -1,6 +1,6 @@
 package com.example.hairbackend.presentation.report.response;
 
-import com.example.hairbackend.domain.report.entity.DetailReport;
+import com.example.hairbackend.domain.report.dto.FaceAnalysisReportDto;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -11,9 +11,9 @@ public class DetailReportResponse {
     private PartReportResponse faceRatioReport;
     private PartReportResponse faceFeatureReport;
 
-    public static DetailReportResponse fromEntity(DetailReport detailReport){
+    public static DetailReportResponse fromEntity(FaceAnalysisReportDto faceAnalysisReportDTO){
         return DetailReportResponse.builder()
-                .faceShapeReport(PartReportResponse.fromEntity(detailReport.getFaceShapeReport()))
+                .faceShapeReport(PartReportResponse.fromEntity(faceAnalysisReportDTO.getFaceShapeReportDto()))
                 .build();
     }
 }

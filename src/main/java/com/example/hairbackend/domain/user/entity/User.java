@@ -1,9 +1,7 @@
 package com.example.hairbackend.domain.user.entity;
 
 import com.example.hairbackend.domain.common.BaseEntity;
-import com.example.hairbackend.domain.face.entity.FaceImage;
-import com.example.hairbackend.domain.face.entity.FaceRatio;
-import com.example.hairbackend.domain.report.entity.DetailReport;
+import com.example.hairbackend.domain.report.entity.FaceAnalysisReport;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Builder;
 import lombok.Getter;
@@ -34,7 +32,7 @@ public class User extends BaseEntity {
     private String phoneNumber;
 
     @OneToMany(mappedBy = "user")
-    private List<DetailReport> detailReports = new ArrayList<>();
+    private final List<FaceAnalysisReport> faceAnalysisReportList = new ArrayList<>();
 
     @Builder
     public User(String name, String password, Role authorities) {
@@ -47,15 +45,15 @@ public class User extends BaseEntity {
         this.password = password;
         return this;
     }
+    // 따라서 사용자 검사 결과인 UserFaceAnalysisResults 를 연결
+    public void addFaceAnalysisReport(FaceAnalysisReport faceAnalysisReport) {
+        this.faceAnalysisReportList.add(faceAnalysisReport);
+        faceAnalysisReport.setUser(this);
+    }
 
     public User updatePhoneNumber(String phoneNumber){
         this.phoneNumber = phoneNumber;
         return this;
-    }
-
-    public void addDetailReport(DetailReport detailReport){
-        this.detailReports.add(detailReport);
-        detailReport.setUser(this);
     }
 
 

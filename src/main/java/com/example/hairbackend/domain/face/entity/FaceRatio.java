@@ -1,7 +1,6 @@
 package com.example.hairbackend.domain.face.entity;
 
 import com.example.hairbackend.domain.common.BaseEntity;
-import com.example.hairbackend.domain.report.entity.DetailReport;
 import com.example.hairbackend.domain.user.entity.User;
 import lombok.AccessLevel;
 import lombok.Builder;

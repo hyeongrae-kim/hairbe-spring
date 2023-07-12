@@ -1,6 +1,9 @@
 package com.example.hairbackend.domain.face.entity;
 
 import com.example.hairbackend.domain.common.BaseEntity;
+import com.example.hairbackend.domain.face.entity.Enum.FaceLengthType;
+import com.example.hairbackend.domain.face.entity.Enum.FaceShapeType;
+import com.example.hairbackend.domain.face.entity.Enum.JawShapeType;
 import com.example.hairbackend.domain.user.entity.User;
 import lombok.AccessLevel;
 import lombok.Builder;
@@ -34,7 +37,7 @@ public class FaceFeature extends BaseEntity {
     @Enumerated(EnumType.STRING)
     private FaceShapeType faceShapeType;
     @Enumerated(EnumType.STRING)
-    private FaceRatioType faceRatioType;
+    private FaceLengthType faceLengthType;
 
     @Builder
     public FaceFeature(String faceType, String faceHeightType, String faceHeightPart, String templeType, String eyesType, String philtrumType, JawShapeType jawShape, Boolean cheekbone){
@@ -47,7 +50,7 @@ public class FaceFeature extends BaseEntity {
         this.jawShape = jawShape;
         this.cheekbone = cheekbone;
         this.faceShapeType = FaceShapeType.find(jawShape,cheekbone);
-        this.faceRatioType = faceRatioType.valueOf(faceHeightType);
+        this.faceLengthType = FaceLengthType.valueOf(faceType);
     }
 
     public void updateJawAndCheekbone(JawShapeType jawShape, Boolean cheekbone){

@@ -1,5 +1,6 @@
 package com.example.hairbackend.domain.report.entity;
 
+import com.example.hairbackend.domain.face.entity.Enum.FaceRatioType;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -14,4 +15,12 @@ public class FaceRatioReport {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "face_ratio_report_id")
     private Long id;
+
+    @Enumerated(EnumType.STRING)
+    private FaceRatioType faceRatioType;
+
+    private String imgUrl;
+
+    private String title;
+    private String description;
 }
