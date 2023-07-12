@@ -21,9 +21,13 @@ public class DescriptionOfEffect {
     @JoinColumn(name = "effect_of_style_id")
     private EffectOfStyle effectOfStyle;
 
+    @Column(length = 2000)
     private String subMessageForRecommended;
+    @Column(length = 2000)
     private String MessageForRecommended;
 
+    @Column(length = 2000)
     private String subMessageForToAvoid;
+    @Column(length = 2000)
     private String MessageForToAvoid;
 }
