@@ -1,14 +1,12 @@
-package com.example.hairbackend.domain.report.dto;
+package com.example.hairbackend.application.report.dto;
 
 import com.example.hairbackend.domain.hair.entity.Enum.Category;
 import com.example.hairbackend.domain.hair.entity.Enum.HairStyle;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.Setter;
 
 import java.util.Comparator;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Getter
 @AllArgsConstructor
