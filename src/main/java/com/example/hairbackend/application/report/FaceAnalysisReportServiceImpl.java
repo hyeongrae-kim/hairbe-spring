@@ -8,7 +8,6 @@ import com.example.hairbackend.domain.hair.entity.Enum.Category;
 import com.example.hairbackend.domain.hair.entity.Enum.HairStyle;
 import com.example.hairbackend.domain.hair.entity.Enum.SentimentType;
 import com.example.hairbackend.domain.hair.service.HairBookService;
-import com.example.hairbackend.domain.report.dto.*;
 import com.example.hairbackend.domain.report.entity.*;
 import com.example.hairbackend.domain.report.entity.comparator.HairStyleScoreComparator;
 import com.example.hairbackend.domain.report.entity.embeddable.RecommendedStyles;
@@ -456,7 +455,7 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
         return SelectedStyleAndReason.builder()
                 .hairStyleCode(hairStyle) // getRecommendedHair
                 .styleName(hairStyle.getName())
-                .effectedBy(recommendedStyles.getRecommendedEffectedBy(category))
+                .effectedBy(generateEffectedByText(recommendedStyles.getRecommendedEffectedBy(category)))
                 .imgUrl(getSingleImgUrl(selectedReason.getImgUrls()))
                 .selectedReason(selectedReason)
                 .build();
