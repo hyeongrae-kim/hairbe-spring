@@ -4,7 +4,7 @@ import com.example.hairbackend.domain.face.entity.Enum.*;
 import com.example.hairbackend.domain.face.entity.FaceAnalysis;
 import com.example.hairbackend.domain.face.entity.FaceFeature;
 import com.example.hairbackend.domain.face.service.FaceProcessService;
-import com.example.hairbackend.domain.report.dto.ProcessedFaceValue;
+import com.example.hairbackend.application.report.dto.ProcessedFaceValue;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.codec.binary.StringUtils;
 import org.springframework.stereotype.Service;

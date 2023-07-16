@@ -1,4 +1,4 @@
-package com.example.hairbackend.domain.report.dto;
+package com.example.hairbackend.application.report.dto;
 
 import com.example.hairbackend.domain.report.entity.*;
 import lombok.*;
