@@ -23,6 +23,11 @@ public class ValidDescriptionOfEffectRepositoryAdapter implements ValidDescripti
     }
 
     @Override
+    public List<ValidDescriptionOfEffect> saveAll(List<ValidDescriptionOfEffect> validDescriptionOfEffect) {
+        return jpaValidDescriptionOfEffectRepository.saveAll(validDescriptionOfEffect);
+    }
+
+    @Override
     public List<ValidDescriptionOfEffect> findByFaceAnalysisReportId(Long faceAnalysisReportId) {
         return jpaValidDescriptionOfEffectRepository.findByFaceAnalysisReportId(faceAnalysisReportId);
     }

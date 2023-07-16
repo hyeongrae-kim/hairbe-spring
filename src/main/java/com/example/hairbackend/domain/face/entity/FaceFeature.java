@@ -1,9 +1,8 @@
 package com.example.hairbackend.domain.face.entity;
 
 import com.example.hairbackend.domain.common.BaseEntity;
+import com.example.hairbackend.domain.face.entity.Enum.*;
 import com.example.hairbackend.domain.face.entity.Enum.FaceLengthType;
-import com.example.hairbackend.domain.face.entity.Enum.FaceShapeType;
-import com.example.hairbackend.domain.face.entity.Enum.JawShapeType;
 import com.example.hairbackend.domain.user.entity.User;
 import lombok.AccessLevel;
 import lombok.Builder;
@@ -25,11 +24,14 @@ public class FaceFeature extends BaseEntity {
     @JoinColumn(name = "user_id")
     private User user;
 
-    private String faceType;
-    private String faceHeightType;
-    private String faceHeightPart;
-    private String templeType;
-    private String eyesType;
+    @Enumerated(EnumType.STRING)
+    private FaceHeightType faceHeightType;
+    @Enumerated(EnumType.STRING)
+    private FaceHeightPart faceHeightPart;
+    @Enumerated(EnumType.STRING)
+    private FaceTempleType templeType;
+    @Enumerated(EnumType.STRING)
+    private EyesSizeType eyesType;
     private String philtrumType;
     @Enumerated(EnumType.STRING)
     private JawShapeType jawShape;
@@ -41,11 +43,10 @@ public class FaceFeature extends BaseEntity {
 
     @Builder
     public FaceFeature(String faceType, String faceHeightType, String faceHeightPart, String templeType, String eyesType, String philtrumType, JawShapeType jawShape, Boolean cheekbone){
-        this.faceType = faceType;
-        this.faceHeightType = faceHeightType;
-        this.faceHeightPart = faceHeightPart;
-        this.templeType = templeType;
-        this.eyesType = eyesType;
+        this.faceHeightType = FaceHeightType.valueOf(faceHeightType);
+        this.faceHeightPart = FaceHeightPart.valueOf(faceHeightPart);
+        this.templeType = FaceTempleType.valueOf(templeType);
+        this.eyesType = EyesSizeType.valueOf(eyesType);
         this.philtrumType = philtrumType;
         this.jawShape = jawShape;
         this.cheekbone = cheekbone;

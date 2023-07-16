@@ -1,5 +1,6 @@
 package com.example.hairbackend.infrastructure.report.repository.Temple;
 
+import com.example.hairbackend.domain.common.exception.ReportNotFoundException;
 import com.example.hairbackend.domain.face.entity.Enum.FaceTempleType;
 import com.example.hairbackend.domain.report.entity.FaceTempleReport;
 import com.example.hairbackend.domain.report.repository.FaceTempleReportRepository;
@@ -11,12 +12,12 @@ import org.springframework.stereotype.Component;
 public class FaceTempleReportRepositoryAdapter implements FaceTempleReportRepository {
     private final JpaFaceTempleReportRepository jpaFaceTempleReportRepository;
     @Override
-    public FaceTempleReport getFaceTempleReportById(Long faceTempleReportId) {
-        return jpaFaceTempleReportRepository.findById(faceTempleReportId).get();
+    public FaceTempleReport findById(Long faceTempleReportId) {
+        return jpaFaceTempleReportRepository.findById(faceTempleReportId).orElseThrow(() -> new ReportNotFoundException("여백 보고서를 찾지 못했습니다."));
     }
 
     @Override
-    public FaceTempleReport getFaceTempleReportByType(FaceTempleType faceTempleType) {
-        return jpaFaceTempleReportRepository.findFaceTempleReportByFaceTempleType(faceTempleType);
+    public FaceTempleReport findByType(FaceTempleType faceTempleType) {
+        return jpaFaceTempleReportRepository.findByFaceTempleType(faceTempleType).orElseThrow(() -> new ReportNotFoundException("여백 보고서를 찾지 못했습니다."));
     }
 }

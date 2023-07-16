@@ -6,7 +6,7 @@ import java.util.Arrays;
 
 @Getter
 public enum FaceShapeType {
-    SQUARE("사각형", JawShapeType.SQUARE, true),
+    SQUARE("사각형", JawShapeType.SQUARE, false),
     OVAL("계란형", JawShapeType.OVAL, false),
     ROUND("둥근형", JawShapeType.ROUND, false),
     DIAMOND("육각형", JawShapeType.DIAMOND, false),
@@ -31,12 +31,4 @@ public enum FaceShapeType {
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("존재하지않는 얼굴형입니다."));
     }
-
-//    @JsonCreator
-//    public static FaceShapeType fromValue(String value) {
-//        return Arrays.stream(FaceShapeType.values())
-//                .filter(type -> type.toString().equals(value))
-//                .findAny()
-//                .orElseThrow(() -> new IllegalArgumentException("존재하지않는 얼굴형입니다."));
-//    }
 }

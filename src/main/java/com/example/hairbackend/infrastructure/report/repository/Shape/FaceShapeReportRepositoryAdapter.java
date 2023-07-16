@@ -1,5 +1,6 @@
 package com.example.hairbackend.infrastructure.report.repository.Shape;
 
+import com.example.hairbackend.domain.common.exception.ReportNotFoundException;
 import com.example.hairbackend.domain.face.entity.Enum.FaceLengthType;
 import com.example.hairbackend.domain.face.entity.Enum.FaceShapeType;
 import com.example.hairbackend.domain.report.entity.FaceShapeReport;
@@ -13,12 +14,12 @@ public class FaceShapeReportRepositoryAdapter implements FaceShapeReportReposito
 
     private final JpaFaceShapeReportRepository jpaFaceShapeReportRepository;
     @Override
-    public FaceShapeReport getFaceShapeReportById(Long faceShapeReportId) {
-        return jpaFaceShapeReportRepository.findById(faceShapeReportId).get();
+    public FaceShapeReport findById(Long faceShapeReportId) {
+        return jpaFaceShapeReportRepository.findById(faceShapeReportId).orElseThrow(() -> new ReportNotFoundException("얼굴형 보고서를 찾지못했습니다."));
     }
 
     @Override
-    public FaceShapeReport getFaceShapeReportByType(FaceShapeType faceShapeType, FaceLengthType faceLengthType) {
-        return jpaFaceShapeReportRepository.findFaceShapeReportByFaceShapeTypeAndFaceLengthType(faceShapeType, faceLengthType);
+    public FaceShapeReport findByType(FaceShapeType faceShapeType, FaceLengthType faceLengthType) {
+        return jpaFaceShapeReportRepository.findByFaceShapeTypeAndFaceLengthType(faceShapeType, faceLengthType).orElseThrow(() -> new ReportNotFoundException("얼굴형 보고서를 찾지못했습니다."));
     }
 }

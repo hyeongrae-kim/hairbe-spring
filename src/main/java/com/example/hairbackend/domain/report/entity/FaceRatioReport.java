@@ -22,5 +22,7 @@ public class FaceRatioReport {
     private String imgUrl;
 
     private String title;
+
+    @Column(length = 1000)
     private String description;
 }

@@ -1,5 +1,6 @@
 package com.example.hairbackend.infrastructure.report.repository.Philtrum;
 
+import com.example.hairbackend.domain.common.exception.ReportNotFoundException;
 import com.example.hairbackend.domain.face.entity.Enum.FacePhiltrumType;
 import com.example.hairbackend.domain.report.entity.FacePhiltrumReport;
 import com.example.hairbackend.domain.report.repository.FacePhiltrumReportRepository;
@@ -12,12 +13,12 @@ public class FacePhiltrumReportRepositoryAdapter implements FacePhiltrumReportRe
 
     private final JpaFacePhiltrumReportRepository jpaFacePhiltrumReportRepository;
     @Override
-    public FacePhiltrumReport getFacePhiltrumReportById(Long facePhiltrumReportId) {
-        return jpaFacePhiltrumReportRepository.findById(facePhiltrumReportId).get();
+    public FacePhiltrumReport findById(Long facePhiltrumReportId) {
+        return jpaFacePhiltrumReportRepository.findById(facePhiltrumReportId).orElseThrow(() -> new ReportNotFoundException("인중 보고서를 찾지 못하였습니다."));
     }
 
     @Override
-    public FacePhiltrumReport getFacePhiltrumReportByType(FacePhiltrumType facePhiltrumType) {
-        return jpaFacePhiltrumReportRepository.findFacePhiltrumReportByFacePhiltrumType(facePhiltrumType);
+    public FacePhiltrumReport findByType(FacePhiltrumType facePhiltrumType) {
+        return jpaFacePhiltrumReportRepository.findByFacePhiltrumType(facePhiltrumType).orElseThrow(() -> new ReportNotFoundException("인중 보고서를 찾지 못하였습니다."));
     }
 }

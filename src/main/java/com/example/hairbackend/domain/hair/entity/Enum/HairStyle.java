@@ -34,7 +34,7 @@ public enum HairStyle {
     }
 
     public String getName() {
-        return name();
+        return name;
     }
     public Category getCategory() {
         return category;

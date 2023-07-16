@@ -6,6 +6,6 @@ import com.example.hairbackend.domain.face.entity.Enum.FaceShapeType;
 import com.example.hairbackend.domain.report.entity.FaceShapeReport;
 
 public interface FaceShapeReportRepository {
-    FaceShapeReport getFaceShapeReportById(Long faceShapeReportId);
-    FaceShapeReport getFaceShapeReportByType(FaceShapeType faceShapeType, FaceLengthType faceLengthType);
+    FaceShapeReport findById(Long faceShapeReportId);
+    FaceShapeReport findByType(FaceShapeType faceShapeType, FaceLengthType faceLengthType);
 }

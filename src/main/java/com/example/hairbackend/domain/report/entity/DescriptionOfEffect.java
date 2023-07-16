@@ -12,13 +12,11 @@ import javax.persistence.*;
 public class DescriptionOfEffect {
 
     @Id
-//    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "description_of_effect_id")
     private Long id;
 
-    @OneToOne
-    @MapsId
-    @JoinColumn(name = "effect_of_style_id")
+    @OneToOne(mappedBy = "descriptionOfEffect")
     private EffectOfStyle effectOfStyle;
 
     @Column(length = 2000)

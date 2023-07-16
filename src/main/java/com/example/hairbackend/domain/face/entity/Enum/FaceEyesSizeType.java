@@ -1,6 +1,7 @@
 package com.example.hairbackend.domain.face.entity.Enum;
 
-public enum FaceFeatureType {
+// 나중에 이목구비로 변경..???? 그래서 feature 인가
+public enum FaceEyesSizeType {
 
     LARGE_EYE("큰 눈"),
     WELL_PROPORTIONED("적절한 크기 눈"),
@@ -8,7 +9,7 @@ public enum FaceFeatureType {
 
     private final String name;
 
-    FaceFeatureType(String name){
+    FaceEyesSizeType(String name){
         this.name = name;
     }
 }

@@ -11,6 +11,4 @@ public interface JpaEffectOfStyleRepository extends JpaRepository<EffectOfStyle,
     EffectOfStyle findEffectOfStyleById(Long effectOfStyleId);
     List<EffectOfStyle> findAll();
     List<EffectOfStyle> findEffectOfStyleByHairStyle(HairStyle hairStyle);
-//      hairStyle은 객체가 아니라 enum 열거형 변수라 그 안에 있는 category는 가져오지 못해여
-//    List<EffectOfStyle> findEffectOfStyleByHairStyleCategory(Category category);
 }
