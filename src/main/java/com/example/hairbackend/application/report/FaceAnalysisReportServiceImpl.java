@@ -1,5 +1,6 @@
 package com.example.hairbackend.application.report;
 
+import com.example.hairbackend.application.report.dto.*;
 import com.example.hairbackend.domain.face.entity.Enum.*;
 import com.example.hairbackend.domain.face.entity.FaceAnalysis;
 import com.example.hairbackend.domain.face.repository.FaceAnalysisRepository;
