@@ -1,5 +1,6 @@
 package com.example.hairbackend.domain.face.entity;
 
+import com.example.hairbackend.domain.common.BaseEntity;
 import com.example.hairbackend.domain.user.entity.User;
 import lombok.AccessLevel;
 import lombok.Builder;
@@ -11,7 +12,7 @@ import javax.persistence.*;
 @Entity
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class FaceAnalysis {
+public class FaceAnalysis extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "face_analysis_id")

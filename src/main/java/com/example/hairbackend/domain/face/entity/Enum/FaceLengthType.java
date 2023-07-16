@@ -20,7 +20,7 @@ public enum FaceLengthType {
     }
 
     @JsonCreator
-    public static FaceLengthType fromValue(String value) {
+    public static FaceLengthType findValue(String value) {
         return Arrays.stream(FaceLengthType.values())
                 .filter(type -> type.toString().equals(value))
                 .findAny()

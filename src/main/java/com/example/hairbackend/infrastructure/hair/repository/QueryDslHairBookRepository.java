@@ -39,6 +39,4 @@ public class QueryDslHairBookRepository {
                 .where(builder)
                 .fetch();
     }
-
-
 }

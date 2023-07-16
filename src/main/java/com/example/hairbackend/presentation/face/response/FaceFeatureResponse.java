@@ -12,7 +12,7 @@ import lombok.Setter;
 @Getter
 @Builder
 public class FaceFeatureResponse {
-    private String faceType;
+    private String faceLengthType;
     private String faceHeightType;
     private String faceHeightPart;
     private String templeType;
@@ -21,11 +21,11 @@ public class FaceFeatureResponse {
 
     public FaceFeatureResponse fromEntity(FaceFeature faceFeature){
         return FaceFeatureResponse.builder()
-                .faceType(faceFeature.getFaceType())
-                .faceHeightType(faceFeature.getFaceHeightType())
-                .faceHeightPart(faceFeature.getFaceHeightPart())
-                .templeType(faceFeature.getTempleType())
-                .eyesType(faceFeature.getEyesType())
+                .faceLengthType(faceFeature.getFaceLengthType().toString())
+                .faceHeightType(faceFeature.getFaceHeightType().toString())
+                .faceHeightPart(faceFeature.getFaceHeightPart().toString())
+                .templeType(faceFeature.getTempleType().toString())
+                .eyesType(faceFeature.getEyesType().toString())
                 .philtrumType(faceFeature.getPhiltrumType())
                 .build();
     }

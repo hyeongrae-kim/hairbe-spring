@@ -29,8 +29,8 @@ public class EffectOfStyle {
     @Enumerated(EnumType.STRING)
     private SentimentType sentimentType;
 
-    @OneToOne(mappedBy = "effectOfStyle")
-    @PrimaryKeyJoinColumn
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "description_of_effect_id")
     private DescriptionOfEffect descriptionOfEffect;
 
     /**
@@ -69,5 +69,4 @@ public class EffectOfStyle {
     private Float isPhiltrumLong;
     // 관자놀이 여백 긴지
     private Float isTempleWide;
-
 }

@@ -14,6 +14,6 @@ public class PartReportServiceImpl implements PartReportService {
     private final FaceShapeReportRepository faceShapeReportRepository;
     @Override
     public FaceShapeReport getPartReport(FaceLengthType faceLengthType, FaceShapeType faceShapeType) {
-        return faceShapeReportRepository.getFaceShapeReportByType(faceShapeType, faceLengthType);
+        return faceShapeReportRepository.findByType(faceShapeType, faceLengthType);
     }
 }

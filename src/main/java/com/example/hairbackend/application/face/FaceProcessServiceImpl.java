@@ -9,6 +9,10 @@ import lombok.RequiredArgsConstructor;
 import org.apache.commons.codec.binary.StringUtils;
 import org.springframework.stereotype.Service;
 
+/*
+* 추후 무조건 삭제
+* */
+
 @Service
 @RequiredArgsConstructor
 public class FaceProcessServiceImpl implements FaceProcessService {
@@ -18,74 +22,24 @@ public class FaceProcessServiceImpl implements FaceProcessService {
     public ProcessedFaceValue processFaceValue(FaceAnalysis faceAnalysis){
         FaceFeature faceAnalysisFeature = faceAnalysis.getFaceFeature();
         return ProcessedFaceValue.builder()
-                .faceShapeType(createFaceShapeType(faceAnalysisFeature.getJawShape(), faceAnalysisFeature.getCheekbone()))
-                .faceLengthType(createFaceLengthType(faceAnalysisFeature.getFaceType()))
-                .faceRatioType(createFaceRatioType(faceAnalysisFeature.getFaceHeightPart(), faceAnalysisFeature.getFaceHeightType()))
-                .faceFeatureType(createFaceFeatureType(faceAnalysisFeature.getEyesType()))
-                .faceTempleType(createFaceTempleType(faceAnalysisFeature.getTempleType()))
+                .faceShapeType(FaceShapeType.find(faceAnalysisFeature.getJawShape(), faceAnalysisFeature.getCheekbone()))
+                .faceLengthType(faceAnalysisFeature.getFaceLengthType())
+                .faceRatioType(FaceRatioType.find(faceAnalysisFeature.getFaceHeightType(), faceAnalysis.getFaceFeature().getFaceHeightPart()))
+                .faceEyesSizeType(createFaceFeatureType(faceAnalysisFeature.getEyesType()))
+                .faceTempleType(faceAnalysisFeature.getTempleType())
                 .facePhiltrumType(createFacePhiltrumType(faceAnalysisFeature.getPhiltrumType()))
                 .build();
     }
 
-    private FaceShapeType createFaceShapeType(JawShapeType jawShapeType, Boolean cheekbone){
-        return FaceShapeType.find(jawShapeType, cheekbone);
-    }
-    private FaceLengthType createFaceLengthType(String faceLengthType){
-        if(StringUtils.equals(faceLengthType, "LONG")){
-            return FaceLengthType.LONG;
+    private FaceEyesSizeType createFaceFeatureType(EyesSizeType eyesType){
+        if(StringUtils.equals(eyesType.toString(), "NORMAL")){
+            return FaceEyesSizeType.WELL_PROPORTIONED;
         }
-        else if(StringUtils.equals(faceLengthType, "NORMAL")){
-            return FaceLengthType.NORMAL;
-        }
-        else if(StringUtils.equals(faceLengthType, "SHORT")){
-            return FaceLengthType.SHORT;
-        }
-        return null; // error
-    }
-
-    private FaceRatioType createFaceRatioType(String faceHeightPart, String faceHeightType){
-        if(StringUtils.equals(faceHeightPart, "UPPER")){ // 상안부
-            if(StringUtils.equals(faceHeightType, "LONG"))
-                return FaceRatioType.LONG_UPPER;
-            else if(StringUtils.equals(faceHeightType, "SHORT"))
-                return FaceRatioType.SHORT_UPPER;
-        }
-        else if(StringUtils.equals(faceHeightPart, "MIDDLE")) { // 중안부
-            if(StringUtils.equals(faceHeightType, "LONG"))
-                return FaceRatioType.LONG_MIDDLE;
-            else if(StringUtils.equals(faceHeightType, "SHORT"))
-                return FaceRatioType.SHORT_MIDDLE;
-        }
-        else if(StringUtils.equals(faceHeightPart, "LOWER")) { // 하안부
-            if(StringUtils.equals(faceHeightType, "LONG"))
-                return FaceRatioType.LONG_LOWER;
-            else if(StringUtils.equals(faceHeightType, "SHORT"))
-                return FaceRatioType.SHORT_LOWER;
-        }
-        else return FaceRatioType.WELL_PROPORTIONED; // 비율 적절
-        return null; // error
-    }
-
-    private FaceFeatureType createFaceFeatureType(String eyesType){
-        if(StringUtils.equals(eyesType, "NORMAL")){
-            return FaceFeatureType.WELL_PROPORTIONED;
-        }
-        else if(StringUtils.equals(eyesType, "SMALL")){
-            return FaceFeatureType.SMALL_EYE;
+        else if(StringUtils.equals(eyesType.toString(), "SMALL")){
+            return FaceEyesSizeType.SMALL_EYE;
         }
         return null;
     }
-
-    private FaceTempleType createFaceTempleType(String templeType){
-         if(StringUtils.equals(templeType, "NORMAL")){
-            return FaceTempleType.WELL_PROPORTIONED;
-        }
-        else if(StringUtils.equals(templeType, "WIDE")){
-            return FaceTempleType.WIDE;
-        }
-        return null;
-    }
-
     private FacePhiltrumType createFacePhiltrumType(String philtrumType){
         // 아직 인중 짧은형에 대해서 특별한 처리가 없어 Enum 없음
         if(StringUtils.equals(philtrumType, "NORMAL") || StringUtils.equals(philtrumType, "SHORT")){
@@ -96,5 +50,4 @@ public class FaceProcessServiceImpl implements FaceProcessService {
         }
         return null;
     }
-
 }

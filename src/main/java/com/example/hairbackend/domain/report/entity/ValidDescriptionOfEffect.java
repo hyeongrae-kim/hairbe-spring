@@ -30,4 +30,11 @@ public class ValidDescriptionOfEffect extends BaseEntity {
         this.faceAnalysisReport = faceAnalysisReport;
         this.descriptionOfEffect = descriptionOfEffect;
     }
+
+    public static ValidDescriptionOfEffect of(FaceAnalysisReport faceAnalysisReport, DescriptionOfEffect descriptionOfEffect){
+        return ValidDescriptionOfEffect.builder()
+                .descriptionOfEffect(descriptionOfEffect)
+                .faceAnalysisReport(faceAnalysisReport)
+                .build();
+    }
 }

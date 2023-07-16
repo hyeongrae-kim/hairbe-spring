@@ -15,7 +15,7 @@ public class FaceAnalysisReportDto {
     private FaceRatioReport faceRatioReportDto;
 
     // 3. 눈 크기 분석 보고서
-    private FaceFeatureReport faceFeatureReportDto;
+    private FaceEyesReport faceEyesReportDto;
 
     // 4. 관자놀이 여백 분석 보고서
     private FaceTempleReport faceTempleReportDto;
@@ -30,15 +30,28 @@ public class FaceAnalysisReportDto {
     private StylesToAvoidDto stylesToAvoidDto;
 
     @Builder
-    public FaceAnalysisReportDto(FaceShapeReport faceShapeReportDto, FaceRatioReport faceRatioReportDto, FaceFeatureReport faceFeatureReportDto,
+    public FaceAnalysisReportDto(FaceShapeReport faceShapeReportDto, FaceRatioReport faceRatioReportDto, FaceEyesReport faceEyesReportDto,
                                  FacePhiltrumReport facePhiltrumReportDto, FaceTempleReport faceTempleReportDto,
                                  RecommendedStylesDto recommendedStylesDto, StylesToAvoidDto stylesToAvoidDto){
         this.faceShapeReportDto = faceShapeReportDto;
         this.faceRatioReportDto = faceRatioReportDto;
-        this.faceFeatureReportDto = faceFeatureReportDto;
+        this.faceEyesReportDto = faceEyesReportDto;
         this.facePhiltrumReportDto = facePhiltrumReportDto;
         this.faceTempleReportDto = faceTempleReportDto;
         this.recommendedStylesDto = recommendedStylesDto;
         this.stylesToAvoidDto = stylesToAvoidDto;
     }
+
+//    public FaceAnalysisReportDto from(FaceAnalysisReport faceAnalysisReport){
+//        return FaceAnalysisReportDto.builder()
+//                .faceShapeReportDto(faceAnalysisReport.getFaceShapeReport())
+//                .faceRatioReportDto(faceAnalysisReport.getFaceRatioReport())
+//                .faceEyesReportDto(faceAnalysisReport.getFaceEyesReport())
+//                .facePhiltrumReportDto(faceAnalysisReport.getFacePhiltrumReport())
+//                .faceTempleReportDto(faceAnalysisReport.getFaceTempleReport())
+//                .recommendedStylesDto(writeRecommendedStyle(faceAnalysisReport))
+//                .stylesToAvoidDto(writeStylesToAvoid(faceAnalysisReport))
+//                .build();
+//    }
+
 }

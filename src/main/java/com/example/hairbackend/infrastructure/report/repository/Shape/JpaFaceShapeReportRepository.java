@@ -8,5 +8,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Optional;
 
 public interface JpaFaceShapeReportRepository extends JpaRepository<FaceShapeReport, Long> {
-    FaceShapeReport findFaceShapeReportByFaceShapeTypeAndFaceLengthType(FaceShapeType faceShapeType, FaceLengthType faceLengthType);
+    Optional<FaceShapeReport> findByFaceShapeTypeAndFaceLengthType(FaceShapeType faceShapeType, FaceLengthType faceLengthType);
 }

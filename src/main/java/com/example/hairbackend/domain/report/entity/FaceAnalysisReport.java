@@ -1,10 +1,7 @@
 package com.example.hairbackend.domain.report.entity;
 
 import com.example.hairbackend.domain.common.BaseEntity;
-import com.example.hairbackend.domain.hair.entity.Enum.HairStyle;
-import com.example.hairbackend.domain.report.entity.embeddable.RecommendedStyles;
 import com.example.hairbackend.domain.report.entity.embeddable.SelectedStyles;
-import com.example.hairbackend.domain.report.entity.embeddable.StylesToAvoid;
 import com.example.hairbackend.domain.user.entity.User;
 import lombok.Builder;
 import lombok.Getter;
@@ -42,7 +39,7 @@ public class FaceAnalysisReport extends BaseEntity {
     // 3. 눈 크기 분석 보고서
     @OneToOne
     @JoinColumn(name = "face_feature_report_id")
-    private FaceFeatureReport faceFeatureReport;
+    private FaceEyesReport faceEyesReport;
 
     // 4. 관자놀이 여백 분석 보고서
     @OneToOne
@@ -59,15 +56,15 @@ public class FaceAnalysisReport extends BaseEntity {
     private SelectedStyles selectedStyles;
 
     // 7. 사용자가 추천 / 비추천 받은 스타일들에 대한 추천 이유 / 비추천 이유 설명글 id
-    @OneToMany(mappedBy = "faceAnalysisReport")
+    @OneToMany(mappedBy = "faceAnalysisReport", fetch = FetchType.EAGER)
     private List<ValidDescriptionOfEffect> ValidDescriptionOfEffects = new ArrayList<>();
 
     @Builder
-    FaceAnalysisReport(User user, FaceShapeReport faceShapeReport, FaceRatioReport faceRatioReport, FaceFeatureReport faceFeatureReport, FaceTempleReport faceTempleReport, FacePhiltrumReport facePhiltrumReport, SelectedStyles selectedStyles){
+    FaceAnalysisReport(User user, FaceShapeReport faceShapeReport, FaceRatioReport faceRatioReport, FaceEyesReport faceEyesReport, FaceTempleReport faceTempleReport, FacePhiltrumReport facePhiltrumReport, SelectedStyles selectedStyles){
         this.user = user;
         this.faceShapeReport = faceShapeReport;
         this.faceRatioReport = faceRatioReport;
-        this.faceFeatureReport = faceFeatureReport;
+        this.faceEyesReport = faceEyesReport;
         this.faceTempleReport = faceTempleReport;
         this.facePhiltrumReport = facePhiltrumReport;
         this.selectedStyles = selectedStyles;
@@ -76,4 +73,9 @@ public class FaceAnalysisReport extends BaseEntity {
     public void setUser(User user) {
         this.user = user;
     }
+
+    public void addValidDescriptionOfEffect(ValidDescriptionOfEffect validDescriptionOfEffect){
+        this.ValidDescriptionOfEffects.add(validDescriptionOfEffect);
+    }
+
 }

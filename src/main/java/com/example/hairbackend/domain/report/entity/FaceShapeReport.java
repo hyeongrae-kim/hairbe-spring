@@ -26,5 +26,6 @@ public class FaceShapeReport {
 
     private String prefix;
     private String name;
+    @Column(length = 1000)
     private String description;
 }

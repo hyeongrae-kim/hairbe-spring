@@ -14,7 +14,7 @@ public class DescriptionOfEffectRepositoryAdapter implements DescriptionOfEffect
 
     private final JpaDescriptionOfEffectRepository jpaDescriptionOfEffectRepository;
     @Override
-    public DescriptionOfEffect getDescriptionOfEffect(Long descriptionOfEffectId) {
-        return jpaDescriptionOfEffectRepository.findById(descriptionOfEffectId).orElseThrow(NoSuchElementException::new);
+    public DescriptionOfEffect findById(Long descriptionOfEffectId) {
+        return jpaDescriptionOfEffectRepository.findById(descriptionOfEffectId).orElseThrow(() -> new NoSuchElementException("DescriptionOfEffect 찾지 못했습니다."));
     }
 }
