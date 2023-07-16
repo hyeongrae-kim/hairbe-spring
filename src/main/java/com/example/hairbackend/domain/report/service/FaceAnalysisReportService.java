@@ -1,7 +1,7 @@
 package com.example.hairbackend.domain.report.service;
 
 import com.example.hairbackend.domain.report.entity.FaceAnalysisReport;
-import com.example.hairbackend.application.report.dto.FaceAnalysisReportDto;
+import com.example.hairbackend.domain.report.dto.FaceAnalysisReportDto;
 
 import java.util.List;
 
