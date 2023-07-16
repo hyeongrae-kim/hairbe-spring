@@ -1,6 +1,6 @@
 package com.example.hairbackend.presentation.report.response;
 
-import com.example.hairbackend.application.report.dto.FaceAnalysisReportDto;
+import com.example.hairbackend.domain.report.dto.FaceAnalysisReportDto;
 import lombok.Builder;
 import lombok.Getter;
 

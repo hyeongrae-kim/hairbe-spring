@@ -1,6 +1,6 @@
 package com.example.hairbackend.domain.report.entity.comparator;
 
-import com.example.hairbackend.application.report.dto.HairStyleScore;
+import com.example.hairbackend.domain.report.dto.HairStyleScore;
 
 import java.util.Comparator;
 
