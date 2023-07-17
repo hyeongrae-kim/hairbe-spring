@@ -13,7 +13,7 @@ public class FaceImageAnalysisDto {
 
     public static FaceImageAnalysisDto of(FaceAnalysis faceAnalysis, String imgPath){
         return FaceImageAnalysisDto.builder()
-                .faceRatio(FaceRatioDto.fromEntity(faceAnalysis.getFaceRatio()))
+                .faceRatio(FaceRatioDto.from(faceAnalysis.getFaceRatio()))
                 .facePoint(FacePointDto.fromEntity(faceAnalysis.getFacePoint()))
                 .imgPath(imgPath)
                 .build();

@@ -40,4 +40,9 @@ public class HairBookServiceImpl implements HairBookService {
             return getHairImgUrlListBySearch(null, null, null, hairStyle);
         }
     }
+
+    @Override
+    public HairBook getHairBook(Long hairBookId) {
+        return hairBookRepository.findById(hairBookId);
+    }
 }

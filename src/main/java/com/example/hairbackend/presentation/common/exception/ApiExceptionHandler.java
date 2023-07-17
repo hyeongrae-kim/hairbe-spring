@@ -43,6 +43,18 @@ public class ApiExceptionHandler {
         return ApiResponse.fail("R001", e.getMessage());
     }
 
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    @ExceptionHandler(ReportNotFoundException.class)
+    public ApiResponse<Object> handler(ReportNotFoundException e) {
+        return ApiResponse.fail("R002", e.getMessage());
+    }
+
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    @ExceptionHandler(HairBookNotFoundException.class)
+    public ApiResponse<Object> handler(HairBookNotFoundException e) {
+        return ApiResponse.fail("H001", e.getMessage());
+    }
+
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ApiResponse<Object> methodArgumentNotValidException(MethodArgumentNotValidException e) {

@@ -6,5 +6,6 @@ import com.example.hairbackend.domain.hair.entity.HairBook;
 import java.util.List;
 
 public interface HairBookRepository {
-    List<HairBook> findByTags(HairStyle hairLength, HairStyle bang, HairStyle layered, HairStyle perm) ;
+    List<HairBook> findByTags(HairStyle hairLength, HairStyle bang, HairStyle layered, HairStyle perm);
+    HairBook findById(Long hairBookId);
 }

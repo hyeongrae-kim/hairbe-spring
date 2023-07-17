@@ -11,18 +11,19 @@ import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
 
-@Entity
+//@Entity
+@Embeddable
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class FaceFeature extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "face_features_id")
-    private Long id;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id")
-    private User user;
+public class FaceFeature {//extends BaseEntity
+//    @Id
+//    @GeneratedValue(strategy = GenerationType.IDENTITY)
+//    @Column(name = "face_features_id")
+//    private Long id;
+//
+//    @ManyToOne(fetch = FetchType.LAZY)
+//    @JoinColumn(name = "user_id")
+//    private User user;
 
     @Enumerated(EnumType.STRING)
     private FaceHeightType faceHeightType;
@@ -42,7 +43,7 @@ public class FaceFeature extends BaseEntity {
     private FaceLengthType faceLengthType;
 
     @Builder
-    public FaceFeature(String faceType, String faceHeightType, String faceHeightPart, String templeType, String eyesType, String philtrumType, JawShapeType jawShape, Boolean cheekbone){
+    public FaceFeature(String faceType, String faceHeightType, String faceHeightPart, String templeType, String eyesType, String philtrumType, JawShapeType jawShape, Boolean cheekbone,FaceFeature faceFeature){
         this.faceHeightType = FaceHeightType.valueOf(faceHeightType);
         this.faceHeightPart = FaceHeightPart.valueOf(faceHeightPart);
         this.templeType = FaceTempleType.valueOf(templeType);

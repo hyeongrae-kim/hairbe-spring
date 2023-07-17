@@ -1,6 +1,8 @@
 package com.example.hairbackend.domain.face.service;
 
+import com.example.hairbackend.domain.face.entity.FaceFeature;
 import com.example.hairbackend.domain.face.entity.FaceImage;
+import com.example.hairbackend.domain.face.entity.FacePoint;
 import com.example.hairbackend.domain.user.entity.User;
 import org.springframework.web.multipart.MultipartFile;
 

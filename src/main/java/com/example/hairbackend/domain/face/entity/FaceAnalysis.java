@@ -17,6 +17,7 @@ public class FaceAnalysis extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "face_analysis_id")
     private Long id;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
     private User user;
@@ -24,18 +25,23 @@ public class FaceAnalysis extends BaseEntity {
     @OneToOne
     @JoinColumn(name = "face_image_id")
     private FaceImage faceImage;
-    @OneToOne
-    @JoinColumn(name = "face_ratio_id")
-    private FaceRatio faceRatio;
+
     @OneToOne
     @JoinColumn(name = "face_point_id")
     private FacePoint facePoint;
-    @OneToOne
-    @JoinColumn(name = "face_feature_id")
+
+//    @OneToOne
+//    @JoinColumn(name = "face_ratio_id")
+    @Embedded
+    private FaceRatio faceRatio;
+
+//    @OneToOne
+//    @JoinColumn(name = "face_feature_id")
+    @Embedded
     private FaceFeature faceFeature;
 
     @Builder
-    public FaceAnalysis(FaceImage faceImage, FaceRatio faceRatio, FacePoint facePoint, FaceFeature faceFeature, User user){
+    public FaceAnalysis(FaceImage faceImage, FaceRatio faceRatio, FaceFeature faceFeature, User user,FacePoint facePoint){
         this.faceImage = faceImage;
         this.faceRatio = faceRatio;
         this.facePoint = facePoint;
