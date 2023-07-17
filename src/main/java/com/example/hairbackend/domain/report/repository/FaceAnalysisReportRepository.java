@@ -10,5 +10,5 @@ public interface FaceAnalysisReportRepository {
     FaceAnalysisReport findById(Long userFaceAnalysisResultsId);
     List<FaceAnalysisReport> findAllByUserId(Long userId);
     List<FaceAnalysisReport> findByUserIdOrderByCreatedDateDesc(Long userId);
-
+    FaceAnalysisReport findByIdAndUserName(Long faceAnalysisReportId, String username);
 }

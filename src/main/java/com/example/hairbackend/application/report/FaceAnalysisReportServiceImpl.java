@@ -67,7 +67,14 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
         saveValidDescriptionOfEffect(selectedStyles, processedFaceValue, faceAnalysisReport);
 
         // 3. FaceAnalysisReportDto 로 변환해서 반환
-        return createFaceAnalysisReportDto(faceAnalysisReport.getId());
+        return FaceAnalysisReportDto.from(faceAnalysisReport,writeRecommendedStyle(faceAnalysisReport),writeStylesToAvoid(faceAnalysisReport));
+    }
+
+
+    @Override
+    public FaceAnalysisReportDto getFaceAnalysisReport(String username, Long userFaceAnalysisResultsId) {
+        FaceAnalysisReport faceAnalysisReport = faceAnalysisReportRepository.findByIdAndUserName(userFaceAnalysisResultsId, username);
+        return FaceAnalysisReportDto.from(faceAnalysisReport,writeRecommendedStyle(faceAnalysisReport),writeStylesToAvoid(faceAnalysisReport));
     }
 
     /**
@@ -375,20 +382,19 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
 
     @Transactional
     private void saveValidDescriptionOfEffect(List<HairStyle> hairStyles, ProcessedFaceValue processedFaceValue, FaceAnalysisReport faceAnalysisReport){
-//        List<EffectOfStyle> effects = effectOfStyleRepository.findAllByHairStyleIn(hairStyles);
+        List<ValidDescriptionOfEffect> validDescriptionOfEffects = new ArrayList<ValidDescriptionOfEffect>();
         for(HairStyle hairStyle : hairStyles){
             List<EffectOfStyle> effects = effectOfStyleRepository.findAllAndDescriptionByHairStyle(hairStyle);
-            log.info("쿼리 findByHairStyle 하는 횟수");
             for(EffectOfStyle effect : effects){
                 Float effectScore = calculateEffectScore(processedFaceValue, effect);
                 if(!isValidEffect(effect, effectScore))
                     continue;
-                log.info("validDescriptionOfEffectRepository insert 하는 횟수");
                 ValidDescriptionOfEffect validDescriptionOfEffect = ValidDescriptionOfEffect.of(faceAnalysisReport, effect.getDescriptionOfEffect());
                 faceAnalysisReport.addValidDescriptionOfEffect(validDescriptionOfEffect);
+                validDescriptionOfEffects.add(validDescriptionOfEffect);
             }
-//            validDescriptionOfEffectRepository.saveAll()
         }
+        validDescriptionOfEffectRepository.saveAll(validDescriptionOfEffects);
     }
 
 
@@ -400,31 +406,9 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
 //    }
 
     /**
-     * =============== create() . createFaceAnalysisReportDto() =============
-     * FaceAnalysisReportDto 반환
-     * @param faceAnalysisReportId
-     * @return
-     */
-    @Override
-    public FaceAnalysisReportDto createFaceAnalysisReportDto(Long faceAnalysisReportId){
-        FaceAnalysisReport faceAnalysisReport = faceAnalysisReportRepository.findById(faceAnalysisReportId);
-
-        return FaceAnalysisReportDto.builder()
-                .faceShapeReportDto(faceAnalysisReport.getFaceShapeReport())
-                .faceRatioReportDto(faceAnalysisReport.getFaceRatioReport())
-                .faceEyesReportDto(faceAnalysisReport.getFaceEyesReport())
-                .facePhiltrumReportDto(faceAnalysisReport.getFacePhiltrumReport())
-                .faceTempleReportDto(faceAnalysisReport.getFaceTempleReport())
-                .recommendedStylesDto(writeRecommendedStyle(faceAnalysisReport))
-                .stylesToAvoidDto(writeStylesToAvoid(faceAnalysisReport))
-                .build();
-    }
-
-    /**
      * FaceAnalysisReportDto . RecommendedStyles 을 반환
      */
     private RecommendedStylesDto writeRecommendedStyle(FaceAnalysisReport faceAnalysisReport){
-
         return RecommendedStylesDto.builder()
                 .length(writeRecommendedStyleAndReason(faceAnalysisReport, Category.LENGTH))
                 .bang(writeRecommendedStyleAndReason(faceAnalysisReport, Category.BANG))
@@ -493,10 +477,6 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
     }
 
 
-
-
-
-    // 이건 머지
     private String getSingleImgUrl(List<String> imgUrls){
         if(imgUrls.isEmpty())
             return null;

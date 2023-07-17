@@ -8,4 +8,5 @@ import java.util.List;
 public interface JpaFaceAnalysisReportRepository extends JpaRepository<FaceAnalysisReport, Long> {
     List<FaceAnalysisReport> findByUserId(Long userId);
     List<FaceAnalysisReport> findTop5ByUserIdOrderByCreatedDateDesc(Long userId);
+    FaceAnalysisReport findByIdAndUserName(Long faceAnalysisReportId, String username);
 }

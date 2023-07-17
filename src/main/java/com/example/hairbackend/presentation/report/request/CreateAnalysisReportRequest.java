@@ -5,7 +5,7 @@ import lombok.NoArgsConstructor;
 
 @Getter
 @NoArgsConstructor
-public class CreateDetailReportRequest {
+public class CreateAnalysisReportRequest {
     String username;
     Long analysisFaceId;
 }

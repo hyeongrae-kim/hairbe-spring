@@ -8,7 +8,7 @@ import com.example.hairbackend.domain.report.entity.FaceAnalysisReport;
 import com.example.hairbackend.domain.report.service.FaceAnalysisReportService;
 import com.example.hairbackend.domain.report.service.PartReportService;
 import com.example.hairbackend.presentation.common.ApiResponse;
-import com.example.hairbackend.presentation.report.request.CreateDetailReportRequest;
+import com.example.hairbackend.presentation.report.request.CreateAnalysisReportRequest;
 import com.example.hairbackend.presentation.report.response.UserFaceAnalysisResultsResponse;
 import com.example.hairbackend.presentation.report.response.PartReportResponse;
 import io.swagger.v3.oas.annotations.Operation;
@@ -40,15 +40,15 @@ public class ReportController {
      */
     @Operation(summary = "상세보고서 생성", description = "얼굴 분석결과를 받아와 상세 보고서 작성")
     @PostMapping("/create")
-    public ApiResponse createDetailReport(@RequestBody CreateDetailReportRequest request){
+    public ApiResponse createDetailReport(@RequestBody CreateAnalysisReportRequest request){
         FaceAnalysisReportDto faceAnalysisReportDTO = faceAnalysisReportService.create(request.getUsername(),request.getAnalysisFaceId());
         return ApiResponse.success(faceAnalysisReportDTO);
     }
 
-    @Operation(summary = "개발 진행중 - 상세보고서 단건 조회", description = "상세보고서 단건 조회")
-    @GetMapping("/{detailReportId}") // detailReportId == userFaceAnalysisResultsId
-    public ApiResponse getDetailReport(@PathVariable Long detailReportId) throws Exception {
-        FaceAnalysisReportDto faceAnalysisReportDTO = faceAnalysisReportService.createFaceAnalysisReportDto(detailReportId);
+    @Operation(summary = "상세보고서 단건 조회", description = "상세보고서 단건 조회")
+    @GetMapping("") // detailReportId == userFaceAnalysisResultsId
+    public ApiResponse getDetailReport(@RequestParam(required = false) String username, @RequestParam(required = false) Long faceAnalysisReportId) throws Exception {
+        FaceAnalysisReportDto faceAnalysisReportDTO = faceAnalysisReportService.getFaceAnalysisReport(username,faceAnalysisReportId);
         return ApiResponse.success(faceAnalysisReportDTO);
     }
 
@@ -56,10 +56,6 @@ public class ReportController {
     @GetMapping("/{username}")
     public ApiResponse getDetailReportList(@PathVariable String username) throws Exception {
         List<FaceAnalysisReport> faceAnalysisReports = faceAnalysisReportService.getLatestFaceAnalysisReport(username);
-//
-//        List<UserFaceAnalysisResultsResponse> responses = faceAnalysisResults.stream().map(
-//                UserFaceAnalysisResultsResponse::fromEntity
-//                ).collect(Collectors.toList()).subList(0, 5);
         List<UserFaceAnalysisResultsResponse> responses = faceAnalysisReports.stream().map(
                         report -> UserFaceAnalysisResultsResponse.fromEntity(report))
                 .collect(Collectors.toList());

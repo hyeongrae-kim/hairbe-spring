@@ -42,16 +42,16 @@ public class FaceAnalysisReportDto {
         this.stylesToAvoidDto = stylesToAvoidDto;
     }
 
-//    public FaceAnalysisReportDto from(FaceAnalysisReport faceAnalysisReport){
-//        return FaceAnalysisReportDto.builder()
-//                .faceShapeReportDto(faceAnalysisReport.getFaceShapeReport())
-//                .faceRatioReportDto(faceAnalysisReport.getFaceRatioReport())
-//                .faceEyesReportDto(faceAnalysisReport.getFaceEyesReport())
-//                .facePhiltrumReportDto(faceAnalysisReport.getFacePhiltrumReport())
-//                .faceTempleReportDto(faceAnalysisReport.getFaceTempleReport())
-//                .recommendedStylesDto(writeRecommendedStyle(faceAnalysisReport))
-//                .stylesToAvoidDto(writeStylesToAvoid(faceAnalysisReport))
-//                .build();
-//    }
+    public static FaceAnalysisReportDto from(FaceAnalysisReport faceAnalysisReport,RecommendedStylesDto recommendedStylesDto, StylesToAvoidDto stylesToAvoidDto){
+        return FaceAnalysisReportDto.builder()
+                .faceShapeReportDto(faceAnalysisReport.getFaceShapeReport())
+                .faceRatioReportDto(faceAnalysisReport.getFaceRatioReport())
+                .faceEyesReportDto(faceAnalysisReport.getFaceEyesReport())
+                .facePhiltrumReportDto(faceAnalysisReport.getFacePhiltrumReport())
+                .faceTempleReportDto(faceAnalysisReport.getFaceTempleReport())
+                .recommendedStylesDto(recommendedStylesDto)
+                .stylesToAvoidDto(stylesToAvoidDto)
+                .build();
+    }
 
 }
