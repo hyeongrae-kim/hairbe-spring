@@ -4,7 +4,9 @@ import com.amazonaws.util.IOUtils;
 import com.example.hairbackend.application.util.CustomMultipartFile;
 import com.example.hairbackend.domain.common.exception.DuplicateUserNameException;
 import com.example.hairbackend.domain.common.service.FileServerService;
+import com.example.hairbackend.domain.face.entity.FaceFeature;
 import com.example.hairbackend.domain.face.entity.FaceImage;
+import com.example.hairbackend.domain.face.entity.FacePoint;
 import com.example.hairbackend.domain.face.repository.FaceImageRepository;
 import com.example.hairbackend.domain.face.service.FaceImageService;
 import com.example.hairbackend.domain.user.entity.User;
@@ -27,7 +29,7 @@ public class FaceImageServiceImpl implements FaceImageService {
 
     @Override
     @Transactional
-    public FaceImage createFaceImage(MultipartFile imageFile,String base64Image, String username) throws IOException {
+    public FaceImage createFaceImage(MultipartFile imageFile, String base64Image, String username) throws IOException {
         User user = userRepository.findByName(username);
         String fileName = UUID.randomUUID() + imageFile.getOriginalFilename();
         String cropFileName = "CROP_" + fileName;

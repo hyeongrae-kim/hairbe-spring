@@ -11,12 +11,13 @@ import javax.persistence.*;
 
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@Entity
-public class FaceRatio extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "face_ratio_id")
-    private Long id;
+//@Entity
+@Embeddable
+public class FaceRatio {//extends BaseEntity
+//    @Id
+//    @GeneratedValue(strategy = GenerationType.IDENTITY)
+//    @Column(name = "face_ratio_id")
+//    private Long id;
     private Float upperFace;
     private Float midFace;
     private Float lowerFace;
@@ -26,16 +27,8 @@ public class FaceRatio extends BaseEntity {
     private Float eyesRatio;
     private Float philtrumRatio;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id")
-    private User user;
-
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "face_image_id")
-    private FaceImage faceImage;
-
     @Builder
-    public FaceRatio(Float upperFace, Float midFace, Float lowerFace, Float templeRatio, Float faceWidth, Float faceHeight, Float eyesRatio, Float philtrumRatio,FaceImage faceImage){
+    public FaceRatio(Float upperFace, Float midFace, Float lowerFace, Float templeRatio, Float faceWidth, Float faceHeight, Float eyesRatio, Float philtrumRatio){
         this.upperFace = upperFace;
         this.midFace = midFace;
         this.lowerFace = lowerFace;
@@ -44,14 +37,9 @@ public class FaceRatio extends BaseEntity {
         this.faceHeight = faceHeight;
         this.eyesRatio = eyesRatio;
         this.philtrumRatio = philtrumRatio;
-        this.faceImage = faceImage;
     }
 
-//    public void setUser(User user){
-//        this.user = user;
-//    }
-
-    public FaceRatio update(FaceRatio faceRatio){
+    public void update(FaceRatio faceRatio){
         this.upperFace = upperFace;
         this.midFace = midFace;
         this.lowerFace = lowerFace;
@@ -60,6 +48,5 @@ public class FaceRatio extends BaseEntity {
         this.faceHeight = faceHeight;
         this.eyesRatio = eyesRatio;
         this.philtrumRatio = philtrumRatio;
-        return this;
     }
 }

@@ -8,7 +8,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class FaceImageAnalysisApiDto {
+public class FaceImageAnalysisApiRequest {
     @JsonProperty("face_ratio")
     private FaceRatioDto faceRatio;
     @JsonProperty("face_point")

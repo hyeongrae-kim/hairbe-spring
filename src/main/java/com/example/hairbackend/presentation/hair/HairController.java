@@ -34,7 +34,7 @@ public class HairController {
     @Operation(summary = "헤어북 단건 조회", description = "헤어북에서 선택 후 상세보기")
     @GetMapping("/{hairBookId}")
     public ApiResponse getHairBook(@PathVariable("id") Long hairBookId){
-//        HairBook hairBooks = hairBookService.getHairBook(hairBookId);
-        return ApiResponse.success("");
+        HairBook hairBooks = hairBookService.getHairBook(hairBookId);
+        return ApiResponse.success("Ok");
     }
 }

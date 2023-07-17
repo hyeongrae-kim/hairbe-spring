@@ -30,7 +30,7 @@ public class FaceRatioDto {
                 .build();
     }
 
-    public static FaceRatioDto fromEntity(FaceRatio faceRatio){
+    public static FaceRatioDto from(FaceRatio faceRatio){
         return FaceRatioDto.builder()
                 .upperFace(faceRatio.getUpperFace())
                 .midFace(faceRatio.getMidFace())

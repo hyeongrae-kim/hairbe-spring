@@ -29,9 +29,8 @@ public class FaceImage extends BaseEntity {
         this.user = user;
     }
 
-
     @Builder
-        public FaceImage(String originalFilename,String serverFilename,String cropFilename, User user){
+        public FaceImage(String originalFilename,String serverFilename,String cropFilename,FacePoint facePoint, User user){
         this.originalFilename = originalFilename;
         this.serverFilename = serverFilename;
         this.cropFilename = cropFilename;
