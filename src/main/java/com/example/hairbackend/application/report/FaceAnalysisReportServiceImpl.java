@@ -60,7 +60,7 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
         ProcessedFaceValue processedFaceValue = ProcessedFaceValue.from(faceAnalysis.getFaceFeature());
 
         // 2. 사용자 얼굴 값 계산, 저장
-        FaceAnalysisReport faceAnalysisReport = createFaceAnalysisReport(user, processedFaceValue);
+        FaceAnalysisReport faceAnalysisReport = createFaceAnalysisReport(user, processedFaceValue,faceAnalysis);
 
         // 3. 추천 / 비추천 스타일에 대해 유효한 효과 / 효과 설명 (DescriptionOfEffect) -> ValidDescriptionEffect 에 저장
         List<HairStyle> selectedStyles = faceAnalysisReport.getSelectedStyles().toHairStyleList();
@@ -94,7 +94,7 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
      * @param processedFaceValue 가공된 얼굴 분석 값
      * @return FaceAnalysisReport 를 생성, 생성된 FaceAnalysisReport 의 ID 를 반환
      */
-    public FaceAnalysisReport createFaceAnalysisReport(User user, ProcessedFaceValue processedFaceValue){
+    public FaceAnalysisReport createFaceAnalysisReport(User user, ProcessedFaceValue processedFaceValue, FaceAnalysis faceAnalysis){
         // 추천 / 비추천 헤어스타일 선별
         SelectedStyles selectedStyles = selectStyles(processedFaceValue);
 
@@ -107,6 +107,7 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
                 .faceTempleReport(faceTempleReportRepository.findByType(processedFaceValue.getFaceTempleType()))
                 .facePhiltrumReport(facePhiltrumReportRepository.findByType(processedFaceValue.getFacePhiltrumType()))
                 .selectedStyles(selectedStyles)
+                .faceAnalysis(faceAnalysis)
                 .build();
 
         // 이번 검사 id 값 반환

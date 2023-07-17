@@ -1,6 +1,7 @@
 package com.example.hairbackend.domain.report.entity;
 
 import com.example.hairbackend.domain.common.BaseEntity;
+import com.example.hairbackend.domain.face.entity.FaceAnalysis;
 import com.example.hairbackend.domain.report.entity.embeddable.SelectedStyles;
 import com.example.hairbackend.domain.user.entity.User;
 import lombok.Builder;
@@ -25,6 +26,10 @@ public class FaceAnalysisReport extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
     private User user;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "face_analysis_id")
+    private FaceAnalysis faceAnalysis;
 
     // 1. 얼굴형 분석 보고서
     @OneToOne
@@ -60,7 +65,7 @@ public class FaceAnalysisReport extends BaseEntity {
     private List<ValidDescriptionOfEffect> ValidDescriptionOfEffects = new ArrayList<>();
 
     @Builder
-    FaceAnalysisReport(User user, FaceShapeReport faceShapeReport, FaceRatioReport faceRatioReport, FaceEyesReport faceEyesReport, FaceTempleReport faceTempleReport, FacePhiltrumReport facePhiltrumReport, SelectedStyles selectedStyles){
+    FaceAnalysisReport(User user, FaceShapeReport faceShapeReport, FaceRatioReport faceRatioReport, FaceEyesReport faceEyesReport, FaceTempleReport faceTempleReport, FacePhiltrumReport facePhiltrumReport, SelectedStyles selectedStyles, FaceAnalysis faceAnalysis){
         this.user = user;
         this.faceShapeReport = faceShapeReport;
         this.faceRatioReport = faceRatioReport;
@@ -68,6 +73,7 @@ public class FaceAnalysisReport extends BaseEntity {
         this.faceTempleReport = faceTempleReport;
         this.facePhiltrumReport = facePhiltrumReport;
         this.selectedStyles = selectedStyles;
+        this.faceAnalysis = faceAnalysis;
     }
 
     public void setUser(User user) {

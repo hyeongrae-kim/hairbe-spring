@@ -1,5 +1,6 @@
 package com.example.hairbackend.application.report.dto;
 
+import com.example.hairbackend.domain.face.entity.FaceAnalysis;
 import com.example.hairbackend.domain.report.entity.*;
 import lombok.*;
 
@@ -28,11 +29,12 @@ public class FaceAnalysisReportDto {
 
     // 6. 비추천 스타일들
     private StylesToAvoidDto stylesToAvoidDto;
+    private Long faceAnalysisId;
 
     @Builder
     public FaceAnalysisReportDto(FaceShapeReport faceShapeReportDto, FaceRatioReport faceRatioReportDto, FaceEyesReport faceEyesReportDto,
                                  FacePhiltrumReport facePhiltrumReportDto, FaceTempleReport faceTempleReportDto,
-                                 RecommendedStylesDto recommendedStylesDto, StylesToAvoidDto stylesToAvoidDto){
+                                 RecommendedStylesDto recommendedStylesDto, StylesToAvoidDto stylesToAvoidDto, Long faceAnalysisId){
         this.faceShapeReportDto = faceShapeReportDto;
         this.faceRatioReportDto = faceRatioReportDto;
         this.faceEyesReportDto = faceEyesReportDto;
@@ -40,6 +42,7 @@ public class FaceAnalysisReportDto {
         this.faceTempleReportDto = faceTempleReportDto;
         this.recommendedStylesDto = recommendedStylesDto;
         this.stylesToAvoidDto = stylesToAvoidDto;
+        this.faceAnalysisId = faceAnalysisId;
     }
 
     public static FaceAnalysisReportDto from(FaceAnalysisReport faceAnalysisReport,RecommendedStylesDto recommendedStylesDto, StylesToAvoidDto stylesToAvoidDto){
@@ -51,7 +54,7 @@ public class FaceAnalysisReportDto {
                 .faceTempleReportDto(faceAnalysisReport.getFaceTempleReport())
                 .recommendedStylesDto(recommendedStylesDto)
                 .stylesToAvoidDto(stylesToAvoidDto)
+                .faceAnalysisId(faceAnalysisReport.getFaceAnalysis().getId())
                 .build();
     }
-
 }
