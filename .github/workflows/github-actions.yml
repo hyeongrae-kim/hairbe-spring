@@ -40,7 +40,7 @@ jobs:
           echo "${{ secrets.APPLICATION_PROPERTIES_DEV }}" > ./application-dev.properties
         shell: bash
 
-      - name: Create application-dev.properties
+      - name: Create application-prod.properties
         if: contains(github.ref, 'main')
         run: |
           cd ./src/main/resources
