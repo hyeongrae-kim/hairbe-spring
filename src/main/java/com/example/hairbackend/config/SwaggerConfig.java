@@ -12,7 +12,7 @@ import org.springframework.context.annotation.Profile;
 @Configuration
 public class SwaggerConfig {
 
-    @Profile({"dev","local"})
+    @Profile("!prod")
     @Bean // swagger 문서 그룹화
     public GroupedOpenApi faceApi() {
         return GroupedOpenApi.builder()
@@ -20,7 +20,7 @@ public class SwaggerConfig {
                 .pathsToMatch("/face/**")
                 .build();
     }
-    @Profile({"dev","local"})
+    @Profile("!prod")
     @Bean // swagger 문서 그룹화
     public GroupedOpenApi userApi() {
         return GroupedOpenApi.builder()
@@ -29,7 +29,7 @@ public class SwaggerConfig {
                 .build();
     }
 
-    @Profile({"dev","local"})
+    @Profile("!prod")
     @Bean // swagger 문서 그룹화
     public GroupedOpenApi reportApi() {
         return GroupedOpenApi.builder()
@@ -38,7 +38,7 @@ public class SwaggerConfig {
                 .build();
     }
 
-    @Profile({"dev","local"})
+    @Profile("!prod")
     @Bean // swagger 문서 그룹화
     public GroupedOpenApi hairApi() {
         return GroupedOpenApi.builder()
@@ -47,7 +47,7 @@ public class SwaggerConfig {
                 .build();
     }
 
-    @Profile({"dev","local"})
+    @Profile("!prod")
     @Bean // swagger 기본 정보
     public OpenAPI openAPI() {
         return new OpenAPI()
