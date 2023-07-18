@@ -1,21 +1,18 @@
 package com.example.hairbackend.config;
 
-import io.swagger.v3.oas.annotations.enums.ParameterIn;
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
-import io.swagger.v3.oas.models.Operation;
 import io.swagger.v3.oas.models.info.Info;
-import io.swagger.v3.oas.models.media.StringSchema;
-import io.swagger.v3.oas.models.parameters.Parameter;
 import org.springdoc.core.GroupedOpenApi;
-import org.springdoc.core.customizers.OperationCustomizer;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.web.method.HandlerMethod;
-@ConditionalOnExpression(value = "${swagger.enable:false}")
+import org.springframework.context.annotation.Profile;
+
+
 @Configuration
 public class SwaggerConfig {
+
+    @Profile({"dev","local"})
     @Bean // swagger 문서 그룹화
     public GroupedOpenApi faceApi() {
         return GroupedOpenApi.builder()
@@ -23,7 +20,7 @@ public class SwaggerConfig {
                 .pathsToMatch("/face/**")
                 .build();
     }
-
+    @Profile({"dev","local"})
     @Bean // swagger 문서 그룹화
     public GroupedOpenApi userApi() {
         return GroupedOpenApi.builder()
@@ -32,6 +29,7 @@ public class SwaggerConfig {
                 .build();
     }
 
+    @Profile({"dev","local"})
     @Bean // swagger 문서 그룹화
     public GroupedOpenApi reportApi() {
         return GroupedOpenApi.builder()
@@ -40,6 +38,7 @@ public class SwaggerConfig {
                 .build();
     }
 
+    @Profile({"dev","local"})
     @Bean // swagger 문서 그룹화
     public GroupedOpenApi hairApi() {
         return GroupedOpenApi.builder()
@@ -48,7 +47,7 @@ public class SwaggerConfig {
                 .build();
     }
 
-
+    @Profile({"dev","local"})
     @Bean // swagger 기본 정보
     public OpenAPI openAPI() {
         return new OpenAPI()
