@@ -20,6 +20,7 @@ public class HairBook {
 
     private String title;
     private String description;
+    @Column(length = 2100)
     private String img_url;
     /**
      * TODO: 각 컬럼에 들어가는 값이 카테고리 별로 철저하게 구분되어서 들어가야함...
