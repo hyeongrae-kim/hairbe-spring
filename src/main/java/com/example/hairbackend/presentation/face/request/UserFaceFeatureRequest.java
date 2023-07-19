@@ -4,7 +4,6 @@ import lombok.*;
 import org.springframework.web.multipart.MultipartFile;
 
 @Getter
-@Setter
 @NoArgsConstructor
 public class UserFaceFeatureRequest {
     private MultipartFile file;
