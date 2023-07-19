@@ -29,16 +29,23 @@ public class User extends BaseEntity {
     @JsonIgnore
     private Role authorities;
 
+    @Embedded
+    private DeviceInfo deviceInfo;
+
+    @OneToOne(mappedBy = "user")
+    private PrivacyPolicyAgreement privacyPolicyAgreement;
+
     private String phoneNumber;
 
     @OneToMany(mappedBy = "user")
     private final List<FaceAnalysisReport> faceAnalysisReportList = new ArrayList<>();
 
     @Builder
-    public User(String name, String password, Role authorities) {
+    public User(String name, String password, Role authorities, DeviceInfo deviceInfo) {
         this.name = name;
         this.password = password;
         this.authorities = authorities;
+        this.deviceInfo = deviceInfo;
     }
 
     public User updatePassword(String password){
@@ -57,11 +64,12 @@ public class User extends BaseEntity {
     }
 
 
-    public static User anonymousUser(){
+    public static User anonymousUser(DeviceInfo deviceInfo){
         String name = String.valueOf(UUID.randomUUID());
         return User.builder()
                 .name(name)
                 .authorities(Role.ANONYMOUS)
+                .deviceInfo(deviceInfo)
                 .build();
     }
 }
