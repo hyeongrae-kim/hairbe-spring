@@ -17,8 +17,6 @@ import java.util.List;
 @Slf4j
 @Component
 public class FirebaseInitializer {
-    @Value("${fcm.key.path}")
-    private String FCM_PRIVATE_KEY_PATH;
 
     @Value("${fcm.key.json}")
     private String FCM_PRIVATE_KEY_JSON;
