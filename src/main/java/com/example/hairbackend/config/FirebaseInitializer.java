@@ -31,6 +31,9 @@ public class FirebaseInitializer {
         try {
             InputStream serviceAccount;
             FirebaseOptions options;
+            log.info(FCM_PRIVATE_KEY_PATH);
+            System.out.println(FCM_PRIVATE_KEY_PATH);
+
 
             if (FCM_PRIVATE_KEY_PATH != null && !FCM_PRIVATE_KEY_PATH.isEmpty()) {
                 serviceAccount = new ClassPathResource(FCM_PRIVATE_KEY_PATH).getInputStream();
