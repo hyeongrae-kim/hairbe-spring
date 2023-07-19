@@ -42,6 +42,14 @@ public class SwaggerConfig {
                 .build();
     }
 
+    @Bean // swagger 문서 그룹화
+    public GroupedOpenApi notificationApi() {
+        return GroupedOpenApi.builder()
+                .group("notification-api")
+                .pathsToMatch("/notification/**")
+                .build();
+    }
+
     @Bean // swagger 기본 정보
     public OpenAPI openAPI() {
         return new OpenAPI()

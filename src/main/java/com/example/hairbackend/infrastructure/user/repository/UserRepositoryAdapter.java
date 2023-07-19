@@ -32,4 +32,9 @@ public class UserRepositoryAdapter implements UserRepository {
     public User findById(Long id) {
         return jpaUserRepository.findById(id).orElseThrow(() -> new UserNotFoundException("사용자를 찾을 수 없습니다."));
     }
+
+    @Override
+    public List<User> findByPrivacyPolicyAgreementAdvertisementConsent(Boolean state) {
+        return jpaUserRepository.findByPrivacyPolicyAgreementAdvertisementConsent(state);
+    }
 }

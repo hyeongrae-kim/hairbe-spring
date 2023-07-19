@@ -19,8 +19,7 @@ public class PrivacyPolicyServiceImpl implements PrivacyPolicyService {
     }
 
     @Override
-    public PrivacyPolicyAgreement save(User user) {
-        PrivacyPolicyAgreement privacyPolicyAgreement = PrivacyPolicyAgreement.builder().user(user).build();
+    public PrivacyPolicyAgreement save(PrivacyPolicyAgreement privacyPolicyAgreement) {
         return privacyPolicyRepository.save(privacyPolicyAgreement);
     }
 

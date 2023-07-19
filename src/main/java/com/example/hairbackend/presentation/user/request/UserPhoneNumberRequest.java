@@ -6,8 +6,7 @@ import lombok.*;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Pattern;
 
-@Data
-@AllArgsConstructor
+@Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class UserPhoneNumberRequest {
     @NotBlank(message = "휴대폰 번호를 입력해주세요")

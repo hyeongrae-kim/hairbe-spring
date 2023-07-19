@@ -28,6 +28,10 @@ public class PrivacyPolicyAgreement {
         this.user = user;
     }
 
+    public void update(User user){
+        this.user = user;
+    }
+
     public void updateConsent(PrivacyPolicyAgreement privacyPolicyAgreement){
         this.advertisementConsent = privacyPolicyAgreement.getAdvertisementConsent();
         this.privacyPolicyConsent = privacyPolicyAgreement.getAdvertisementConsent();

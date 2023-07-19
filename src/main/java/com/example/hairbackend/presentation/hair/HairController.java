@@ -23,7 +23,7 @@ public class HairController {
     public ApiResponse getHairBookListBySearch(@RequestParam(value = "hairLength", required = false) HairStyle hairLength,
                                                @RequestParam(value = "layered", required = false) HairStyle layered,
                                                @RequestParam(value = "perm", required = false) HairStyle perm,
-                                               @RequestParam(value = "hairStyle", required = false) HairStyle bang){
+                                               @RequestParam(value = "bang", required = false) HairStyle bang){
         List<HairBook> hairBooks = hairBookService.getHairBookListBySearch(hairLength, bang, layered, perm);
         List<SearchHairBookListResponse> responses = hairBooks.stream().map(
                 hairBook -> SearchHairBookListResponse.fromEntity(hairBook))
