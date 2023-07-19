@@ -3,6 +3,7 @@ package com.example.hairbackend.presentation.user;
 import com.example.hairbackend.domain.user.entity.User;
 import com.example.hairbackend.domain.user.service.UserService;
 import com.example.hairbackend.presentation.common.ApiResponse;
+import com.example.hairbackend.presentation.user.request.AnonyMousUserCreateRequest;
 import com.example.hairbackend.presentation.user.request.PrivacyPolicyAgreementRequest;
 import com.example.hairbackend.presentation.user.request.UserPhoneNumberRequest;
 import com.example.hairbackend.presentation.user.response.UserResponse;
@@ -20,8 +21,8 @@ public class UserController {
 
     @Operation(summary = "익명 유저 생성", description = "임시 익명유저 생성")
     @PostMapping("/create/anonymous")
-    public ApiResponse<String> createAnonymous(@Valid @RequestBody PrivacyPolicyAgreementRequest request) {
-        User user = userService.create(User.anonymousUser(), request.toEntity());
+    public ApiResponse<String> createAnonymous(@Valid @RequestBody AnonyMousUserCreateRequest request) {
+        User user = userService.create(User.anonymousUser(request.getDeviceInfoRequest().toEntity()), request.getPrivacyPolicyAgreementRequest().toEntity());
         return ApiResponse.success(user.getName());
     }
 

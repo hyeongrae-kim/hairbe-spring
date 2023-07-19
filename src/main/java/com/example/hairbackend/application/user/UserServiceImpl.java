@@ -13,6 +13,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.HttpClientErrorException;
 
+import java.util.*;
+import java.util.stream.Collectors;
+
 @RequiredArgsConstructor
 @Transactional
 @Service
@@ -33,7 +36,8 @@ public class UserServiceImpl implements UserService {
         }
         duplicatedName(user.getName());
         User save_user = userRepository.save(user);
-        privacyPolicyService.save(user);
+        privacyPolicyAgreement.update(user);
+        privacyPolicyService.save(privacyPolicyAgreement);
         return save_user;
     }
 
@@ -42,6 +46,14 @@ public class UserServiceImpl implements UserService {
         if(existsUserByName(name)) {
             throw new DuplicateUserNameException("이미 존재하는 아이디입니다.");
         }
+    }
+
+    @Override
+    public List<String> getTokenListByAdvertisementConsent() {
+         List<User> users = userRepository.findByPrivacyPolicyAgreementAdvertisementConsent(true);
+         return users.stream()
+                 .map(user -> user.getDeviceInfo().getToken())
+                 .collect(Collectors.toList());
     }
 
     @Override
