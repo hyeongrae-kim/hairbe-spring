@@ -39,6 +39,13 @@ jobs:
           touch ./application-dev.properties
           echo "${{ secrets.APPLICATION_PROPERTIES_DEV }}" > ./application-dev.properties
         shell: bash
+      - name: Create FCM.json
+        if: contains(github.ref, 'dev')
+        run: |
+          cd ./src/main/resources
+          touch ./${{ secrets.NOTIFICATION_FCM_NAME_DEV }}
+          echo "${{ secrets.NOTIFICATION_FCM_DEV }}" > ./${{ secrets.NOTIFICATION_FCM_NAME_DEV }}
+        shell: bash
 
       - name: Create application-prod.properties
         if: contains(github.ref, 'main')
