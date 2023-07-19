@@ -1,0 +1,11 @@
+package com.example.hairbackend.infrastructure.report.repository.Temple;
+
+import com.example.hairbackend.domain.face.entity.Enum.FaceTempleType;
+import com.example.hairbackend.domain.report.entity.FaceTempleReport;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+
+public interface JpaFaceTempleReportRepository extends JpaRepository<FaceTempleReport, Long> {
+    Optional<FaceTempleReport> findByFaceTempleType(FaceTempleType faceTempleType);
+}

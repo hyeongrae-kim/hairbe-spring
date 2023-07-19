@@ -1,0 +1,11 @@
+package com.example.hairbackend.infrastructure.report.repository.Ratio;
+
+import com.example.hairbackend.domain.face.entity.Enum.FaceRatioType;
+import com.example.hairbackend.domain.report.entity.FaceRatioReport;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+
+public interface JpaFaceRatioReportRepository extends JpaRepository<FaceRatioReport, Long> {
+    Optional<FaceRatioReport> findByFaceRatioType(FaceRatioType faceRatioType);
+}

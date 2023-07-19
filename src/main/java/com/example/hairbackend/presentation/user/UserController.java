@@ -1,0 +1,39 @@
+package com.example.hairbackend.presentation.user;
+
+import com.example.hairbackend.domain.user.entity.User;
+import com.example.hairbackend.domain.user.service.UserService;
+import com.example.hairbackend.presentation.common.ApiResponse;
+import com.example.hairbackend.presentation.user.request.PrivacyPolicyAgreementRequest;
+import com.example.hairbackend.presentation.user.request.UserPhoneNumberRequest;
+import com.example.hairbackend.presentation.user.response.UserResponse;
+import io.swagger.v3.oas.annotations.Operation;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
+
+@RequiredArgsConstructor
+@RequestMapping("/user")
+@RestController
+public class UserController {
+    private final UserService userService;
+
+    @Operation(summary = "익명 유저 생성", description = "임시 익명유저 생성")
+    @PostMapping("/create/anonymous")
+    public ApiResponse<String> createAnonymous(@Valid @RequestBody PrivacyPolicyAgreementRequest request) {
+        User user = userService.create(User.anonymousUser(), request.toEntity());
+        return ApiResponse.success(user.getName());
+    }
+
+    @Operation(summary = "유저 존재여부 확인", description = "유저 존재여부 확인")
+    @GetMapping("/{name}/exists")
+    public ApiResponse<Boolean> existCheckName(@PathVariable String name) {
+        return ApiResponse.success(userService.existsUserByName(name));
+    }
+
+    @Operation(summary = "핸드폰 번호 수집", description = "")
+    @PostMapping("/phoneNumber")
+    public ApiResponse<UserResponse> updatePhoneNumber(@Valid @RequestBody UserPhoneNumberRequest request) {
+        return ApiResponse.success(UserResponse.fromEntity(userService.updatePhoneNumber(request.getPhoneNumber(), request.getUsername())));
+    }
+}
