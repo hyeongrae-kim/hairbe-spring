@@ -17,6 +17,8 @@ import java.util.List;
 @Slf4j
 @Component
 public class FirebaseInitializer {
+    @Value("${fcm.key.path}")
+    private String FCM_PRIVATE_KEY_PATH;
 
     @Value("${fcm.key.json}")
     private String FCM_PRIVATE_KEY_JSON;
@@ -27,21 +29,30 @@ public class FirebaseInitializer {
     @PostConstruct
     public void init() {
         try {
-            FirebaseOptions options = new FirebaseOptions.Builder()
-                    .setCredentials(GoogleCredentials.fromStream(getServiceAccountInputStream())
-                            .createScoped(List.of(fireBaseScope))
-                    ).build();
+            InputStream serviceAccount;
+            FirebaseOptions options;
+
+            if (FCM_PRIVATE_KEY_PATH != null && !FCM_PRIVATE_KEY_PATH.isEmpty()) {
+                serviceAccount = new ClassPathResource(FCM_PRIVATE_KEY_PATH).getInputStream();
+                options = new FirebaseOptions.Builder()
+                        .setCredentials(GoogleCredentials.fromStream(serviceAccount).createScoped(List.of(fireBaseScope)))
+                        .build();
+            } else if (FCM_PRIVATE_KEY_JSON != null && !FCM_PRIVATE_KEY_JSON.isEmpty()) {
+                serviceAccount = new ByteArrayInputStream(FCM_PRIVATE_KEY_JSON.getBytes());
+                options = new FirebaseOptions.Builder()
+                        .setCredentials(GoogleCredentials.fromStream(serviceAccount).createScoped(List.of(fireBaseScope)))
+                        .build();
+            } else {
+                throw new IllegalArgumentException("FCM private key not provided. Please provide either 'fcm.key.path' or 'fcm.key.json' property.");
+            }
+
             if (FirebaseApp.getApps().isEmpty()) {
                 FirebaseApp.initializeApp(options);
                 log.info("Firebase application has been initialized");
             }
-        } catch (IOException e) {
+        }catch (IOException e) {
             log.error(e.getMessage());
             throw new RuntimeException(e.getMessage());
         }
-    }
-
-    private InputStream getServiceAccountInputStream() {
-        return new ByteArrayInputStream(FCM_PRIVATE_KEY_JSON.getBytes());
     }
 }
