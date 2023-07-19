@@ -44,7 +44,7 @@ jobs:
         run: |
           cd ./src/main/resources
           touch ./adminSdk.json
-          echo "${{ secrets.NOTIFICATION_FCM_DEV }}" > ./adminSdk.json
+          echo '${{ secrets.NOTIFICATION_FCM_DEV }}' > ./adminSdk.json
         shell: bash
 
       - name: Create application-prod.properties
