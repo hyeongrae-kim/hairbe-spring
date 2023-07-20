@@ -1,0 +1,91 @@
+name: Spring CI / CD
+
+on:
+  push:
+    branches: [ "test" ]
+
+env:
+  DOCKER_IMAGE_PROD: ghcr.io/${{ github.actor }}/hair-backend/prod
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up JDK 11
+        uses: actions/setup-java@v3
+        with:
+          java-version: '11'
+          distribution: 'temurin'
+
+      - name: Caching gradle dependencies
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Create FCM.json
+        if: contains(github.ref, 'test')
+        run: |
+          cd ./src/main/resources
+          touch ./adminSdk.json
+          echo '${{ secrets.NOTIFICATION_FCM_PROD }}' > ./adminSdk.json
+        shell: bash
+
+      - name: Create application-prod.properties
+        if: contains(github.ref, 'test')
+        run: |
+          cd ./src/main/resources
+          touch ./application-prod.properties
+          echo "${{ secrets.APPLICATION_PROPERTIES_PROD }}" > ./application-prod.properties
+        shell: bash
+
+      - name: Build with Gradle
+        run: ./gradlew clean build
+
+      - name: aws configure
+        uses: aws-actions/configure-aws-credentials@v1
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ap-northeast-2
+
+      - name: Login to ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v1
+
+      - name: Docker build and push ECR to prod
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          ECR_REPOSITORY: hair-prod-ecr
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+          touch deploy.sh
+          echo "aws ecr get-login-password --region ap-northeast-2 | docker login --username AWS --password-stdin $ECR_REGISTRY" >> deploy.sh
+          echo "docker pull $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" >> deploy.sh
+          echo "docker run -p 8080:8080 -e PROFILE=dev -d --restart always --name hair $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" >> deploy.sh
+
+      - name: Upload to S3
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          zip -r deploy-$IMAGE_TAG.zip appspec.yml
+          aws s3 cp --region ap-northeast-2 --acl private ./deploy-$IMAGE_TAG.zip s3://hair-config
+
+      - name: Deploy to Prod Server
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          aws deploy create-deployment --application-name HAIR-CodeDeploy \
+          --deployment-config-name CodeDeployDefault.OneAtATime \
+          --deployment-group-name Deploy-Group \
+          --s3-location bucket=hair-config,bundleType=zip,key=deploy-$IMAGE_TAG.zip
