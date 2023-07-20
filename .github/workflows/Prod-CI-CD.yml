@@ -87,6 +87,6 @@ jobs:
           IMAGE_TAG: ${{ github.sha }}
         run: |
           aws deploy create-deployment --application-name HAIR-CodeDeploy \
-          --deployment-config-name CodeDeployDefault.OneAtATime \
+          --deployment-config-name CodeDeployDefault.AllAtOnce \
           --deployment-group-name Deploy-Group \
           --s3-location bucket=hair-config,bundleType=zip,key=deploy-$IMAGE_TAG.zip
