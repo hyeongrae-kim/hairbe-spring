@@ -11,7 +11,6 @@ import javax.validation.constraints.NotNull;
 public class DeviceInfoRequest {
     @NotNull(message = "잘못된 접근입니다.")
     String registrationToken;
-
     public DeviceInfo toEntity(){
         return DeviceInfo.from(registrationToken);
     }
