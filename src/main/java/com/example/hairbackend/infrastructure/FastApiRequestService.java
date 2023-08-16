@@ -1,4 +1,4 @@
-package com.example.hairbackend.application;
+package com.example.hairbackend.infrastructure;
 
 import com.example.hairbackend.application.face.dto.FaceImageAnalysisApiRequest;
 import org.springframework.beans.factory.annotation.Value;

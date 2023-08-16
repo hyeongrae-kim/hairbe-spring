@@ -1,6 +1,6 @@
 package com.example.hairbackend.application.face;
 
-import com.example.hairbackend.application.FastApiRequestService;
+import com.example.hairbackend.infrastructure.FastApiRequestService;
 import com.example.hairbackend.application.face.dto.FaceImageAnalysisApiRequest;
 import com.example.hairbackend.application.face.dto.FaceImageAnalysisDto;
 import com.example.hairbackend.domain.face.entity.*;
