@@ -1,5 +1,7 @@
-package com.example.hairbackend.application.util;
+package com.example.hairbackend.common;
 
+import org.apache.commons.codec.binary.Base64;
+import org.springframework.core.io.ByteArrayResource;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.File;
@@ -55,6 +57,21 @@ public class CustomMultipartFile implements MultipartFile {
             }
             return bytes;
         }
+    }
+
+    public static String getBase64(MultipartFile file) throws IOException {
+        byte[] fileBytes = file.getBytes();
+        byte[] encodedBytes = Base64.encodeBase64(fileBytes);
+        return new String(encodedBytes);
+    }
+
+    public static ByteArrayResource getBytesArray(MultipartFile file) throws IOException {
+        return new ByteArrayResource(file.getBytes()) {
+            @Override
+            public String getFilename() {
+                return file.getOriginalFilename();
+            }
+        };
     }
 
     @Override

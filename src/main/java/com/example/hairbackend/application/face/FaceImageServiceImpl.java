@@ -1,12 +1,9 @@
 package com.example.hairbackend.application.face;
 
-import com.amazonaws.util.IOUtils;
-import com.example.hairbackend.application.util.CustomMultipartFile;
+import com.example.hairbackend.common.CustomMultipartFile;
 import com.example.hairbackend.domain.common.exception.DuplicateUserNameException;
 import com.example.hairbackend.domain.common.service.FileServerService;
-import com.example.hairbackend.domain.face.entity.FaceFeature;
 import com.example.hairbackend.domain.face.entity.FaceImage;
-import com.example.hairbackend.domain.face.entity.FacePoint;
 import com.example.hairbackend.domain.face.repository.FaceImageRepository;
 import com.example.hairbackend.domain.face.service.FaceImageService;
 import com.example.hairbackend.domain.user.entity.User;
