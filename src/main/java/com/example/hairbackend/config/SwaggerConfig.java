@@ -50,6 +50,14 @@ public class SwaggerConfig {
                 .build();
     }
 
+    @Bean // swagger 문서 그룹화
+    public GroupedOpenApi editerApi() {
+        return GroupedOpenApi.builder()
+                .group("editer-api")
+                .pathsToMatch("/api/v1/HairEditTool/**")
+                .build();
+    }
+
     @Bean // swagger 기본 정보
     public OpenAPI openAPI() {
         return new OpenAPI()
