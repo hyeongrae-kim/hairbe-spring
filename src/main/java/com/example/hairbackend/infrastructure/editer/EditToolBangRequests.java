@@ -1,15 +1,18 @@
 package com.example.hairbackend.infrastructure.editer;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import org.springframework.web.multipart.MultipartFile;
 
 @Getter
+@NoArgsConstructor
 public class EditToolBangRequests {
     public final String sd_model_checkpoint = "realisticVisionV51_v51VAE";
     public String prompt;
     public String negative_prompt;
-    public MultipartFile init_images;
-    public MultipartFile mask;
+    public String[] init_images;
+    public String mask;
     public final int resize_mode = 1;
     public int mask_blur;
     public final int inpainting_mask_invert = 0;
@@ -20,11 +23,12 @@ public class EditToolBangRequests {
     public int steps;
     public int width;
     public int height;
-    public final int batch_count = 0;
-    public final int batch_size = 0;
+    public final int batch_count = 1;
+    public final int batch_size = 1;
     public double cfg_scale;
     public double denoising_strength;
     public final int seed = -1;
+    @JsonProperty("alwayson_scripts")
     public AlwaysonScripts alwayson_scripts;
 
     public void setLowImgParam(int imgSize){
@@ -43,7 +47,7 @@ public class EditToolBangRequests {
         this.inpaint_full_res_padding =38;
     }
 
-    public void setImage(MultipartFile originalImg, MultipartFile maskImg){
+    public void setImage(String[] originalImg, String maskImg){
         this.init_images = originalImg;
         this.mask = maskImg;
     }

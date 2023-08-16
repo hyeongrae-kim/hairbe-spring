@@ -6,7 +6,7 @@ import com.amazonaws.services.s3.model.*;
 import com.amazonaws.util.IOUtils;
 import com.example.hairbackend.domain.common.exception.FileNotFoundException;
 import com.example.hairbackend.domain.common.service.FileServerService;
-import com.example.hairbackend.application.util.CustomMultipartFile;
+import com.example.hairbackend.common.CustomMultipartFile;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;

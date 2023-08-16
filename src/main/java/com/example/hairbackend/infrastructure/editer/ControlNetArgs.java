@@ -1,9 +1,21 @@
 package com.example.hairbackend.infrastructure.editer;
 
+import com.example.hairbackend.common.CustomMultipartFile;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.core.io.ByteArrayResource;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Slf4j
 public class ControlNetArgs {
-    public MultipartFile input_image;
+    public String[] input_image;
     public final String module="canny";
     public final String model="control_v11p_sd15_canny [d14c016b]";
     public double weight;
@@ -17,8 +29,8 @@ public class ControlNetArgs {
     public final int guidance_end=1;
     public final String control_mode="ControlNet is more important";
 
-    public void setCannyImage(MultipartFile inputImage, int imgSize){
-        this.input_image = inputImage;
+    public void setCannyImage(String[] cannyImg, int imgSize){
+        this.input_image = cannyImg;
         setThreshold(imgSize);
     }
 
