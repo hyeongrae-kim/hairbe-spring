@@ -8,10 +8,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestPart;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import reactor.core.publisher.Mono;
 
@@ -29,8 +26,8 @@ public class EditToolController {
     public ApiResponse editHairBangV1(@RequestPart(value = "originalImg") MultipartFile originalImg,
                                     @RequestPart(value = "maskImg") MultipartFile maskImg,
                                     @RequestPart(value = "cannyImg") MultipartFile cannyImg,
-                                    @RequestPart(value = "imgSize", required = false) Long imgSize) throws IOException {
-        Mono<String> response = editToolWebuiService.editHairBang(CustomMultipartFile.getBase64(originalImg), CustomMultipartFile.getBase64(maskImg), CustomMultipartFile.getBase64(cannyImg),imgSize);
+                                    @RequestParam(value = "imgSize", required = false) String imgSize) throws IOException {
+        Mono<String> response = editToolWebuiService.editHairBang(CustomMultipartFile.getBase64(originalImg), CustomMultipartFile.getBase64(maskImg), CustomMultipartFile.getBase64(cannyImg), Long.valueOf(imgSize));
         return ApiResponse.success(response.block());
     }
 
