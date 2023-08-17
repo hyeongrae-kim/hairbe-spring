@@ -26,7 +26,16 @@ public class EditToolController {
 
     @Operation(summary = "앞머리 합성 API", description = "앞머리 체험")
     @PostMapping(value = "/api/v1/HairEditTool/bang", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ApiResponse editHairBang(@RequestPart(value = "originalImg") MultipartFile originalImg,
+    public ApiResponse editHairBangV1(@RequestPart(value = "originalImg") MultipartFile originalImg,
+                                    @RequestPart(value = "maskImg") MultipartFile maskImg,
+                                    @RequestPart(value = "cannyImg") MultipartFile cannyImg) throws IOException {
+        Mono<String> response = editToolWebuiService.editHairBang(CustomMultipartFile.getBase64(originalImg), CustomMultipartFile.getBase64(maskImg), CustomMultipartFile.getBase64(cannyImg),0);
+        return ApiResponse.success(response.block());
+    }
+
+    @Operation(summary = "앞머리 합성 API", description = "앞머리 체험")
+    @PostMapping(value = "/api/v2/HairEditTool/bang", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ApiResponse editHairBangV2(@RequestPart(value = "originalImg") MultipartFile originalImg,
                                     @RequestPart(value = "maskImg") MultipartFile maskImg,
                                     @RequestPart(value = "cannyImg") MultipartFile cannyImg) throws IOException {
         Mono<String> response = editToolWebuiService.editHairBang(CustomMultipartFile.getBase64(originalImg), CustomMultipartFile.getBase64(maskImg), CustomMultipartFile.getBase64(cannyImg),0);

@@ -26,10 +26,9 @@ public class EditToolWebuiService {
     private final WebClient webClient = WebClient.builder().exchangeStrategies(
             ExchangeStrategies.builder()
             .codecs(
-                    configurer -> configurer.defaultCodecs().maxInMemorySize(10 * 1024 * 1024)
+                    configurer -> configurer.defaultCodecs().maxInMemorySize(1 * 1024 * 1024)
             ).build()
     ).build();
-
 
     private Mono<ResponseEntity<String>> sendAsyncRequest(String endPoint,HttpMethod method, Object payload) {
         Mono<ResponseEntity<String>> mono = webClient
@@ -63,6 +62,24 @@ public class EditToolWebuiService {
         bangReq.setLowImgParam(imgSize);
 
         Mono<ResponseEntity<String>> responseMono = sendAsyncRequest("/sdapi/v1/img2img", HttpMethod.POST, bangReq);
+
+        return responseMono.map(responseEntity -> {
+            ObjectMapper om = new ObjectMapper();
+            String responseBody = responseEntity.getBody();
+            JsonNode jsonNode = null;
+            try {
+                jsonNode = om.readTree(responseBody);
+                String img = jsonNode.get("images").get(0).asText();
+                return img;
+
+            } catch (JsonProcessingException e) {
+                throw new RuntimeException(e);
+            }
+        });
+    }
+
+    public Mono<String> testTxt2img(String originalImg, String maskImg, String cannyImg, int imgSize) throws JsonProcessingException {
+        Mono<ResponseEntity<String>> responseMono = sendAsyncRequest("/sdapi/v1/txt2img", HttpMethod.POST, "{\"prompt\": \"maltese puppy\",\"steps\": 5}");
 
         return responseMono.map(responseEntity -> {
             ObjectMapper om = new ObjectMapper();
