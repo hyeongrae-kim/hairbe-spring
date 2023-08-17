@@ -39,18 +39,18 @@ public class ControlNetArgs {
         this.threshold_a = 80;
         this.threshold_b = 120;
 
-        if(imgSize > 1){// 큼
+        if(imgSize == 1){// 큼
             this.weight = 1.3;
-            this.threshold_a = 80;
-            this.threshold_b = 120;
-        } else if (imgSize > 2) { // 보통
+            this.threshold_a = 70;
+            this.threshold_b = 110;
+        } else if (imgSize == 2) { // 보통
             this.weight = 1.3;
             this.threshold_a = 60;
             this.threshold_b = 100;
-        } else if (imgSize > 3) { // 작을때
+        } else if (imgSize == 3) { // 작을때
             this.weight = 1.3;
-            this.threshold_a = 40;
-            this.threshold_b = 80;
+            this.threshold_a = 50;
+            this.threshold_b = 90;
         }
     }
 }

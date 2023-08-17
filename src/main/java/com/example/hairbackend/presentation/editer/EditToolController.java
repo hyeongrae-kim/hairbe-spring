@@ -28,7 +28,8 @@ public class EditToolController {
     @PostMapping(value = "/api/v1/HairEditTool/bang", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ApiResponse editHairBangV1(@RequestPart(value = "originalImg") MultipartFile originalImg,
                                     @RequestPart(value = "maskImg") MultipartFile maskImg,
-                                    @RequestPart(value = "cannyImg") MultipartFile cannyImg) throws IOException {
+                                    @RequestPart(value = "cannyImg") MultipartFile cannyImg,
+                                    @RequestPart(value = "imgSize") int imgSize) throws IOException {
         Mono<String> response = editToolWebuiService.editHairBang(CustomMultipartFile.getBase64(originalImg), CustomMultipartFile.getBase64(maskImg), CustomMultipartFile.getBase64(cannyImg),0);
         return ApiResponse.success(response.block());
     }
