@@ -45,7 +45,7 @@ public class EditToolWebuiService {
         return mono;
     }
 
-    public Mono<String> editHairBang(String originalImg, String maskImg, String cannyImg, int imgSize) throws JsonProcessingException {
+    public Mono<String> editHairBang(String originalImg, String maskImg, String cannyImg, Long imgSize) throws JsonProcessingException {
         ControlNetArgs arg = new ControlNetArgs();
         arg.setCannyImage(new String[]{cannyImg}, imgSize);
 
