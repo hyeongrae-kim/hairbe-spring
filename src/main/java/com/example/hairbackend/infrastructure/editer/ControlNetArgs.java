@@ -29,12 +29,12 @@ public class ControlNetArgs {
     public final int guidance_end=1;
     public final String control_mode="ControlNet is more important";
 
-    public void setCannyImage(String[] cannyImg, int imgSize){
+    public void setCannyImage(String[] cannyImg, Long imgSize){
         this.input_image = cannyImg;
         setThreshold(imgSize);
     }
 
-    private void setThreshold(int imgSize){
+    private void setThreshold(Long imgSize){
         this.weight = 1.3;
         this.threshold_a = 80;
         this.threshold_b = 120;

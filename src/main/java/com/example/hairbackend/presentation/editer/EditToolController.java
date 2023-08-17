@@ -29,8 +29,8 @@ public class EditToolController {
     public ApiResponse editHairBangV1(@RequestPart(value = "originalImg") MultipartFile originalImg,
                                     @RequestPart(value = "maskImg") MultipartFile maskImg,
                                     @RequestPart(value = "cannyImg") MultipartFile cannyImg,
-                                    @RequestPart(value = "imgSize") int imgSize) throws IOException {
-        Mono<String> response = editToolWebuiService.editHairBang(CustomMultipartFile.getBase64(originalImg), CustomMultipartFile.getBase64(maskImg), CustomMultipartFile.getBase64(cannyImg),0);
+                                    @RequestPart(value = "imgSize", required = false) Long imgSize) throws IOException {
+        Mono<String> response = editToolWebuiService.editHairBang(CustomMultipartFile.getBase64(originalImg), CustomMultipartFile.getBase64(maskImg), CustomMultipartFile.getBase64(cannyImg),imgSize);
         return ApiResponse.success(response.block());
     }
 
@@ -39,7 +39,7 @@ public class EditToolController {
     public ApiResponse editHairBangV2(@RequestPart(value = "originalImg") MultipartFile originalImg,
                                     @RequestPart(value = "maskImg") MultipartFile maskImg,
                                     @RequestPart(value = "cannyImg") MultipartFile cannyImg) throws IOException {
-        Mono<String> response = editToolWebuiService.editHairBang(CustomMultipartFile.getBase64(originalImg), CustomMultipartFile.getBase64(maskImg), CustomMultipartFile.getBase64(cannyImg),0);
+        Mono<String> response = editToolWebuiService.editHairBang(CustomMultipartFile.getBase64(originalImg), CustomMultipartFile.getBase64(maskImg), CustomMultipartFile.getBase64(cannyImg),0L);
         return ApiResponse.success(response.block());
     }
 }

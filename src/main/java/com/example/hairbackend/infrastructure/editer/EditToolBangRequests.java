@@ -31,7 +31,7 @@ public class EditToolBangRequests {
     @JsonProperty("alwayson_scripts")
     public AlwaysonScripts alwayson_scripts;
 
-    public void setLowImgParam(int imgSize){
+    public void setLowImgParam(Long imgSize){
         this.prompt = "hair";
         this.negative_prompt = "hand";
         this.sampler_index="DDIM";
