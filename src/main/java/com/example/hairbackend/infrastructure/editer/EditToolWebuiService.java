@@ -26,7 +26,7 @@ public class EditToolWebuiService {
     private final WebClient webClient = WebClient.builder().exchangeStrategies(
             ExchangeStrategies.builder()
             .codecs(
-                    configurer -> configurer.defaultCodecs().maxInMemorySize(1 * 1024 * 1024)
+                    configurer -> configurer.defaultCodecs().maxInMemorySize(3 * 1024 * 1024)
             ).build()
     ).build();
 
