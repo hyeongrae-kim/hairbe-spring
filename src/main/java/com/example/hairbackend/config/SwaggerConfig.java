@@ -54,7 +54,7 @@ public class SwaggerConfig {
     public GroupedOpenApi editerApi() {
         return GroupedOpenApi.builder()
                 .group("editer-api")
-                .pathsToMatch("/api/v1/HairEditTool/**")
+                .pathsToMatch("/api/v1/HairEditTool/**","/api/v2/HairEditTool/**")
                 .build();
     }
 
