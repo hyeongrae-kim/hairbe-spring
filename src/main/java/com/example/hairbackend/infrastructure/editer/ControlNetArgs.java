@@ -15,7 +15,7 @@ import java.io.IOException;
 @Getter
 @Slf4j
 public class ControlNetArgs {
-    public String[] input_image;
+    public String input_image;
     public final String module="canny";
     public final String model="control_v11p_sd15_canny [d14c016b]";
     public double weight;
@@ -29,7 +29,7 @@ public class ControlNetArgs {
     public final int guidance_end=1;
     public final String control_mode="ControlNet is more important";
 
-    public void setCannyImage(String[] cannyImg, Long imgSize){
+    public void setCannyImage(String cannyImg, Long imgSize){
         this.input_image = cannyImg;
         setThreshold(imgSize);
     }
