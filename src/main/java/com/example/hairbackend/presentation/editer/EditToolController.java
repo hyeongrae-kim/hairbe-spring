@@ -26,7 +26,7 @@ public class EditToolController {
     public ApiResponse editHairBangV1(@RequestPart(value = "originalImg") MultipartFile originalImg,
                                     @RequestPart(value = "maskImg") MultipartFile maskImg,
                                     @RequestPart(value = "cannyImg") MultipartFile cannyImg,
-                                    @RequestParam(value = "imgSize", required = false) String imgSize) throws IOException {
+                                    @RequestPart(value = "imgSize", required = false) String imgSize) throws IOException {
         Mono<String> response = editToolWebuiService.editHairBang(CustomMultipartFile.getBase64(originalImg), CustomMultipartFile.getBase64(maskImg), CustomMultipartFile.getBase64(cannyImg), Long.valueOf(imgSize));
         return ApiResponse.success(response.block());
     }
