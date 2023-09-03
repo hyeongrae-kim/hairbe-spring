@@ -77,22 +77,4 @@ public class EditToolWebuiService {
             }
         });
     }
-
-    public Mono<String> testTxt2img(String originalImg, String maskImg, String cannyImg, int imgSize) throws JsonProcessingException {
-        Mono<ResponseEntity<String>> responseMono = sendAsyncRequest("/sdapi/v1/txt2img", HttpMethod.POST, "{\"prompt\": \"maltese puppy\",\"steps\": 5}");
-
-        return responseMono.map(responseEntity -> {
-            ObjectMapper om = new ObjectMapper();
-            String responseBody = responseEntity.getBody();
-            JsonNode jsonNode = null;
-            try {
-                jsonNode = om.readTree(responseBody);
-                String img = jsonNode.get("images").get(0).asText();
-                return img;
-
-            } catch (JsonProcessingException e) {
-                throw new RuntimeException(e);
-            }
-        });
-    }
 }
