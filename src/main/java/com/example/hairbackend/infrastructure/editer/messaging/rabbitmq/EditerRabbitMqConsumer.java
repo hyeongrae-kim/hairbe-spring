@@ -25,13 +25,12 @@ public class EditerRabbitMqConsumer {
     @RabbitHandler
     @RabbitListener(queues = RabbitMqName.QUEUE_EDITER_RESPONSE)
     public void receive(LinkedHashMap message) {
+        System.out.println("EditerRabbitMqConsumer MSG: "+ message);
         validateMessage(message);
         Map<String,String> msgData = new HashMap<>();
         msgData.put("img_url", message.get("img_url").toString());
-//        msgData.put("urlzz", "11122");
 
         notificationService.sendByTokenWithDataMessage(message.get("token").toString(),"헤어합성타이틀","내용",msgData);
-        System.out.println("EditerRabbitMqConsumer MSG: "+ message);
     }
 
     private void validateMessage(LinkedHashMap message) {
