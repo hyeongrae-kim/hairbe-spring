@@ -93,9 +93,14 @@ public class EditToolWebuiService {
     public void editHairBangSend(String imgName,String userName,String token){
         String storgeUrl = "https://"+bucket+".s3."+region+".amazonaws.com";
 
-        String oriUrl = storgeUrl + "/"+bucketUploadName(EditerPart.BANG,imgName,"ori");
-        String maskUrl = storgeUrl + "/"+bucketUploadName(EditerPart.BANG,imgName,"mask");
-        String cannyUrl = storgeUrl + "/"+bucketUploadName(EditerPart.BANG,imgName,"canny");
+        fileServerService.getPresignedFileUrl(bucket,"",bucketUploadName(EditerPart.BANG,imgName,"ori"));
+        String oriUrl = fileServerService.getPresignedFileUrl(bucket,"",bucketUploadName(EditerPart.BANG,imgName,"ori"));
+        String maskUrl = fileServerService.getPresignedFileUrl(bucket,"",bucketUploadName(EditerPart.BANG,imgName,"mask"));
+        String cannyUrl = fileServerService.getPresignedFileUrl(bucket,"",bucketUploadName(EditerPart.BANG,imgName,"canny"));
+
+//        String oriUrl = storgeUrl + "/"+bucketUploadName(EditerPart.BANG,imgName,"ori");
+//        String maskUrl = storgeUrl + "/"+bucketUploadName(EditerPart.BANG,imgName,"mask");
+//        String cannyUrl = storgeUrl + "/"+bucketUploadName(EditerPart.BANG,imgName,"canny");
         EditToolBangRequests bangReq = EditToolBangRequests.create(
             new String[]{oriUrl},maskUrl,cannyUrl,0l
         );

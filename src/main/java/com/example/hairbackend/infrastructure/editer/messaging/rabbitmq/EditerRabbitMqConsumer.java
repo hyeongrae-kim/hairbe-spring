@@ -27,10 +27,9 @@ public class EditerRabbitMqConsumer {
     public void receive(LinkedHashMap message) {
         validateMessage(message);
         Map<String,String> msgData = new HashMap<>();
-        msgData.put("url", "123");
-        msgData.put("urlzz", "11122");
+        msgData.put("img_url", message.get("img_url").toString());
+//        msgData.put("urlzz", "11122");
 
-//        System.out.println("EditerRabbitMqConsumer MSG: "+ message);
         notificationService.sendByTokenWithDataMessage(message.get("token").toString(),"헤어합성타이틀","내용",msgData);
         System.out.println("EditerRabbitMqConsumer MSG: "+ message);
     }
