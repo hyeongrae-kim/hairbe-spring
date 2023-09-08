@@ -5,7 +5,9 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 
 public interface FileServerService {
-    String uploadFile(MultipartFile multipartFile, String name) throws IOException;
-    String getFileUrl(String name);
-    MultipartFile downloadFile(String serverFileName) throws IOException;
+    String uploadFile(String bucket, MultipartFile multipartFile, String name) throws IOException;
+
+    String uploadPresignedUrl(String bucket, String name);
+    String getFileUrl(String bucket, String name);
+    MultipartFile downloadFile(String bucket, String serverFileName) throws IOException;
 }

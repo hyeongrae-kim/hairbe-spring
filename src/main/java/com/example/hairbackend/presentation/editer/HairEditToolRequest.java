@@ -2,12 +2,13 @@ package com.example.hairbackend.presentation.editer;
 
 import lombok.Builder;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import org.springframework.web.multipart.MultipartFile;
 
-@Builder
 @Getter
+@NoArgsConstructor
 public class HairEditToolRequest {
-    private final MultipartFile originalImg;
-    private final MultipartFile maskImg;
-    private final MultipartFile cannyImg;
+    String imgName;
+    String userName;
+    String token;
 }

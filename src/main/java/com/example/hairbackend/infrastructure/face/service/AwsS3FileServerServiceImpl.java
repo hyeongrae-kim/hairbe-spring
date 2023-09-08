@@ -26,25 +26,34 @@ import java.util.Date;
 public class AwsS3FileServerServiceImpl implements FileServerService {
     private final AmazonS3 amazonS3;
     public static final long URL_EXPIRATION_TIME = 1800000;
-
-    @Value("${cloud.aws.s3.bucket}")
-    private String bucket;
+    public static final long URL_EXPIRATION_UPLOAD_TIME = 360000;
 
     @Value("${cloud.aws.s3.env.path}")
     private String path;
 
     @Override
-    public String uploadFile(MultipartFile multipartFile, String s3FileName) throws IOException {
+    public String uploadFile(String bucket, MultipartFile multipartFile, String s3FileName) throws IOException {
         ObjectMetadata objMeta = new ObjectMetadata();
         objMeta.setContentLength(multipartFile.getInputStream().available());
         amazonS3.putObject(bucket, path+s3FileName, multipartFile.getInputStream(), objMeta);
         return URLDecoder.decode(amazonS3.getUrl(bucket, s3FileName).toString(), "utf-8");
     }
-    @Override
-    public String getFileUrl(String name) {
-        fileExists(name);
-        Date expiration = new Date(System.currentTimeMillis() + URL_EXPIRATION_TIME);
 
+    @Override
+    public String uploadPresignedUrl(String bucket, String name){
+        Date expiration = new Date(System.currentTimeMillis() + URL_EXPIRATION_UPLOAD_TIME);
+        GeneratePresignedUrlRequest generatePresignedUrlRequest = new GeneratePresignedUrlRequest(bucket, name)
+                .withMethod(HttpMethod.PUT)
+                .withExpiration(expiration);
+        URL url = amazonS3.generatePresignedUrl(generatePresignedUrlRequest);
+        return url.toString();
+    }
+
+    @Override
+    public String getFileUrl(String bucket, String name) {
+        fileExists(bucket, name);
+        Date expiration = new Date(System.currentTimeMillis() + URL_EXPIRATION_TIME);
+        System.out.println(expiration);
         GeneratePresignedUrlRequest generatePresignedUrlRequest = new GeneratePresignedUrlRequest(bucket, path+name)
                 .withMethod(HttpMethod.GET)
                 .withExpiration(expiration);
@@ -54,7 +63,7 @@ public class AwsS3FileServerServiceImpl implements FileServerService {
     }
 
     @Override
-    public MultipartFile downloadFile(String serverFileName) throws IOException {
+    public MultipartFile downloadFile(String bucket, String serverFileName) throws IOException {
         S3Object s3Object = amazonS3.getObject(new GetObjectRequest(bucket, serverFileName));
         S3ObjectInputStream objectInputStream = s3Object.getObjectContent();
         byte[] bytes = IOUtils.toByteArray(objectInputStream);
@@ -66,7 +75,7 @@ public class AwsS3FileServerServiceImpl implements FileServerService {
         return multipartFile;
     }
 
-    private boolean fileExists(String s3FileName) {
+    private boolean fileExists(String bucket, String s3FileName) {
         if (!amazonS3.doesObjectExist(bucket, path + s3FileName)){
             throw new FileNotFoundException("존재하지 않는 파일입니다.");
         }

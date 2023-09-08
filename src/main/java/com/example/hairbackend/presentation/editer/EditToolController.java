@@ -2,8 +2,9 @@ package com.example.hairbackend.presentation.editer;
 
 import com.example.hairbackend.common.CustomMultipartFile;
 import com.example.hairbackend.infrastructure.editer.EditToolWebuiService;
+import com.example.hairbackend.infrastructure.editer.EditerPart;
+import com.example.hairbackend.infrastructure.editer.messaging.rabbitmq.EditerRabbitMqProducer;
 import com.example.hairbackend.presentation.common.ApiResponse;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -12,7 +13,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import reactor.core.publisher.Mono;
 
-import javax.validation.Valid;
 import java.io.IOException;
 
 @Slf4j
@@ -20,23 +20,34 @@ import java.io.IOException;
 @RestController
 public class EditToolController {
     private final EditToolWebuiService editToolWebuiService;
+    private final EditerRabbitMqProducer editerRabbitMqProducer;
 
     @Operation(summary = "앞머리 합성 API", description = "앞머리 체험")
     @PostMapping(value = "/api/v1/HairEditTool/bang", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ApiResponse editHairBangV1(@RequestPart(value = "originalImg") MultipartFile originalImg,
                                     @RequestPart(value = "maskImg") MultipartFile maskImg,
-                                    @RequestPart(value = "cannyImg") MultipartFile cannyImg,
-                                    @RequestPart(value = "imgSize", required = false) String imgSize) throws IOException {
-        Mono<String> response = editToolWebuiService.editHairBang(CustomMultipartFile.getBase64(originalImg), CustomMultipartFile.getBase64(maskImg), CustomMultipartFile.getBase64(cannyImg), Long.valueOf(imgSize));
+                                    @RequestPart(value = "cannyImg") MultipartFile cannyImg) throws IOException {
+        Mono<String> response = editToolWebuiService.editHairBangAsync(CustomMultipartFile.getBase64(originalImg), CustomMultipartFile.getBase64(maskImg), CustomMultipartFile.getBase64(cannyImg), 0L);
         return ApiResponse.success(response.block());
     }
 
-    @Operation(summary = "앞머리 합성 API", description = "앞머리 체험")
-    @PostMapping(value = "/api/v2/HairEditTool/bang", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ApiResponse editHairBangV2(@RequestPart(value = "originalImg") MultipartFile originalImg,
-                                    @RequestPart(value = "maskImg") MultipartFile maskImg,
-                                    @RequestPart(value = "cannyImg") MultipartFile cannyImg) throws IOException {
-        Mono<String> response = editToolWebuiService.editHairBang(CustomMultipartFile.getBase64(originalImg), CustomMultipartFile.getBase64(maskImg), CustomMultipartFile.getBase64(cannyImg),0L);
-        return ApiResponse.success(response.block());
+    @Operation(summary = "V2 앞머리 합성 API - MQ ", description = "V2 합성 요청 후 MQ 대기인원 반환")
+    @PostMapping(value = "/api/v2/HairEditTool/bang")
+    public ApiResponse editHairBangV2(@RequestBody HairEditToolRequest request){
+        editToolWebuiService.editHairBangSend(request.getImgName(),request.getUserName(),request.getToken());
+        return ApiResponse.success(editerRabbitMqProducer.getQueueSize());
+    }
+
+    @Operation(summary = "앞머리 합성 대기 인원 API",description = "앞머리 합성하기위한 대기인원만 반환")
+    @GetMapping(value = "/api/v1/HairEditTool/queueSize")
+    public ApiResponse getEditToolQueueSize(){
+        return ApiResponse.success(editerRabbitMqProducer.getQueueSize());
+    }
+
+    @Operation(summary = "가상헤어를 위한 사진 업로드 권한 요청 API ", description = "가상헤어 s3 서버 업로드 권한 요청")
+    @GetMapping(value = "/api/v1/HairEditTool/presignUploadUrls")
+    public ApiResponse getPresignUploadUrlList(@RequestParam String imgName,
+                                               @RequestParam EditerPart part){
+        return ApiResponse.success(editToolWebuiService.getPresignUploadUrlList(imgName,part));
     }
 }
