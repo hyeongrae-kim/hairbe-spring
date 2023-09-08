@@ -28,6 +28,9 @@ public class FaceImageServiceImpl implements FaceImageService {
     @Value("${cloud.aws.s3.bucket}")
     private String bucket;
 
+    @Value("${cloud.aws.s3.env.path}")
+    private String facePath;
+
     @Override
     @Transactional
     public FaceImage createFaceImage(MultipartFile imageFile, String base64Image, String username) throws IOException {
@@ -53,7 +56,7 @@ public class FaceImageServiceImpl implements FaceImageService {
 
     @Override
     public String getFaceImageFile(String imgFileName) throws Exception {
-        return fileServerService.getFileUrl(bucket, imgFileName);
+        return fileServerService.getPresignedFileUrl(bucket, facePath, imgFileName);
     }
 
     @Override
