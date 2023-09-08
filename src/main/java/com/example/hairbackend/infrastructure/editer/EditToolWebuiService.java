@@ -28,8 +28,6 @@ public class EditToolWebuiService {
 
     @Value("${server.hair.editTool.url}")
     private String url;
-//    @Value("${cloud.aws.s3.editer.bucket.url}")
-//    private String storgeUrl;
     @Value("${cloud.aws.s3.editer.bucket}")
     private String bucket;
 
