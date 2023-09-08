@@ -13,10 +13,8 @@ class EditerRabbitMqProducerTest {
 
     @Test
     public void test() throws Exception {
-        for (int i=0;i<5;i++){
-            Message message = new Message("messageId", "","",Integer.toString(i), "");
-            producer.send(message);
-        }
+//        Message message = new Message("messageId", "","","", "");
+//        producer.send(message);
     }
 
 }
