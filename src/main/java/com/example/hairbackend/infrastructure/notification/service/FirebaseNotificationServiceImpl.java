@@ -1,6 +1,6 @@
 package com.example.hairbackend.infrastructure.notification.service;
 
-import com.example.hairbackend.domain.notification.service.NotificationService;
+import com.example.hairbackend.domain.notification.NotificationService;
 import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.firebase.messaging.FirebaseMessagingException;
 import com.google.firebase.messaging.Message;
@@ -13,6 +13,7 @@ import org.springframework.util.StopWatch;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -64,6 +65,35 @@ public class FirebaseNotificationServiceImpl implements NotificationService {
             throw new RuntimeException(e);
         } finally {
             stopWatch.stop();
+        }
+    }
+
+    @Override
+    @Async
+    public void sendByTokenWithDataMessage(String token, String title, String body, Map<String,String> data) {
+        if (token.isEmpty()) {
+            throw new IllegalArgumentException("토큰이 존재하지 않습니다.");
+        }
+        Notification notification = Notification.builder()
+                .setTitle(title)
+                .setBody(body)
+                .build();
+
+        Message.Builder messageBuilder = Message.builder()
+                .setToken(token)
+                .setNotification(notification)
+                .putData("time", String.valueOf(LocalDateTime.now()));
+
+        for (Map.Entry<String, String> entry : data.entrySet()) {
+            messageBuilder.putData(entry.getKey(), entry.getValue());
+        }
+
+        Message message = messageBuilder.build();
+
+        try {
+            firebaseMessaging.send(message);
+        } catch (FirebaseMessagingException e) {
+            System.err.println("Error sending message: " + e.getMessage());
         }
     }
 }

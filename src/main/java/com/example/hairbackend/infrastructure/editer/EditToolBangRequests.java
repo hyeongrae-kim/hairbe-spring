@@ -3,11 +3,14 @@ package com.example.hairbackend.infrastructure.editer;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import org.springframework.web.multipart.MultipartFile;
+import org.springframework.beans.factory.annotation.Value;
 
 @Getter
 @NoArgsConstructor
 public class EditToolBangRequests {
+    @Value("${cloud.aws.s3.editer.bucket}")
+    public String bucket;
+
     public final String sd_model_checkpoint = "realisticVisionV51_v51VAE";
     public String prompt;
     public String negative_prompt;
@@ -31,7 +34,24 @@ public class EditToolBangRequests {
     @JsonProperty("alwayson_scripts")
     public AlwaysonScripts alwayson_scripts;
 
-    public void setLowImgParam(Long imgSize){
+    public static EditToolBangRequests create(String[] originalImg, String maskImg, String cannyImg, Long imgSize){
+        EditToolBangRequests req = new EditToolBangRequests();
+        ControlNetArgs arg = new ControlNetArgs();
+        arg.setCannyImage(cannyImg, imgSize);
+
+        ControlNetScript script = new ControlNetScript();
+        script.setControlNetArg(new ControlNetArgs[]{arg});
+
+        AlwaysonScripts alwaysonScripts = new AlwaysonScripts();
+        alwaysonScripts.setControlnet(script);
+        req.alwayson_scripts = alwaysonScripts;
+        req.init_images = originalImg;
+        req.mask = maskImg;
+        req.setLowImgParam(imgSize);
+        return req;
+    }
+
+    private void setLowImgParam(Long imgSize){
         this.prompt = "hair";
         this.negative_prompt = "hand";
         this.sampler_index="DDIM";
@@ -41,18 +61,18 @@ public class EditToolBangRequests {
         this.cfg_scale=4.0;
         this.denoising_strength=0.79;
         if (imgSize > 3){
-            // mask_blur 나 inpaint_full_res_padding 코드 넣기
+            // 추후 이미지의 크기의 따라 변경될 값 넣기 mask_blur 나 inpaint_full_res_padding
         }
         this.mask_blur = 5;
         this.inpaint_full_res_padding =38;
     }
-
-    public void setImage(String[] originalImg, String maskImg){
-        this.init_images = originalImg;
-        this.mask = maskImg;
-    }
-
-    public void setAlwaysonScripts(AlwaysonScripts alwayson_scripts){
-        this.alwayson_scripts = alwayson_scripts;
-    }
+//
+//    public void setImage(String[] originalImg, String maskImg){
+//        this.init_images = originalImg;
+//        this.mask = maskImg;
+//    }
+//
+//    public void setAlwaysonScripts(AlwaysonScripts alwayson_scripts){
+//        this.alwayson_scripts = alwayson_scripts;
+//    }
 }

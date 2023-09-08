@@ -9,6 +9,7 @@ import com.example.hairbackend.domain.face.service.FaceImageService;
 import com.example.hairbackend.domain.user.entity.User;
 import com.example.hairbackend.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -23,6 +24,9 @@ public class FaceImageServiceImpl implements FaceImageService {
     private final FileServerService fileServerService;
     private final FaceImageRepository faceImageRepository;
     private final UserRepository userRepository;
+
+    @Value("${cloud.aws.s3.bucket}")
+    private String bucket;
 
     @Override
     @Transactional
@@ -42,14 +46,14 @@ public class FaceImageServiceImpl implements FaceImageService {
 
         MultipartFile cropImageFile = convertBase64ImageToMultipartFile(base64Image,cropFileName);
 
-        fileServerService.uploadFile(imageFile, fileName);
-        fileServerService.uploadFile(cropImageFile, cropFileName);
+        fileServerService.uploadFile(bucket, imageFile, fileName);
+        fileServerService.uploadFile(bucket, cropImageFile, cropFileName);
         return save_faceImage;
     }
 
     @Override
     public String getFaceImageFile(String imgFileName) throws Exception {
-        return fileServerService.getFileUrl(imgFileName);
+        return fileServerService.getFileUrl(bucket, imgFileName);
     }
 
     @Override
