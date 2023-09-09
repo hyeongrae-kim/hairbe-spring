@@ -51,9 +51,9 @@ public class SwaggerConfig {
     }
 
     @Bean // swagger 문서 그룹화
-    public GroupedOpenApi editerApi() {
+    public GroupedOpenApi editorApi() {
         return GroupedOpenApi.builder()
-                .group("editer-api")
+                .group("editor-api")
                 .pathsToMatch("/api/v1/HairEditTool/**","/api/v2/HairEditTool/**")
                 .build();
     }

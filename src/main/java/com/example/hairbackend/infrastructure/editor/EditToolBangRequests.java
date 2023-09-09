@@ -1,4 +1,4 @@
-package com.example.hairbackend.infrastructure.editer;
+package com.example.hairbackend.infrastructure.editor;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
@@ -8,7 +8,7 @@ import org.springframework.beans.factory.annotation.Value;
 @Getter
 @NoArgsConstructor
 public class EditToolBangRequests {
-    @Value("${cloud.aws.s3.editer.bucket}")
+    @Value("${cloud.aws.s3.editor.bucket}")
     public String bucket;
 
     public final String sd_model_checkpoint = "realisticVisionV51_v51VAE";

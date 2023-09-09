@@ -1,7 +1,7 @@
-package com.example.hairbackend.infrastructure.editer;
+package com.example.hairbackend.infrastructure.editor;
 import com.example.hairbackend.domain.common.service.FileServerService;
-import com.example.hairbackend.infrastructure.editer.messaging.Message;
-import com.example.hairbackend.infrastructure.editer.messaging.rabbitmq.EditerRabbitMqProducer;
+import com.example.hairbackend.infrastructure.editor.messaging.Message;
+import com.example.hairbackend.infrastructure.editor.messaging.rabbitmq.EditorRabbitMqProducer;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -23,12 +23,12 @@ import java.util.*;
 @RequiredArgsConstructor
 public class EditToolWebuiService {
 
-    private final EditerRabbitMqProducer editerRabbitMqProducer;
+    private final EditorRabbitMqProducer editorRabbitMqProducer;
     private final FileServerService fileServerService;
 
     @Value("${server.hair.editTool.url}")
     private String url;
-    @Value("${cloud.aws.s3.editer.bucket}")
+    @Value("${cloud.aws.s3.editor.bucket}")
     private String bucket;
 
     @Value("${cloud.aws.region.static}")
@@ -81,7 +81,7 @@ public class EditToolWebuiService {
         });
     }
 
-    public List<PresignedUrlObject> getPresignUploadUrlList(String imgName, EditerPart part){
+    public List<PresignedUrlObject> getPresignUploadUrlList(String imgName, EditorPart part){
         List<PresignedUrlObject> preSignedUrls = new ArrayList<>();
         for (String state:List.of("ori","mask","canny")){
             String presignedUrl = fileServerService.uploadPresignedUrl(bucket, bucketUploadName(part,imgName,state));
@@ -93,31 +93,31 @@ public class EditToolWebuiService {
     public void editHairBangSend(String imgName,String userName,String token){
         String storgeUrl = "https://"+bucket+".s3."+region+".amazonaws.com";
 
-        fileServerService.getPresignedFileUrl(bucket,"",bucketUploadName(EditerPart.BANG,imgName,"ori"));
-        String oriUrl = fileServerService.getPresignedFileUrl(bucket,"",bucketUploadName(EditerPart.BANG,imgName,"ori"));
-        String maskUrl = fileServerService.getPresignedFileUrl(bucket,"",bucketUploadName(EditerPart.BANG,imgName,"mask"));
-        String cannyUrl = fileServerService.getPresignedFileUrl(bucket,"",bucketUploadName(EditerPart.BANG,imgName,"canny"));
+        fileServerService.getPresignedFileUrl(bucket,"",bucketUploadName(EditorPart.BANG,imgName,"ori"));
+        String oriUrl = fileServerService.getPresignedFileUrl(bucket,"",bucketUploadName(EditorPart.BANG,imgName,"ori"));
+        String maskUrl = fileServerService.getPresignedFileUrl(bucket,"",bucketUploadName(EditorPart.BANG,imgName,"mask"));
+        String cannyUrl = fileServerService.getPresignedFileUrl(bucket,"",bucketUploadName(EditorPart.BANG,imgName,"canny"));
 
-//        String oriUrl = storgeUrl + "/"+bucketUploadName(EditerPart.BANG,imgName,"ori");
-//        String maskUrl = storgeUrl + "/"+bucketUploadName(EditerPart.BANG,imgName,"mask");
-//        String cannyUrl = storgeUrl + "/"+bucketUploadName(EditerPart.BANG,imgName,"canny");
+//        String oriUrl = storgeUrl + "/"+bucketUploadName(editorPart.BANG,imgName,"ori");
+//        String maskUrl = storgeUrl + "/"+bucketUploadName(editorPart.BANG,imgName,"mask");
+//        String cannyUrl = storgeUrl + "/"+bucketUploadName(editorPart.BANG,imgName,"canny");
         EditToolBangRequests bangReq = EditToolBangRequests.create(
             new String[]{oriUrl},maskUrl,cannyUrl,0l
         );
 
         Map<String, String> info = new HashMap<>();
         info.put("bucket", bucket);
-        info.put("key", bucketResultName(EditerPart.BANG,imgName,"result"));
+        info.put("key", bucketResultName(EditorPart.BANG,imgName,"result"));
         info.put("imgName", imgName);
 
         Message message = new Message("Bang_msg", bangReq, userName, token, info);
-        editerRabbitMqProducer.send(message);
+        editorRabbitMqProducer.send(message);
     }
 
-    public String bucketUploadName(EditerPart part, String imgName, String state){
+    public String bucketUploadName(EditorPart part, String imgName, String state){
         return part+"/upload/"+imgName+"_"+state+".png";
     }
-    public String bucketResultName(EditerPart part, String imgName, String state){
+    public String bucketResultName(EditorPart part, String imgName, String state){
         return part+"/result/"+imgName+"_"+state+".png";
     }
 }

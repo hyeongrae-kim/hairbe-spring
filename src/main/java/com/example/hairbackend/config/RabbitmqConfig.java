@@ -5,11 +5,8 @@ import org.springframework.amqp.core.Binding;
 import org.springframework.amqp.core.BindingBuilder;
 import org.springframework.amqp.core.Queue;
 import org.springframework.amqp.core.TopicExchange;
-import org.springframework.amqp.rabbit.connection.CachingConnectionFactory;
 import org.springframework.amqp.rabbit.connection.ConnectionFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
-import org.springframework.amqp.rabbit.listener.SimpleMessageListenerContainer;
-import org.springframework.amqp.rabbit.listener.adapter.MessageListenerAdapter;
 import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
 import org.springframework.amqp.support.converter.MessageConverter;
 import org.springframework.beans.factory.annotation.Value;
@@ -35,17 +32,17 @@ public class RabbitmqConfig {
 
     @Bean
     public Queue editReqQueue() {
-        return new Queue(RabbitMqName.QUEUE_EDITER_REQUEST, false);
+        return new Queue(RabbitMqName.QUEUE_EDITOR_REQUEST, false);
     }
 
     @Bean
     public Queue editResQueue() {
-        return new Queue(RabbitMqName.QUEUE_EDITER_RESPONSE, false);
+        return new Queue(RabbitMqName.QUEUE_EDITOR_RESPONSE, false);
     }
 
     @Bean
     public TopicExchange editExchange() {
-        return new TopicExchange(RabbitMqName.EXCHANGE_EDITER);
+        return new TopicExchange(RabbitMqName.EXCHANGE_EDITOR);
     }
 
     @Bean

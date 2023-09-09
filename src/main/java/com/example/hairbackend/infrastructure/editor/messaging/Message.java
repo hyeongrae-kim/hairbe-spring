@@ -1,4 +1,4 @@
-package com.example.hairbackend.infrastructure.editer.messaging;
+package com.example.hairbackend.infrastructure.editor.messaging;
 
 import lombok.*;
 /*
