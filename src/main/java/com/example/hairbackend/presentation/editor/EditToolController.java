@@ -33,7 +33,7 @@ public class EditToolController {
 
     @Operation(summary = "V2 앞머리 합성 API - MQ ", description = "V2 합성 요청 후 MQ 대기인원 반환")
     @PostMapping(value = "/api/v2/HairEditTool/bang")
-    public ApiResponse editHairBangV2(@RequestBody com.example.hairbackend.presentation.editor.HairEditToolRequest request){
+    public ApiResponse editHairBangV2(@RequestBody HairEditToolRequest request){
         editToolWebuiService.editHairBangSend(request.getImgName(),request.getUserName(),request.getToken());
         return ApiResponse.success(editorRabbitMqProducer.getQueueSize());
     }
