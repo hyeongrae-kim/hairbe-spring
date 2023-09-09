@@ -1,7 +1,7 @@
-package com.example.hairbackend.infrastructure.editer.messaging.rabbitmq;
+package com.example.hairbackend.infrastructure.editor.messaging.rabbitmq;
 
 import com.example.hairbackend.config.RabbitMqName;
-import com.example.hairbackend.infrastructure.editer.messaging.Message;
+import com.example.hairbackend.infrastructure.editor.messaging.Message;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.AmqpException;
@@ -14,26 +14,26 @@ import org.springframework.stereotype.Component;
 @Slf4j
 @Component
 @RequiredArgsConstructor
-public class EditerRabbitMqProducer {
+public class EditorRabbitMqProducer {
     private final RabbitTemplate rabbitTemplate;
 
     @Retryable(value = Exception.class, maxAttempts = 3)
     public <T> void send(Message<T> message) {
         try {
             rabbitTemplate.convertAndSend(
-                    RabbitMqName.QUEUE_EDITER_REQUEST,
+                    RabbitMqName.QUEUE_EDITOR_REQUEST,
                     message
             );
         } catch (AmqpException e) {
-            log.warn("RabbitMq - Editer 메시지 전송 실패 : {}>", message, e);
+            log.warn("RabbitMq - editor 메시지 전송 실패 : {}>", message, e);
             throw e;
         }
     }
 
     public Long getQueueSize(){
         return rabbitTemplate.execute(channel -> {
-            channel.queueDeclarePassive(RabbitMqName.QUEUE_EDITER_REQUEST);
-            return channel.messageCount(RabbitMqName.QUEUE_EDITER_REQUEST);
+            channel.queueDeclarePassive(RabbitMqName.QUEUE_EDITOR_REQUEST);
+            return channel.messageCount(RabbitMqName.QUEUE_EDITOR_REQUEST);
         });
     }
 

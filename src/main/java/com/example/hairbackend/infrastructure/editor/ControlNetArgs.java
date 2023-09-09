@@ -1,4 +1,4 @@
-package com.example.hairbackend.infrastructure.editer;
+package com.example.hairbackend.infrastructure.editor;
 
 import com.example.hairbackend.common.CustomMultipartFile;
 import lombok.AllArgsConstructor;

@@ -1,9 +1,7 @@
-package com.example.hairbackend.presentation.editer;
+package com.example.hairbackend.presentation.editor;
 
-import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import org.springframework.web.multipart.MultipartFile;
 
 @Getter
 @NoArgsConstructor

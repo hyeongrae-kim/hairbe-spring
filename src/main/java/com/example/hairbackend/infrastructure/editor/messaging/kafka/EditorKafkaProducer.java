@@ -1,15 +1,13 @@
-package com.example.hairbackend.infrastructure.editer.messaging.kafka;
+package com.example.hairbackend.infrastructure.editor.messaging.kafka;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
-import org.springframework.stereotype.Service;
 
 @Slf4j
 @Component
 @RequiredArgsConstructor
-public class EditerKafkaProducer {
+public class EditorKafkaProducer {
 //    private final KafkaTemplate<String, String> kafkaTemplate;
 //
 //    public void sendBid(String topic, String uuid) {

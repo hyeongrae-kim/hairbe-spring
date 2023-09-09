@@ -1,4 +1,4 @@
-package com.example.hairbackend.infrastructure.editer;
+package com.example.hairbackend.infrastructure.editor;
 
 import lombok.Getter;
 import lombok.Setter;
