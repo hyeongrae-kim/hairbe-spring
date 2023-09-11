@@ -74,8 +74,17 @@ public class AwsS3FileServerServiceImpl implements FileServerService {
         return multipartFile;
     }
 
-    private boolean fileExists(String bucket, String path, String s3FileName) {
+    @Override
+    public boolean fileExists(String bucket, String path, String s3FileName) {
         if (!amazonS3.doesObjectExist(bucket, path + s3FileName)){
+            throw new FileNotFoundException("존재하지 않는 파일입니다.");
+        }
+        return true;
+    }
+
+    @Override
+    public boolean fileExists(String bucket, String path) {
+        if (!amazonS3.doesObjectExist(bucket, path)){
             throw new FileNotFoundException("존재하지 않는 파일입니다.");
         }
         return true;

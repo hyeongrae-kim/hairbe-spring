@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import reactor.core.publisher.Mono;
 
+import javax.validation.Valid;
 import java.io.IOException;
 
 @Slf4j
@@ -22,7 +23,7 @@ public class EditToolController {
     private final EditToolWebuiService editToolWebuiService;
     private final EditorRabbitMqProducer editorRabbitMqProducer;
 
-    @Operation(summary = "앞머리 합성 API", description = "앞머리 체험")
+    @Operation(summary = "사용 X ---- 앞머리 합성 API", description = "앞머리 체험")
     @PostMapping(value = "/api/v1/HairEditTool/bang", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ApiResponse editHairBangV1(@RequestPart(value = "originalImg") MultipartFile originalImg,
                                     @RequestPart(value = "maskImg") MultipartFile maskImg,
@@ -33,7 +34,7 @@ public class EditToolController {
 
     @Operation(summary = "V2 앞머리 합성 API - MQ ", description = "V2 합성 요청 후 MQ 대기인원 반환")
     @PostMapping(value = "/api/v2/HairEditTool/bang")
-    public ApiResponse editHairBangV2(@RequestBody HairEditToolRequest request){
+    public ApiResponse editHairBangV2(@Valid @RequestBody HairEditToolRequest request){
         editToolWebuiService.editHairBangSend(request.getImgName(),request.getUserName(),request.getToken());
         return ApiResponse.success(editorRabbitMqProducer.getQueueSize());
     }
