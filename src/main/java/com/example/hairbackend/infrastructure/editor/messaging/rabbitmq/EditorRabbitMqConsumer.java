@@ -2,6 +2,7 @@ package com.example.hairbackend.infrastructure.editor.messaging.rabbitmq;
 
 import com.example.hairbackend.config.RabbitMqName;
 import com.example.hairbackend.domain.notification.NotificationService;
+import com.example.hairbackend.infrastructure.notification.service.NotificationMessage;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.rabbit.annotation.RabbitHandler;
@@ -26,8 +27,7 @@ public class EditorRabbitMqConsumer {
         validateMessage(message);
         Map<String,String> msgData = new HashMap<>();
         msgData.put("img_url", message.get("img_url").toString());
-
-        notificationService.sendByTokenWithDataMessage(message.get("token").toString(),"헤어합성타이틀","내용",msgData);
+        notificationService.sendByTokenWithDataMessage(message.get("token").toString(), "TOPIC_EDIT_COMPLETE", NotificationMessage.EDIT_COMPLETE_TITLE, NotificationMessage.EDIT_COMPLETE_CONTENT,msgData);
     }
 
     private void validateMessage(LinkedHashMap message) {

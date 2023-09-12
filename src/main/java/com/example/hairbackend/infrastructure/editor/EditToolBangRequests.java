@@ -8,9 +8,6 @@ import org.springframework.beans.factory.annotation.Value;
 @Getter
 @NoArgsConstructor
 public class EditToolBangRequests {
-    @Value("${cloud.aws.s3.editor.bucket}")
-    public String bucket;
-
     public final String sd_model_checkpoint = "realisticVisionV51_v51VAE";
     public String prompt;
     public String negative_prompt;

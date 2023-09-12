@@ -56,7 +56,7 @@ public class FaceImageServiceImpl implements FaceImageService {
 
     @Override
     public String getFaceImageFile(String imgFileName) throws Exception {
-        return fileServerService.getPresignedFileUrl(bucket, facePath, imgFileName);
+        return fileServerService.getPresignedUrl(bucket, facePath, imgFileName);
     }
 
     @Override
