@@ -81,13 +81,17 @@ public class EditToolWebuiService {
         });
     }
 
-    public List<PresignedUrlObject> getPresignUploadUrlList(String imgName, EditorPart part){
+    public List<PresignedUrlObject> getPresignedUploadUrlList(String imgName, EditorPart part){
         List<PresignedUrlObject> preSignedUrls = new ArrayList<>();
         for (String state:List.of("ori","mask","canny")){
             String presignedUrl = fileServerService.uploadPresignedUrl(bucket, bucketUploadName(part,imgName,state));
             preSignedUrls.add(PresignedUrlObject.create(state, presignedUrl));
         }
         return preSignedUrls;
+    }
+
+    public String getPresignedDownloadUrl(EditorPart part, String imgName){
+        return fileServerService.getPresignedUrl(bucket, bucketUploadName(part,imgName,"result"), imgName);
     }
 
     public void editHairBangSend(String imgName,String userName,String token){

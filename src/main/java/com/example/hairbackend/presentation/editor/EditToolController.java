@@ -49,6 +49,13 @@ public class EditToolController {
     @GetMapping(value = "/api/v1/HairEditTool/presignUploadUrls")
     public ApiResponse getPresignUploadUrlList(@RequestParam String imgName,
                                                @RequestParam EditorPart part){
-        return ApiResponse.success(editToolWebuiService.getPresignUploadUrlList(imgName,part));
+        return ApiResponse.success(editToolWebuiService.getPresignedUploadUrlList(imgName,part));
+    }
+
+    @Operation(summary = "가상헤어결과사진 GET 권한 요청 API ", description = "가상헤어 결과 사진 s3 서버 다운로드 권한 요청")
+    @GetMapping(value = "/api/v1/HairEditTool/presignDownloadUrl")
+    public ApiResponse getPresignGetUrlList(@RequestParam String imgName,
+                                               @RequestParam EditorPart part){
+        return ApiResponse.success(editToolWebuiService.getPresignedDownloadUrl(part,imgName));
     }
 }

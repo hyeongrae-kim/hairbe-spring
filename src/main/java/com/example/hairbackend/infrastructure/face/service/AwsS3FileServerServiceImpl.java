@@ -50,7 +50,7 @@ public class AwsS3FileServerServiceImpl implements FileServerService {
     }
 
     @Override
-    public String getPresignedFileUrl(String bucket,String path, String name) {
+    public String getPresignedUrl(String bucket, String path, String name) {
         fileExists(bucket, path, name);
         Date expiration = new Date(System.currentTimeMillis() + URL_EXPIRATION_TIME);
         GeneratePresignedUrlRequest generatePresignedUrlRequest = new GeneratePresignedUrlRequest(bucket, path+name)

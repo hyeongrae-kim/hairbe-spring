@@ -1,10 +1,7 @@
 package com.example.hairbackend.infrastructure.notification.service;
 
 import com.example.hairbackend.domain.notification.NotificationService;
-import com.google.firebase.messaging.FirebaseMessaging;
-import com.google.firebase.messaging.FirebaseMessagingException;
-import com.google.firebase.messaging.Message;
-import com.google.firebase.messaging.Notification;
+import com.google.firebase.messaging.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Async;
@@ -70,7 +67,7 @@ public class FirebaseNotificationServiceImpl implements NotificationService {
 
     @Override
     @Async
-    public void sendByTokenWithDataMessage(String token, String title, String body, Map<String,String> data) {
+    public void sendByTokenWithDataMessage(String token,String topic, String title, String body, Map<String,String> data) {
         if (token.isEmpty()) {
             throw new IllegalArgumentException("토큰이 존재하지 않습니다.");
         }
@@ -79,8 +76,10 @@ public class FirebaseNotificationServiceImpl implements NotificationService {
                 .setBody(body)
                 .build();
 
+
         Message.Builder messageBuilder = Message.builder()
                 .setToken(token)
+//                .setToken(topic)
                 .setNotification(notification)
                 .putData("time", String.valueOf(LocalDateTime.now()));
 
