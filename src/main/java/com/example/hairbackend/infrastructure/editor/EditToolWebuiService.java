@@ -30,7 +30,6 @@ public class EditToolWebuiService {
     private String url;
     @Value("${cloud.aws.s3.editor.bucket}")
     private String bucket;
-
     @Value("${cloud.aws.region.static}")
     private String region;
 
@@ -91,7 +90,11 @@ public class EditToolWebuiService {
     }
 
     public String getPresignedDownloadUrl(EditorPart part, String imgName){
-        return fileServerService.getPresignedUrl(bucket, bucketUploadName(part,imgName,"result"), imgName);
+        return fileServerService.getPresignedUrl(bucket, bucketResultName(part,imgName,"result"), imgName);
+    }
+
+    public boolean resultImgExist(EditorPart part, String imgName){
+        return fileServerService.fileExists(bucket,bucketResultName(part,imgName,"result"));
     }
 
     public void editHairBangSend(String imgName,String userName,String token){

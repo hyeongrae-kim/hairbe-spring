@@ -52,10 +52,17 @@ public class EditToolController {
         return ApiResponse.success(editToolWebuiService.getPresignedUploadUrlList(imgName,part));
     }
 
+    @Operation(summary = "가상헤어결과 존재여부 API ", description = "가상헤어결과 존재여부")
+    @GetMapping(value = "/api/v1/HairEditTool/resultImgExist")
+    public ApiResponse getResultImgExist(@RequestParam String imgName,
+                                               @RequestParam EditorPart part){
+        return ApiResponse.success(editToolWebuiService.resultImgExist(part,imgName));
+    }
+
     @Operation(summary = "가상헤어결과사진 GET 권한 요청 API ", description = "가상헤어 결과 사진 s3 서버 다운로드 권한 요청")
     @GetMapping(value = "/api/v1/HairEditTool/presignDownloadUrl")
     public ApiResponse getPresignGetUrlList(@RequestParam String imgName,
-                                               @RequestParam EditorPart part){
+                                            @RequestParam EditorPart part){
         return ApiResponse.success(editToolWebuiService.getPresignedDownloadUrl(part,imgName));
     }
 }
