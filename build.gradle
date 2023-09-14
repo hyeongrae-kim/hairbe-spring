@@ -2,6 +2,7 @@ plugins {
 	id 'java'
 	id 'org.springframework.boot' version '2.7.13'
 	id 'io.spring.dependency-management' version '1.0.15.RELEASE'
+	id "io.sentry.jvm.gradle" version "3.12.0"
 }
 
 group = 'com.example'
@@ -20,9 +21,19 @@ configurations {
 repositories {
 	mavenCentral()
 }
+sentry {
+	// Generates a JVM (Java, Kotlin, etc.) source bundle and uploads your source code to Sentry.
+	// This enables source context, allowing you to see your source
+	// code as part of your stack traces in Sentry.
+	includeSourceContext = true
 
+	org = "yang-sevin-6790af7cb"
+	projectName = "java-spring-boot"
+	authToken = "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"
+}
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-security'
+//	implementation 'io.sentry:sentry-spring-boot-starter'
 //	implementation 'io.jsonwebtoken:jjwt:0.11.5'
 	implementation 'org.springframework.cloud:spring-cloud-starter-aws:2.2.6.RELEASE'
 	implementation 'org.springframework.boot:spring-boot-starter-webflux'
