@@ -76,16 +76,16 @@ public class FirebaseNotificationServiceImpl implements NotificationService {
                 .setBody(body)
                 .build();
 
+        Message.Builder messageBuilder = Message.builder()
+                .setToken(token)
+                .setTopic(topic)
+                .putData("time", String.valueOf(LocalDateTime.now()));
+
         Message notification_message = Message.builder()
                 .setToken(token)
                 .setTopic(topic)
                 .setNotification(notification)
                 .build();
-
-        Message.Builder messageBuilder = Message.builder()
-                .setToken(token)
-                .setTopic(topic)
-                .putData("time", String.valueOf(LocalDateTime.now()));
 
         for (Map.Entry<String, String> entry : data.entrySet()) {
             messageBuilder.putData(entry.getKey(), entry.getValue());

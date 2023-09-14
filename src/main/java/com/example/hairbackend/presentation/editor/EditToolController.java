@@ -1,8 +1,8 @@
 package com.example.hairbackend.presentation.editor;
 
 import com.example.hairbackend.common.CustomMultipartFile;
-import com.example.hairbackend.infrastructure.messaging.editor.EditToolWebuiService;
-import com.example.hairbackend.infrastructure.messaging.editor.EditorPart;
+import com.example.hairbackend.infrastructure.editor.EditToolWebuiService;
+import com.example.hairbackend.domain.editor.HairStickerPart;
 import com.example.hairbackend.infrastructure.messaging.rabbitmq.EditorRabbitMqProducer;
 import com.example.hairbackend.presentation.common.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
@@ -48,21 +48,27 @@ public class EditToolController {
     @Operation(summary = "가상헤어를 위한 사진 업로드 권한 요청 API ", description = "가상헤어 s3 서버 업로드 권한 요청")
     @GetMapping(value = "/api/v1/HairEditTool/presignUploadUrls")
     public ApiResponse getPresignUploadUrlList(@RequestParam String imgName,
-                                               @RequestParam EditorPart part){
+                                               @RequestParam HairStickerPart part){
         return ApiResponse.success(editToolWebuiService.getPresignedUploadUrlList(imgName,part));
     }
 
     @Operation(summary = "가상헤어결과 존재여부 API ", description = "가상헤어결과 존재여부 true-결과파일존재, false-결과파일없음")
     @GetMapping(value = "/api/v1/HairEditTool/resultImgExist")
     public ApiResponse getResultImgExist(@RequestParam String imgName,
-                                               @RequestParam EditorPart part){
+                                               @RequestParam HairStickerPart part){
         return ApiResponse.success(editToolWebuiService.resultImgExist(part,imgName));
     }
 
     @Operation(summary = "가상헤어결과사진 GET 권한 요청 API ", description = "가상헤어 결과 사진 s3 서버 다운로드 권한 요청")
     @GetMapping(value = "/api/v1/HairEditTool/presignDownloadUrl")
     public ApiResponse getPresignGetUrlList(@RequestParam String imgName,
-                                            @RequestParam EditorPart part){
+                                            @RequestParam HairStickerPart part){
         return ApiResponse.success(editToolWebuiService.getPresignedDownloadUrl(part,imgName));
+    }
+
+    @Operation(summary = "가상헤어사진 호출 API ", description = "가상헤어사진")
+    @GetMapping(value = "/api/v1/HairEditTool/getHairImgs")
+    public ApiResponse getHairEditorImgList(@RequestParam HairStickerPart part){
+        return ApiResponse.success(editToolWebuiService.getHairStickerList(part));
     }
 }
