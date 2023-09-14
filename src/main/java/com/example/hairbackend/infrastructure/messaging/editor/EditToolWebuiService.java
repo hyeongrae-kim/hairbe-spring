@@ -1,7 +1,7 @@
-package com.example.hairbackend.infrastructure.editor;
+package com.example.hairbackend.infrastructure.messaging.editor;
 import com.example.hairbackend.domain.common.service.FileServerService;
-import com.example.hairbackend.infrastructure.editor.messaging.Message;
-import com.example.hairbackend.infrastructure.editor.messaging.rabbitmq.EditorRabbitMqProducer;
+import com.example.hairbackend.infrastructure.messaging.Message;
+import com.example.hairbackend.infrastructure.messaging.rabbitmq.EditorRabbitMqProducer;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -119,10 +119,10 @@ public class EditToolWebuiService {
         editorRabbitMqProducer.send(message);
     }
 
-    public String bucketUploadName(EditorPart part, String imgName, String state){
+    private String bucketUploadName(EditorPart part, String imgName, String state){
         return part+"/upload/"+imgName+"_"+state+".png";
     }
-    public String bucketResultName(EditorPart part, String imgName, String state){
+    private String bucketResultName(EditorPart part, String imgName, String state){
         return part+"/result/"+imgName+"_"+state+".png";
     }
 }

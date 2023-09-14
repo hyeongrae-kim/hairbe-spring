@@ -1,8 +1,8 @@
-package com.example.hairbackend.infrastructure.editor.messaging.rabbitmq;
+package com.example.hairbackend.infrastructure.messaging.rabbitmq;
 
 import com.example.hairbackend.config.RabbitMqName;
 import com.example.hairbackend.domain.notification.NotificationService;
-import com.example.hairbackend.infrastructure.notification.service.NotificationMessage;
+import com.example.hairbackend.infrastructure.messaging.notification.NotificationMessage;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.rabbit.annotation.RabbitHandler;

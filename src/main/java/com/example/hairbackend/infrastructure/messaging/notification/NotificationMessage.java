@@ -1,4 +1,4 @@
-package com.example.hairbackend.infrastructure.notification.service;
+package com.example.hairbackend.infrastructure.messaging.notification;
 
 public class NotificationMessage {
     public static final String EDIT_COMPLETE_TITLE = "헤어생성이 완료되었어요!✨";

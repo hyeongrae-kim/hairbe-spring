@@ -1,9 +1,8 @@
-package com.example.hairbackend.infrastructure.editor;
+package com.example.hairbackend.infrastructure.messaging.editor;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
 
 @Getter
 @NoArgsConstructor

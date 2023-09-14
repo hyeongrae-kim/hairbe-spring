@@ -1,9 +1,9 @@
 package com.example.hairbackend.presentation.editor;
 
 import com.example.hairbackend.common.CustomMultipartFile;
-import com.example.hairbackend.infrastructure.editor.EditToolWebuiService;
-import com.example.hairbackend.infrastructure.editor.EditorPart;
-import com.example.hairbackend.infrastructure.editor.messaging.rabbitmq.EditorRabbitMqProducer;
+import com.example.hairbackend.infrastructure.messaging.editor.EditToolWebuiService;
+import com.example.hairbackend.infrastructure.messaging.editor.EditorPart;
+import com.example.hairbackend.infrastructure.messaging.rabbitmq.EditorRabbitMqProducer;
 import com.example.hairbackend.presentation.common.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
@@ -52,7 +52,7 @@ public class EditToolController {
         return ApiResponse.success(editToolWebuiService.getPresignedUploadUrlList(imgName,part));
     }
 
-    @Operation(summary = "가상헤어결과 존재여부 API ", description = "가상헤어결과 존재여부")
+    @Operation(summary = "가상헤어결과 존재여부 API ", description = "가상헤어결과 존재여부 true-결과파일존재, false-결과파일없음")
     @GetMapping(value = "/api/v1/HairEditTool/resultImgExist")
     public ApiResponse getResultImgExist(@RequestParam String imgName,
                                                @RequestParam EditorPart part){
