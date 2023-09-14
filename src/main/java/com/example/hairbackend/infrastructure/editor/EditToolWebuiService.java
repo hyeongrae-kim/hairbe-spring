@@ -1,7 +1,10 @@
 package com.example.hairbackend.infrastructure.editor;
 import com.example.hairbackend.domain.common.service.FileServerService;
-import com.example.hairbackend.infrastructure.editor.messaging.Message;
-import com.example.hairbackend.infrastructure.editor.messaging.rabbitmq.EditorRabbitMqProducer;
+import com.example.hairbackend.domain.editor.HairSticker;
+import com.example.hairbackend.domain.editor.HairStickerPart;
+import com.example.hairbackend.domain.editor.HairStickerRepository;
+import com.example.hairbackend.infrastructure.messaging.Message;
+import com.example.hairbackend.infrastructure.messaging.rabbitmq.EditorRabbitMqProducer;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -25,6 +28,7 @@ public class EditToolWebuiService {
 
     private final EditorRabbitMqProducer editorRabbitMqProducer;
     private final FileServerService fileServerService;
+    private final HairStickerRepository hairStickerRepository;
 
     @Value("${server.hair.editTool.url}")
     private String url;
@@ -80,7 +84,7 @@ public class EditToolWebuiService {
         });
     }
 
-    public List<PresignedUrlObject> getPresignedUploadUrlList(String imgName, EditorPart part){
+    public List<PresignedUrlObject> getPresignedUploadUrlList(String imgName, HairStickerPart part){
         List<PresignedUrlObject> preSignedUrls = new ArrayList<>();
         for (String state:List.of("ori","mask","canny")){
             String presignedUrl = fileServerService.uploadPresignedUrl(bucket, bucketUploadName(part,imgName,state));
@@ -89,20 +93,20 @@ public class EditToolWebuiService {
         return preSignedUrls;
     }
 
-    public String getPresignedDownloadUrl(EditorPart part, String imgName){
+    public String getPresignedDownloadUrl(HairStickerPart part, String imgName){
         return fileServerService.getPresignedUrl(bucket, bucketResultName(part,imgName,"result"), imgName);
     }
 
-    public boolean resultImgExist(EditorPart part, String imgName){
+    public boolean resultImgExist(HairStickerPart part, String imgName){
         return fileServerService.fileExists(bucket,bucketResultName(part,imgName,"result"));
     }
 
     public void editHairBangSend(String imgName,String userName,String token){
         String storgeUrl = "https://"+bucket+".s3."+region+".amazonaws.com";
 
-        String oriUrl = bucketUploadName(EditorPart.BANG,imgName,"ori");
-        String maskUrl = bucketUploadName(EditorPart.BANG,imgName,"mask");
-        String cannyUrl = bucketUploadName(EditorPart.BANG,imgName,"canny");
+        String oriUrl = bucketUploadName(HairStickerPart.BANG,imgName,"ori");
+        String maskUrl = bucketUploadName(HairStickerPart.BANG,imgName,"mask");
+        String cannyUrl = bucketUploadName(HairStickerPart.BANG,imgName,"canny");
 
         fileServerService.fileExists(bucket,oriUrl);
 
@@ -112,17 +116,21 @@ public class EditToolWebuiService {
 
         Map<String, String> info = new HashMap<>();
         info.put("bucket", bucket);
-        info.put("key", bucketResultName(EditorPart.BANG,imgName,"result"));
+        info.put("key", bucketResultName(HairStickerPart.BANG,imgName,"result"));
         info.put("imgName", imgName);
 
         Message message = new Message("Bang_msg", bangReq, userName, token, info);
         editorRabbitMqProducer.send(message);
     }
 
-    public String bucketUploadName(EditorPart part, String imgName, String state){
+    public List<HairSticker> getHairStickerList(HairStickerPart part){
+        return hairStickerRepository.findByPartAndUse(part,true);
+    }
+
+    private String bucketUploadName(HairStickerPart part, String imgName, String state){
         return part+"/upload/"+imgName+"_"+state+".png";
     }
-    public String bucketResultName(EditorPart part, String imgName, String state){
+    private String bucketResultName(HairStickerPart part, String imgName, String state){
         return part+"/result/"+imgName+"_"+state+".png";
     }
 }

@@ -1,6 +1,5 @@
 package com.example.hairbackend.infrastructure.editor;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 

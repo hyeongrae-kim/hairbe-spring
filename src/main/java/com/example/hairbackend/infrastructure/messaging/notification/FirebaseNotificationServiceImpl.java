@@ -1,4 +1,4 @@
-package com.example.hairbackend.infrastructure.notification.service;
+package com.example.hairbackend.infrastructure.messaging.notification;
 
 import com.example.hairbackend.domain.notification.NotificationService;
 import com.google.firebase.messaging.*;
@@ -76,11 +76,64 @@ public class FirebaseNotificationServiceImpl implements NotificationService {
                 .setBody(body)
                 .build();
 
+        Message.Builder messageBuilder = Message.builder()
+                .setToken(token)
+                .setTopic(topic)
+                .putData("time", String.valueOf(LocalDateTime.now()));
+
+        Message notification_message = Message.builder()
+                .setToken(token)
+                .setTopic(topic)
+                .setNotification(notification)
+                .build();
+
+        for (Map.Entry<String, String> entry : data.entrySet()) {
+            messageBuilder.putData(entry.getKey(), entry.getValue());
+        }
+
+        Message message = messageBuilder.build();
+
+        try {
+            firebaseMessaging.send(message);
+            firebaseMessaging.send(notification_message);
+        } catch (FirebaseMessagingException e) {
+            System.err.println("Error sending message: " + e.getMessage());
+        }
+    }
+
+    @Override
+    @Async
+    public void sendByToken(String token,String topic, String title, String body) {
+        if (token.isEmpty()) {
+            throw new IllegalArgumentException("토큰이 존재하지 않습니다.");
+        }
+        Notification notification = Notification.builder()
+                .setTitle(title)
+                .setBody(body)
+                .build();
+
+        Message message = Message.builder()
+                .setToken(token)
+                .setTopic(topic)
+                .setNotification(notification)
+                .build();
+
+        try {
+            firebaseMessaging.send(message);
+        } catch (FirebaseMessagingException e) {
+            System.err.println("Error sending message: " + e.getMessage());
+        }
+    }
+
+    @Async
+    public void sendMessageByToken(String token,String topic, String title, String body, Map<String,String> data) {
+        if (token.isEmpty()) {
+            throw new IllegalArgumentException("토큰이 존재하지 않습니다.");
+        }
 
         Message.Builder messageBuilder = Message.builder()
                 .setToken(token)
-//                .setToken(topic)
-                .setNotification(notification)
+                .setTopic(topic)
                 .putData("time", String.valueOf(LocalDateTime.now()));
 
         for (Map.Entry<String, String> entry : data.entrySet()) {

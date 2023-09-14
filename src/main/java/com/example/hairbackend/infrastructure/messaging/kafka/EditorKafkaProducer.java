@@ -1,4 +1,4 @@
-package com.example.hairbackend.infrastructure.editor.messaging.kafka;
+package com.example.hairbackend.infrastructure.messaging.kafka;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

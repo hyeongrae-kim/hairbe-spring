@@ -1,7 +1,7 @@
-package com.example.hairbackend.infrastructure.editor.messaging.rabbitmq;
+package com.example.hairbackend.infrastructure.messaging.rabbitmq;
 
 import com.example.hairbackend.config.RabbitMqName;
-import com.example.hairbackend.infrastructure.editor.messaging.Message;
+import com.example.hairbackend.infrastructure.messaging.Message;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.AmqpException;
