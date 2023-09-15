@@ -75,16 +75,16 @@ jobs:
         if: contains(github.ref, 'dev')
         run: |
           docker build \
-          --build-arg SENTRY_TOKEN="${{ secrets.SENTRY_TOKEN }}" \
-          -f Dockerfile-dev -t ${{ env.DOCKER_IMAGE_DEV }} .
+          -f Dockerfile-dev -t ${{ env.DOCKER_IMAGE_DEV }} \
+          --build-arg SENTRY_TOKEN="${{ secrets.SENTRY_TOKEN }}" .
           docker push ${{ env.DOCKER_IMAGE_DEV }}
 
       - name: Docker build and push registry to prod
         if: contains(github.ref, 'main')
         run: |
           docker build \
-          --build-arg SENTRY_TOKEN="${{ secrets.SENTRY_TOKEN }}" \
-          -f Dockerfile-prod -t ${{ env.DOCKER_IMAGE_PROD }} .
+          -f Dockerfile-prod -t ${{ env.DOCKER_IMAGE_PROD }} \
+          --build-arg SENTRY_TOKEN="${{ secrets.SENTRY_TOKEN }}" .
           docker push ${{ env.DOCKER_IMAGE_PROD }}      
           
       - name: Deploy to Dev Server
