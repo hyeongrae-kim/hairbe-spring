@@ -25,7 +25,7 @@ sentry {
 	includeSourceContext = true
 	org = "hairbe"
 	projectName = "java-spring-boot"
-	authToken ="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"
+	authToken ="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"
 }
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-security'
