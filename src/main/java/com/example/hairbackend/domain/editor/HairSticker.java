@@ -14,7 +14,7 @@ public class HairSticker {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "edit_hair_sticker_id")
     private Long id;
-    private String Name;
+    private String name;
     @Enumerated(EnumType.STRING)
     private HairStickerPart part;
     private Boolean use;

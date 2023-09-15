@@ -20,7 +20,6 @@ import com.example.hairbackend.domain.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -31,7 +30,6 @@ import static com.example.hairbackend.application.util.TextGeneratorUtil.*;
 @Service
 @RequiredArgsConstructor
 public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService {
-//    private final FaceProcessService faceProcessService;
     private final UserRepository userRepository;
     private final FaceAnalysisRepository faceAnalysisRepository;
     private final FaceAnalysisReportRepository faceAnalysisReportRepository;
@@ -56,7 +54,6 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
         User user = userRepository.findByName(username);
         FaceAnalysis faceAnalysis = faceAnalysisRepository.findById(analysisFaceId);
         // 1. FaceAnalysis 에서 불필요한 값 정제
-//        FaceFeature faceFeature = faceAnalysis.getFaceFeature();
         ProcessedFaceValue processedFaceValue = ProcessedFaceValue.from(faceAnalysis.getFaceFeature());
 
         // 2. 사용자 얼굴 값 계산, 저장
@@ -248,7 +245,7 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
             result *= effectValues.getFeatureNotSmall();
         }
         // 옆광대
-        if(fst.getCheekbone()){
+        if(Boolean.TRUE.equals(fst.getCheekbone())){
             result *= effectValues.getSideCheekBone();
         }
         // 옆광대
@@ -323,7 +320,7 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
             ret.add("'적절한 크기의 눈'");
         }
         // 옆광대
-        if(fst.getCheekbone() && effectValues.getSideCheekBone() != 1.0){
+        if(Boolean.TRUE.equals(fst.getCheekbone()) && effectValues.getSideCheekBone() != 1.0){
             ret.add("'옆 광대'");
         }
         // 옆광대
@@ -380,10 +377,8 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
      * @param processedFaceValue
      * @param faceAnalysisReport
      */
-
-    @Transactional
     private void saveValidDescriptionOfEffect(List<HairStyle> hairStyles, ProcessedFaceValue processedFaceValue, FaceAnalysisReport faceAnalysisReport){
-        List<ValidDescriptionOfEffect> validDescriptionOfEffects = new ArrayList<ValidDescriptionOfEffect>();
+        List<ValidDescriptionOfEffect> validDescriptionOfEffects = new ArrayList<>();
         for(HairStyle hairStyle : hairStyles){
             List<EffectOfStyle> effects = effectOfStyleRepository.findAllAndDescriptionByHairStyle(hairStyle);
             for(EffectOfStyle effect : effects){
@@ -505,7 +500,7 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
             SentimentType sentimentType = descriptionOfEffect.getEffectOfStyle().getSentimentType();
             SelectedReasonBody selectedBody;
             // 추천하는 이유 + 보안점
-            if (isRecommended) {
+            if (Boolean.TRUE.equals(isRecommended)) {
                 selectedBody = (sentimentType.equals(SentimentType.POSITIVE)) ? reason : preferredStyling;
                 selectedBody.addSummery(descriptionOfEffect.getSubMessageForRecommended());
                 selectedBody.addParagraph(descriptionOfEffect.getMessageForRecommended());

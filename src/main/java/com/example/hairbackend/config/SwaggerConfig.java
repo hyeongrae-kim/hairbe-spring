@@ -6,7 +6,6 @@ import io.swagger.v3.oas.models.info.Info;
 import org.springdoc.core.GroupedOpenApi;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
 
 
 @Configuration
@@ -66,18 +65,4 @@ public class SwaggerConfig {
                         .description("HaiR Backend 서버 API 명세서")
                         .version("v0.0.1"));
     }
-
-//    @Bean
-//    public OperationCustomizer operationCustomizer() {
-//        return (Operation operation, HandlerMethod handlerMethod) -> {
-//            Parameter param = new Parameter()
-//                    .in(ParameterIn.HEADER.toString())  // 전역 헤더 설정
-//                    .schema(new StringSchema()._default("").name("AppID")) // default값 설정
-//                    .name("AppID")
-//                    .description("TEST AppID")
-//                    .required(true);
-//            operation.addParametersItem(param);
-//            return operation;
-//        };
-//    }
 }
