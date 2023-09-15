@@ -26,7 +26,7 @@ public class PrivacyPolicyServiceImpl implements PrivacyPolicyService {
     @Override
     public void update(PrivacyPolicyAgreement privacyPolicyAgreement, String username) {
         User user = userRepository.findByName(username);
-        PrivacyPolicyAgreement find_privacyPolicyAgreement = privacyPolicyRepository.findByUser(user);
-        find_privacyPolicyAgreement.updateConsent(privacyPolicyAgreement);
+        PrivacyPolicyAgreement privacyPolicy = privacyPolicyRepository.findByUser(user);
+        privacyPolicy.updateConsent(privacyPolicyAgreement);
     }
 }

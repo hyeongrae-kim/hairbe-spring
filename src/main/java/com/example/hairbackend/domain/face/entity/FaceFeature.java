@@ -1,9 +1,7 @@
 package com.example.hairbackend.domain.face.entity;
 
-import com.example.hairbackend.domain.common.BaseEntity;
 import com.example.hairbackend.domain.face.entity.Enum.*;
 import com.example.hairbackend.domain.face.entity.Enum.FaceLengthType;
-import com.example.hairbackend.domain.user.entity.User;
 import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;
@@ -15,16 +13,7 @@ import javax.persistence.*;
 @Embeddable
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class FaceFeature {//extends BaseEntity
-//    @Id
-//    @GeneratedValue(strategy = GenerationType.IDENTITY)
-//    @Column(name = "face_features_id")
-//    private Long id;
-//
-//    @ManyToOne(fetch = FetchType.LAZY)
-//    @JoinColumn(name = "user_id")
-//    private User user;
-
+public class FaceFeature {
     @Enumerated(EnumType.STRING)
     private FaceHeightType faceHeightType;
     @Enumerated(EnumType.STRING)

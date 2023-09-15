@@ -1,7 +1,6 @@
 package com.example.hairbackend.presentation.editor.response;
 
 import com.example.hairbackend.domain.editor.HairSticker;
-import com.example.hairbackend.domain.editor.HairStickerPart;
 import lombok.Builder;
 import lombok.Getter;
 

@@ -21,10 +21,8 @@ import org.springframework.web.multipart.MultipartFile;
 @RequiredArgsConstructor
 public class FaceAnalysisServiceImpl implements FaceAnalysisService {
     private final FastApiRequestService fastApiRequestService;
-//    private final FaceRatioService faceRatioService;
     private final FaceImageService faceImageService;
     private final FacePointService facePointService;
-//    private final FaceFeatureRepository faceFeatureRepository;
     private final FaceAnalysisRepository faceAnalysisRepository;
     private final UserService userService;
 
@@ -35,18 +33,13 @@ public class FaceAnalysisServiceImpl implements FaceAnalysisService {
         FaceImageAnalysisApiRequest faceImageAnalysisApiRequest = fastApiRequestService.requestFaceImageAnalysis(imageFile);
 
         //결과 저장
-//        FaceRatio faceRatio = faceRatioService.createFaceRatio(faceImageAnalysisApiRequest.getFaceRatio().toEntity());
         FacePoint facePoint = facePointService.createFacePoint(faceImageAnalysisApiRequest.getFacePoint().toEntity());
-
-//        FacePoint facePoint = faceImageAnalysisApiRequest.getFacePoint().toEntity();
 
         FaceImage faceImage = faceImageService.createFaceImage(imageFile, faceImageAnalysisApiRequest.getImage(), username);
 
         FaceRatio faceRatio = faceImageAnalysisApiRequest.getFaceRatio().toEntity();
         FaceFeature faceFeature = faceImageAnalysisApiRequest.getFaceFeature().toEntity();
         faceFeature.updateJawAndCheekbone(jawShape,cheekboon);
-
-//        FaceFeature s_faceFeature = faceFeatureRepository.save(faceFeature);
 
         FaceAnalysis faceAnalysis = FaceAnalysis.builder()
                 .faceImage(faceImage)

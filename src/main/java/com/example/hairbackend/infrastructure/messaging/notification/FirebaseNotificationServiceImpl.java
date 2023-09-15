@@ -1,6 +1,7 @@
 package com.example.hairbackend.infrastructure.messaging.notification;
 
 import com.example.hairbackend.domain.common.exception.FirbaseMessageSendException;
+import com.example.hairbackend.domain.common.exception.NotFoundFcmTokenException;
 import com.example.hairbackend.domain.notification.NotificationService;
 import com.google.firebase.messaging.*;
 import lombok.RequiredArgsConstructor;
@@ -28,7 +29,7 @@ public class FirebaseNotificationServiceImpl implements NotificationService {
         log.info("sendByTokenList executed on thread: {}", Thread.currentThread().getName());
 
         if (tokenList.isEmpty()) {
-            throw new IllegalArgumentException("토큰이 존재하지 않습니다.");
+            throw new NotFoundFcmTokenException("토큰이 존재하지 않습니다.");
         }
         Notification notification = Notification.builder()
                 .setTitle(title)
@@ -62,7 +63,7 @@ public class FirebaseNotificationServiceImpl implements NotificationService {
             // Log the execution time after all batches are sent
             log.info("sendByTokenList method took {} ms to execute.", stopWatch.getTotalTimeMillis());
         } catch (FirebaseMessagingException e) {
-            throw new RuntimeException(e);
+            throw new FirbaseMessageSendException("메세지 전송 오류가 발생했습니다." + e.getMessage());
         } finally {
             stopWatch.stop();
         }
@@ -109,7 +110,7 @@ public class FirebaseNotificationServiceImpl implements NotificationService {
     @Async
     public void sendNotificationByToken(String token, String title, String body) {
         if (token.isEmpty()) {
-            throw new IllegalArgumentException("토큰이 존재하지 않습니다.");
+            throw new NotFoundFcmTokenException("토큰이 존재하지 않습니다.");
         }
         Notification notification = Notification.builder()
                 .setTitle(title)
@@ -131,7 +132,7 @@ public class FirebaseNotificationServiceImpl implements NotificationService {
     @Async
     public void sendMessageByToken(String token,String topic, String title, String body, Map<String,String> data) {
         if (token.isEmpty()) {
-            throw new IllegalArgumentException("토큰이 존재하지 않습니다.");
+            throw new NotFoundFcmTokenException("토큰이 존재하지 않습니다.");
         }
 
         Message.Builder messageBuilder = Message.builder()

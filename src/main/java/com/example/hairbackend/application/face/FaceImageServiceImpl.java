@@ -72,6 +72,7 @@ public class FaceImageServiceImpl implements FaceImageService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public void duplicatedImageName(String imageName) {
         if(existsFaceImageByImageName(imageName)) {
             throw new DuplicateUserNameException("이미 존재하는 파일명입니다.");

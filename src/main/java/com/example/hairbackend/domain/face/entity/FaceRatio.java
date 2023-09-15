@@ -11,13 +11,8 @@ import javax.persistence.*;
 
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-//@Entity
 @Embeddable
-public class FaceRatio {//extends BaseEntity
-//    @Id
-//    @GeneratedValue(strategy = GenerationType.IDENTITY)
-//    @Column(name = "face_ratio_id")
-//    private Long id;
+public class FaceRatio {
     private Float upperFace;
     private Float midFace;
     private Float lowerFace;
