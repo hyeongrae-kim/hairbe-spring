@@ -26,6 +26,7 @@ public class EditorRabbitMqConsumer {
         System.out.println("editorRabbitMqConsumer MSG: "+ message);
         validateMessage(message);
         Map<String,String> msgData = new HashMap<>();
+        msgData.put("type", "editor");
         msgData.put("img_url", message.get("img_url").toString());
         notificationService.sendNotificationWithDataMessage(message.get("token").toString(), "", NotificationMessage.EDIT_COMPLETE_TITLE, NotificationMessage.EDIT_COMPLETE_CONTENT,msgData);
     }
