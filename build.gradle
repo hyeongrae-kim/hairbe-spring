@@ -23,7 +23,7 @@ repositories {
 }
 sentry {
 	includeSourceContext = true
-	org = "yang-sevin-6790af7cb"
+	org = "hairbe"
 	projectName = "java-spring-boot"
 	authToken ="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"
 }
