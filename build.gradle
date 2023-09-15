@@ -25,7 +25,7 @@ sentry {
 	includeSourceContext = true
 	org = "hairbe"
 	projectName = "java-spring-boot"
-	authToken =System.getenv("SENTRY_AUTH_TOKEN")
+	authToken ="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"
 }
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-security'
