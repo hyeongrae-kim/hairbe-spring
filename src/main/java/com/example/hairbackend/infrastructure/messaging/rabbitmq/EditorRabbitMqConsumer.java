@@ -23,7 +23,6 @@ public class EditorRabbitMqConsumer {
     @RabbitHandler
     @RabbitListener(queues = RabbitMqName.QUEUE_EDITOR_RESPONSE)
     public void receive(LinkedHashMap message) {
-        System.out.println("editorRabbitMqConsumer MSG: "+ message);
         validateMessage(message);
         Map<String,String> msgData = new HashMap<>();
         msgData.put("type", "editor");

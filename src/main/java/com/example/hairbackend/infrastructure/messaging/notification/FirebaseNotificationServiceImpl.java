@@ -1,5 +1,6 @@
 package com.example.hairbackend.infrastructure.messaging.notification;
 
+import com.example.hairbackend.domain.common.exception.FirbaseMessageSendException;
 import com.example.hairbackend.domain.notification.NotificationService;
 import com.google.firebase.messaging.*;
 import lombok.RequiredArgsConstructor;
@@ -18,6 +19,8 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class FirebaseNotificationServiceImpl implements NotificationService {
     private final FirebaseMessaging firebaseMessaging;
+
+    private static final int MAX_RETRIES = 1;
 
     @Override
     @Async
@@ -89,12 +92,16 @@ public class FirebaseNotificationServiceImpl implements NotificationService {
         }
 
         Message message = messageBuilder.build();
-
-        try {
-            firebaseMessaging.send(message);
-            firebaseMessaging.send(notification_message);
-        } catch (FirebaseMessagingException e) {
-            System.err.println("Error sending message: " + e.getMessage());
+        for (int i = 0; i <= MAX_RETRIES; i++) {
+            try {
+                firebaseMessaging.send(message);
+                firebaseMessaging.send(notification_message);
+                break;
+            } catch (FirebaseMessagingException e) {
+                if (i==1){
+                    throw new FirbaseMessageSendException("메세지 전송 오류가 발생했습니다." + e.getMessage());
+                }
+            }
         }
     }
 
@@ -117,7 +124,7 @@ public class FirebaseNotificationServiceImpl implements NotificationService {
         try {
             firebaseMessaging.send(message);
         } catch (FirebaseMessagingException e) {
-            System.err.println("Error sending message: " + e.getMessage());
+            throw new FirbaseMessageSendException("메세지 전송 오류가 발생했습니다." + e.getMessage());
         }
     }
 
@@ -141,7 +148,7 @@ public class FirebaseNotificationServiceImpl implements NotificationService {
         try {
             firebaseMessaging.send(message);
         } catch (FirebaseMessagingException e) {
-            System.err.println("Error sending message: " + e.getMessage());
+            throw new FirbaseMessageSendException("메세지 전송 오류가 발생했습니다." + e.getMessage());
         }
     }
 }
