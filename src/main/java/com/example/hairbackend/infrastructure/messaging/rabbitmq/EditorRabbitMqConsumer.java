@@ -27,7 +27,7 @@ public class EditorRabbitMqConsumer {
         validateMessage(message);
         Map<String,String> msgData = new HashMap<>();
         msgData.put("img_url", message.get("img_url").toString());
-        notificationService.sendByTokenWithDataMessage(message.get("token").toString(), "TOPIC_EDIT_COMPLETE", NotificationMessage.EDIT_COMPLETE_TITLE, NotificationMessage.EDIT_COMPLETE_CONTENT,msgData);
+        notificationService.sendNotificationWithDataMessage(message.get("token").toString(), "", NotificationMessage.EDIT_COMPLETE_TITLE, NotificationMessage.EDIT_COMPLETE_CONTENT,msgData);
     }
 
     private void validateMessage(LinkedHashMap message) {

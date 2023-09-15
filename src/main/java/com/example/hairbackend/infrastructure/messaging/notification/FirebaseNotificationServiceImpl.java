@@ -67,10 +67,7 @@ public class FirebaseNotificationServiceImpl implements NotificationService {
 
     @Override
     @Async
-    public void sendByTokenWithDataMessage(String token,String topic, String title, String body, Map<String,String> data) {
-        if (token.isEmpty()) {
-            throw new IllegalArgumentException("토큰이 존재하지 않습니다.");
-        }
+    public void sendNotificationWithDataMessage(String token, String topic, String title, String body, Map<String,String> data) {
         Notification notification = Notification.builder()
                 .setTitle(title)
                 .setBody(body)
@@ -103,7 +100,7 @@ public class FirebaseNotificationServiceImpl implements NotificationService {
 
     @Override
     @Async
-    public void sendByToken(String token,String topic, String title, String body) {
+    public void sendNotificationByToken(String token, String title, String body) {
         if (token.isEmpty()) {
             throw new IllegalArgumentException("토큰이 존재하지 않습니다.");
         }
@@ -114,7 +111,6 @@ public class FirebaseNotificationServiceImpl implements NotificationService {
 
         Message message = Message.builder()
                 .setToken(token)
-                .setTopic(topic)
                 .setNotification(notification)
                 .build();
 
