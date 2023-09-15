@@ -22,17 +22,14 @@ repositories {
 	mavenCentral()
 }
 sentry {
-	// Generates a JVM (Java, Kotlin, etc.) source bundle and uploads your source code to Sentry.
-	// This enables source context, allowing you to see your source
-	// code as part of your stack traces in Sentry.
 	includeSourceContext = true
-
-	org = "yang-sevin-6790af7cb"
+	org = "hairbe"
 	projectName = "java-spring-boot"
-	authToken = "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"
+	authToken =System.getenv("SENTRY_AUTH_TOKEN")
 }
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-security'
+	implementation group: 'io.sentry', name: 'sentry', version: '6.29.0'Z
 //	implementation 'io.sentry:sentry-spring-boot-starter'
 //	implementation 'io.jsonwebtoken:jjwt:0.11.5'
 	implementation 'org.springframework.cloud:spring-cloud-starter-aws:2.2.6.RELEASE'
