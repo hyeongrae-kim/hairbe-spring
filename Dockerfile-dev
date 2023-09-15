@@ -6,6 +6,6 @@ ARG SENTRY_TOKEN
 COPY ${JAR_FILE} app.jar
 
 ENV JAVA_OPTS="-Xms512m -Xmx512m"
-ENV SENTRY_AUTH_TOKEN=SENTRY_TOKEN
+ENV SENTRY_AUTH_TOKEN=${SENTRY_TOKEN}
 
 ENTRYPOINT ["java","-jar","-Dspring.profiles.active=dev","/app.jar"]
