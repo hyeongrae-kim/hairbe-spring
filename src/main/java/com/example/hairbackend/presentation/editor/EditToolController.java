@@ -1,10 +1,12 @@
 package com.example.hairbackend.presentation.editor;
 
 import com.example.hairbackend.common.CustomMultipartFile;
+import com.example.hairbackend.domain.editor.HairSticker;
 import com.example.hairbackend.infrastructure.editor.EditToolWebuiService;
 import com.example.hairbackend.domain.editor.HairStickerPart;
 import com.example.hairbackend.infrastructure.messaging.rabbitmq.EditorRabbitMqProducer;
 import com.example.hairbackend.presentation.common.ApiResponse;
+import com.example.hairbackend.presentation.editor.response.HairStickerResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -15,6 +17,7 @@ import reactor.core.publisher.Mono;
 
 import javax.validation.Valid;
 import java.io.IOException;
+import java.util.List;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -69,6 +72,7 @@ public class EditToolController {
     @Operation(summary = "가상헤어사진 호출 API ", description = "가상헤어사진")
     @GetMapping(value = "/api/v1/HairEditTool/getHairImgs")
     public ApiResponse getHairEditorImgList(@RequestParam HairStickerPart part){
-        return ApiResponse.success(editToolWebuiService.getHairStickerList(part));
+        List<HairSticker> hairSticker = editToolWebuiService.getHairStickerList(part);
+        return ApiResponse.success(hairSticker.stream().map(sticker -> HairStickerResponse.fromEntity(sticker)));
     }
 }
