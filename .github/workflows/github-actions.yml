@@ -75,7 +75,7 @@ jobs:
         if: contains(github.ref, 'dev')
         run: |
           docker build \
-          --build-arg SENTRY_TOKEN=${{ secrets.SENTRY_TOKEN }} \
+          --build-arg SENTRY_TOKEN="${{ secrets.SENTRY_TOKEN }}" \
           -f Dockerfile-dev -t ${{ env.DOCKER_IMAGE_DEV }} .
           docker push ${{ env.DOCKER_IMAGE_DEV }}
 
@@ -83,7 +83,7 @@ jobs:
         if: contains(github.ref, 'main')
         run: |
           docker build \
-          --build-arg SENTRY_TOKEN=${{ secrets.SENTRY_TOKEN }} \
+          --build-arg SENTRY_TOKEN="${{ secrets.SENTRY_TOKEN }}" \
           -f Dockerfile-prod -t ${{ env.DOCKER_IMAGE_PROD }} .
           docker push ${{ env.DOCKER_IMAGE_PROD }}      
           
