@@ -10,12 +10,12 @@ public class HairStickerResponse {
     private String name;
     private String partPath;
     private String imgPath;
-    private String stickerName;
+    private String stickerCategory;
 
     public static HairStickerResponse fromEntity(HairSticker sticker){
         HairStickerResponse response = HairStickerResponse.builder()
                 .name(sticker.getName())
-                .stickerName(sticker.getStickerName())
+                .stickerCategory(sticker.getStickerCategory().toString())
                 .partPath("https://hair-sticker.s3.ap-northeast-2.amazonaws.com/"+sticker.getPart()+"/part/"+sticker.getName())
                 .imgPath("https://hair-sticker.s3.ap-northeast-2.amazonaws.com/"+sticker.getPart()+"/img/"+sticker.getName())
                 .build();
