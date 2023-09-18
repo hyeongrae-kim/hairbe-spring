@@ -15,6 +15,7 @@ public class HairSticker {
     @Column(name = "edit_hair_sticker_id")
     private Long id;
     private String name;
+    private String stickerName;
     @Enumerated(EnumType.STRING)
     private HairStickerPart part;
     private Boolean use;
