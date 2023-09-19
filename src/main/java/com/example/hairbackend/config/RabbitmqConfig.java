@@ -32,12 +32,12 @@ public class RabbitmqConfig {
 
     @Bean
     public Queue editReqQueue() {
-        return new Queue(RabbitMqName.QUEUE_EDITOR_REQUEST, false);
+        return new Queue(RabbitMqName.QUEUE_EDITOR_REQUEST, true);
     }
 
     @Bean
     public Queue editResQueue() {
-        return new Queue(RabbitMqName.QUEUE_EDITOR_RESPONSE, false);
+        return new Queue(RabbitMqName.QUEUE_EDITOR_RESPONSE, true);
     }
 
     @Bean
