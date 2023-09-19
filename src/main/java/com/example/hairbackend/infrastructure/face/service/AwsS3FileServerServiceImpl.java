@@ -51,9 +51,14 @@ public class AwsS3FileServerServiceImpl implements FileServerService {
 
     @Override
     public String getPresignedUrl(String bucket, String path, String name) {
-        fileExists(bucket, path, name);
+        return getPresignedUrl(bucket, path + name);
+    }
+
+    @Override
+    public String getPresignedUrl(String bucket, String pathName) {
+        fileExists(bucket, pathName);
         Date expiration = new Date(System.currentTimeMillis() + URL_EXPIRATION_TIME);
-        GeneratePresignedUrlRequest generatePresignedUrlRequest = new GeneratePresignedUrlRequest(bucket, path+name)
+        GeneratePresignedUrlRequest generatePresignedUrlRequest = new GeneratePresignedUrlRequest(bucket, pathName)
                 .withMethod(HttpMethod.GET)
                 .withExpiration(expiration);
 
@@ -76,10 +81,7 @@ public class AwsS3FileServerServiceImpl implements FileServerService {
 
     @Override
     public boolean fileExists(String bucket, String path, String s3FileName) {
-        if (!amazonS3.doesObjectExist(bucket, path + s3FileName)){
-            throw new FileNotFoundException("존재하지 않는 파일입니다.");
-        }
-        return true;
+        return fileExists(bucket, path + s3FileName);
     }
 
     @Override
