@@ -94,11 +94,11 @@ public class EditToolWebuiService {
     }
 
     public String getPresignedDownloadUrl(HairStickerPart part, String imgName){
-        return fileServerService.getPresignedUrl(bucket, bucketResultName(part,imgName,"result"), imgName);
+        return fileServerService.getPresignedUrl(bucket, bucketResultName(part,imgName));
     }
 
     public boolean resultImgExist(HairStickerPart part, String imgName){
-        return fileServerService.fileExists(bucket,bucketResultName(part,imgName,"result"));
+        return fileServerService.fileExists(bucket,bucketResultName(part,imgName));
     }
 
     public void editHairBangSend(String imgName,String userName,String token){
@@ -116,7 +116,7 @@ public class EditToolWebuiService {
 
         Map<String, String> info = new HashMap<>();
         info.put("bucket", bucket);
-        info.put("key", bucketResultName(HairStickerPart.BANG,imgName,"result"));
+        info.put("key", bucketResultName(HairStickerPart.BANG,imgName));
         info.put("imgName", imgName);
 
         Message message = new Message("Bang_msg", bangReq, userName, token, info);
@@ -130,7 +130,7 @@ public class EditToolWebuiService {
     private String bucketUploadName(HairStickerPart part, String imgName, String state){
         return part+"/upload/"+imgName+"_"+state+".png";
     }
-    private String bucketResultName(HairStickerPart part, String imgName, String state){
-        return part+"/result/"+imgName+"_"+state+".png";
+    private String bucketResultName(HairStickerPart part, String imgName){
+        return part+"/result/"+imgName+"_result.png";
     }
 }

@@ -9,6 +9,7 @@ public interface FileServerService {
 
     String uploadPresignedUrl(String bucket, String name);
     String getPresignedUrl(String bucket, String path, String name);
+    String getPresignedUrl(String bucket, String path);
     MultipartFile downloadFile(String bucket, String serverFileName) throws IOException;
     boolean fileExists(String bucket, String path, String s3FileName);
     boolean fileExists(String bucket, String path);
