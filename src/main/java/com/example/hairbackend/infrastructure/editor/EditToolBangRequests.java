@@ -48,8 +48,8 @@ public class EditToolBangRequests {
     }
 
     private void setLowImgParam(Long imgSize){
-        this.prompt = "hair";
-        this.negative_prompt = "hand";
+        this.prompt = "natural hair hyper realistic, RAW photo, subject, 8k uhd, dslr, soft lighting, high quality, film grain, Fujifilm XT3";
+        this.negative_prompt = "hands, eyes, (deformed iris, deformed pupils, semi-realistic, cgi, 3d, render, sketch, cartoon, drawing, anime), text, cropped, out of frame, worst quality, low quality, jpeg artifacts, ugly, duplicate, morbid, mutilated, extra fingers, mutated hands, poorly drawn hands, poorly drawn face, mutation, deformed, blurry, dehydrated, bad anatomy, bad proportions, extra limbs, cloned face, disfigured, gross proportions, malformed limbs, missing arms, missing legs, extra arms, extra legs, fused fingers, too many fingers, long neck";
         this.sampler_index="DDIM";
         this.steps=12;
         this.width=512;
