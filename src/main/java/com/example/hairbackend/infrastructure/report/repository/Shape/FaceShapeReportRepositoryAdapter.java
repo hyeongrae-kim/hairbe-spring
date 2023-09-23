@@ -1,8 +1,8 @@
 package com.example.hairbackend.infrastructure.report.repository.Shape;
 
 import com.example.hairbackend.domain.common.exception.ReportNotFoundException;
-import com.example.hairbackend.domain.face.entity.Enum.FaceLengthType;
-import com.example.hairbackend.domain.face.entity.Enum.FaceShapeType;
+import com.example.hairbackend.domain.analysisFace.entity.Enum.FaceLengthType;
+import com.example.hairbackend.domain.analysisFace.entity.Enum.FaceShapeType;
 import com.example.hairbackend.domain.report.entity.FaceShapeReport;
 import com.example.hairbackend.domain.report.repository.FaceShapeReportRepository;
 import lombok.RequiredArgsConstructor;

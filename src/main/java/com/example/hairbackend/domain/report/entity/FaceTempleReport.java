@@ -1,6 +1,6 @@
 package com.example.hairbackend.domain.report.entity;
 
-import com.example.hairbackend.domain.face.entity.Enum.FaceTempleType;
+import com.example.hairbackend.domain.analysisFace.entity.Enum.FaceTempleType;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

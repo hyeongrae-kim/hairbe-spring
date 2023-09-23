@@ -13,4 +13,5 @@ public interface FileServerService {
     MultipartFile downloadFile(String bucket, String serverFileName) throws IOException;
     boolean fileExists(String bucket, String path, String s3FileName);
     boolean fileExists(String bucket, String path);
+    boolean isFileExists(String bucket, String path);
 }

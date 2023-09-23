@@ -7,5 +7,6 @@ ARG SENTRY_TOKEN
 
 ENV JAVA_OPTS="-Xms512m -Xmx512m"
 #ENV SENTRY_AUTH_TOKEN=${SENTRY_TOKEN}
+RUN apk add tzdata && ln -snf /usr/share/zoneinfo/Asia/Seoul /etc/localtime
 
 ENTRYPOINT ["java","-jar","-Dspring.profiles.active=prod","/app.jar"]

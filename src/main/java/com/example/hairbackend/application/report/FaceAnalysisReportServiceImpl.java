@@ -1,9 +1,9 @@
 package com.example.hairbackend.application.report;
 
 import com.example.hairbackend.application.report.dto.*;
-import com.example.hairbackend.domain.face.entity.Enum.*;
-import com.example.hairbackend.domain.face.entity.FaceAnalysis;
-import com.example.hairbackend.domain.face.repository.FaceAnalysisRepository;
+import com.example.hairbackend.domain.analysisFace.entity.Enum.*;
+import com.example.hairbackend.domain.analysisFace.entity.FaceAnalysis;
+import com.example.hairbackend.domain.analysisFace.repository.FaceAnalysisRepository;
 import com.example.hairbackend.domain.hair.entity.Enum.Category;
 import com.example.hairbackend.domain.hair.entity.Enum.HairStyle;
 import com.example.hairbackend.domain.hair.entity.Enum.SentimentType;
