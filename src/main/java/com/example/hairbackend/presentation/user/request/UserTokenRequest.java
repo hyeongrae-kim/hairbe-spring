@@ -14,6 +14,5 @@ public class UserTokenRequest {
     private String username;
     @NotBlank
     private String newToken;
-    @NotBlank
     private String beforeToken;
 }

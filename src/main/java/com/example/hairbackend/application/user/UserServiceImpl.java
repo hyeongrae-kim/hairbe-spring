@@ -67,7 +67,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public User updateToken(String username, String newToken, String beforeToken) {
         User user = userRepository.findByName(username);
-        if (!user.getDeviceInfo().getToken().equals(beforeToken)){
+        if (!user.getDeviceInfo().getToken().equals(beforeToken) && !beforeToken.isEmpty()){
             throw new IncorrectAccessException("잘못된 접근입니다. - 토큰정보가 일치하지 않습니다.");
         }
         user.updateToken(newToken);
