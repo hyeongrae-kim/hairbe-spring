@@ -1,12 +1,16 @@
 package com.example.hairbackend.domain.user.service;
 
+import com.example.hairbackend.domain.user.entity.PrivacyPolicyAgreement;
 import com.example.hairbackend.domain.user.entity.User;
 
+import java.util.List;
+
 public interface UserService {
-    User create(User user);
-    User findUserByName(String name);
+    User create(User user, PrivacyPolicyAgreement privacyPolicyAgreement);
+    User getUserByName(String name);
     boolean existsUserByName(String name);
     void duplicatedName(String name);
-
+    List<String> getTokenListByAdvertisementConsent();
     User updatePhoneNumber(String phoneNumber,String username);
+    User updateToken(String username, String newToken, String beforeToken);
 }

@@ -3,7 +3,10 @@ package com.example.hairbackend.presentation.user;
 import com.example.hairbackend.domain.user.entity.User;
 import com.example.hairbackend.domain.user.service.UserService;
 import com.example.hairbackend.presentation.common.ApiResponse;
+import com.example.hairbackend.presentation.user.request.AnonyMousUserCreateRequest;
+import com.example.hairbackend.presentation.user.request.PrivacyPolicyAgreementRequest;
 import com.example.hairbackend.presentation.user.request.UserPhoneNumberRequest;
+import com.example.hairbackend.presentation.user.request.UserTokenRequest;
 import com.example.hairbackend.presentation.user.response.UserResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
@@ -19,8 +22,8 @@ public class UserController {
 
     @Operation(summary = "익명 유저 생성", description = "임시 익명유저 생성")
     @PostMapping("/create/anonymous")
-    public ApiResponse<String> createAnonymous() {
-        User user = userService.create(User.anonymousUser());
+    public ApiResponse<String> createAnonymous(@Valid @RequestBody AnonyMousUserCreateRequest request) {
+        User user = userService.create(User.anonymousUser(request.getDeviceInfoRequest().toEntity()), request.getPrivacyPolicyAgreementRequest().toEntity());
         return ApiResponse.success(user.getName());
     }
 
@@ -34,5 +37,12 @@ public class UserController {
     @PostMapping("/phoneNumber")
     public ApiResponse<UserResponse> updatePhoneNumber(@Valid @RequestBody UserPhoneNumberRequest request) {
         return ApiResponse.success(UserResponse.fromEntity(userService.updatePhoneNumber(request.getPhoneNumber(), request.getUsername())));
+    }
+
+    @Operation(summary = "재발급 FCM토큰 수정", description = "기존 토큰값과 다를 시 update하는 API  요청성공 - true, 실패 - exception")
+    @PostMapping("/token")
+    public ApiResponse<Boolean> updateToken(@Valid @RequestBody UserTokenRequest request) {
+        userService.updateToken(request.getUsername(), request.getNewToken(), request.getBeforeToken());
+        return ApiResponse.success(true);
     }
 }

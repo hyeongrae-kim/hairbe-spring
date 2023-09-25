@@ -2,7 +2,7 @@ name: Spring CI / CD
 
 on:
   push:
-    branches: [ "dev" ]
+    branches: [ "dev" ,"main" ]
 
 env:
   DOCKER_IMAGE_DEV: ghcr.io/${{ github.actor }}/hair-backend/dev
@@ -40,6 +40,30 @@ jobs:
           echo "${{ secrets.APPLICATION_PROPERTIES_DEV }}" > ./application-dev.properties
         shell: bash
 
+      - name: Create FCM.json
+        if: contains(github.ref, 'dev')
+        run: |
+          cd ./src/main/resources
+          touch ./adminSdk.json
+          echo '${{ secrets.NOTIFICATION_FCM_DEV }}' > ./adminSdk.json
+        shell: bash
+
+      - name: Create FCM.json
+        if: contains(github.ref, 'main')
+        run: |
+          cd ./src/main/resources
+          touch ./adminSdk.json
+          echo '${{ secrets.NOTIFICATION_FCM_PROD }}' > ./adminSdk.json
+        shell: bash
+
+      - name: Create application-prod.properties
+        if: contains(github.ref, 'main')
+        run: |
+          cd ./src/main/resources
+          touch ./application-prod.properties
+          echo "${{ secrets.APPLICATION_PROPERTIES_PROD }}" > ./application-prod.properties
+        shell: bash
+
       - name: Build with Gradle
         run: ./gradlew clean build
 
@@ -50,23 +74,55 @@ jobs:
       - name: Docker build and push registry to dev
         if: contains(github.ref, 'dev')
         run: |
-          docker build -f Dockerfile-dev -t ${{ env.DOCKER_IMAGE_DEV }} .
+          docker build \
+          -f Dockerfile-dev -t ${{ env.DOCKER_IMAGE_DEV }} \
+          .
           docker push ${{ env.DOCKER_IMAGE_DEV }}
-          
+
+      - name: Docker build and push registry to prod
+        if: contains(github.ref, 'main')
+        run: |
+          docker build \
+          -f Dockerfile-prod -t ${{ env.DOCKER_IMAGE_PROD }} \
+          .
+          docker push ${{ env.DOCKER_IMAGE_PROD }}      
+
       - name: Deploy to Dev Server
         uses: appleboy/ssh-action@master
         id: deploy-dev
         if: contains(github.ref, 'dev')
         with:
-            host: ${{secrets.DEV_SERVER_IP}}
-            username: ${{secrets.DEV_SERVER_USER_NAME}}
-            key: ${{secrets.DEV_SERVER_SSH_KEY}}
-            port: ${{secrets.DEV_SERVER_SSH_PORT}}
-            script: |
-                echo "${{ secrets.GHCR_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-                docker rm -f $(docker ps -q -a)
-                docker pull ${{ env.DOCKER_IMAGE_DEV }}
-                nohup docker run \
-                -p 8080:8080 \
-                ${{ env.DOCKER_IMAGE_DEV }} \
-                > nohup.out 2>&1 &
+          host: ${{secrets.DEV_SERVER_IP}}
+          username: ${{secrets.DEV_SERVER_USER_NAME}}
+          key: ${{secrets.DEV_SERVER_SSH_KEY}}
+          port: ${{secrets.DEV_SERVER_SSH_PORT}}
+          script: |
+            echo "${{ secrets.GHCR_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+            docker rmi -f ${{ env.DOCKER_IMAGE_DEV }}:latest
+            docker rm -f devspring
+            docker pull ${{ env.DOCKER_IMAGE_DEV }}:latest
+            nohup docker run \
+            -d --network dev \
+            -p 8080:8080 --name devspring \
+            ${{ env.DOCKER_IMAGE_DEV }} \
+            > nohup.out 2>&1 &
+
+
+      - name: Deploy to Prod Server
+        uses: appleboy/ssh-action@master
+        id: deploy-prod
+        if: contains(github.ref, 'main')
+        with:
+          host: ${{secrets.PROD_SERVER_IP}}
+          username: ${{secrets.PROD_SERVER_USER_NAME}}
+          key: ${{secrets.PROD_SERVER_SSH_KEY}}
+          port: ${{secrets.PROD_SERVER_SSH_PORT}}
+          script: |
+            echo "${{ secrets.GHCR_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+            docker rmi -f ${{ env.DOCKER_IMAGE_PROD }}
+            docker rm -f spring
+            docker pull ${{ env.DOCKER_IMAGE_PROD }}
+            nohup docker run \
+            -p 8080:8080 --name spring \
+            ${{ env.DOCKER_IMAGE_PROD }} \
+            > nohup.out 2>&1 &

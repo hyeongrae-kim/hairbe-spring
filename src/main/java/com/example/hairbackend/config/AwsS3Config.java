@@ -27,5 +27,4 @@ public class AwsS3Config {
                 .withRegion(region)
                 .build();
     }
-
 }

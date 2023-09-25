@@ -16,4 +16,4 @@ public enum HairLength {
     public String getName() {
         return name();
     }
-    }
+}

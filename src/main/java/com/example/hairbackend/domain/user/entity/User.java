@@ -1,9 +1,7 @@
 package com.example.hairbackend.domain.user.entity;
 
 import com.example.hairbackend.domain.common.BaseEntity;
-import com.example.hairbackend.domain.face.entity.FaceImage;
-import com.example.hairbackend.domain.face.entity.FaceRatio;
-import com.example.hairbackend.domain.report.entity.DetailReport;
+import com.example.hairbackend.domain.report.entity.FaceAnalysisReport;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Builder;
 import lombok.Getter;
@@ -31,21 +29,33 @@ public class User extends BaseEntity {
     @JsonIgnore
     private Role authorities;
 
+    @Embedded
+    private DeviceInfo deviceInfo;
+
+    @OneToOne(mappedBy = "user")
+    private PrivacyPolicyAgreement privacyPolicyAgreement;
+
     private String phoneNumber;
 
     @OneToMany(mappedBy = "user")
-    private List<DetailReport> detailReports = new ArrayList<>();
+    private final List<FaceAnalysisReport> faceAnalysisReportList = new ArrayList<>();
 
     @Builder
-    public User(String name, String password, Role authorities) {
+    public User(String name, String password, Role authorities, DeviceInfo deviceInfo) {
         this.name = name;
         this.password = password;
         this.authorities = authorities;
+        this.deviceInfo = deviceInfo;
     }
 
     public User updatePassword(String password){
         this.password = password;
         return this;
+    }
+    // 따라서 사용자 검사 결과인 UserFaceAnalysisResults 를 연결
+    public void addFaceAnalysisReport(FaceAnalysisReport faceAnalysisReport) {
+        this.faceAnalysisReportList.add(faceAnalysisReport);
+        faceAnalysisReport.setUser(this);
     }
 
     public User updatePhoneNumber(String phoneNumber){
@@ -53,17 +63,18 @@ public class User extends BaseEntity {
         return this;
     }
 
-    public void addDetailReport(DetailReport detailReport){
-        this.detailReports.add(detailReport);
-        detailReport.setUser(this);
+    public User updateToken(String token){
+        this.deviceInfo.token = token;
+        return this;
     }
 
 
-    public static User anonymousUser(){
+    public static User anonymousUser(DeviceInfo deviceInfo){
         String name = String.valueOf(UUID.randomUUID());
         return User.builder()
                 .name(name)
                 .authorities(Role.ANONYMOUS)
+                .deviceInfo(deviceInfo)
                 .build();
     }
 }
