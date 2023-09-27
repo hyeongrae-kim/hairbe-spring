@@ -1,6 +1,5 @@
 package com.example.hairbackend.application.report.dto;
 
-import com.example.hairbackend.domain.face.entity.FaceAnalysis;
 import com.example.hairbackend.domain.report.entity.*;
 import lombok.*;
 

@@ -1,7 +1,7 @@
 package com.example.hairbackend.application.report;
 
-import com.example.hairbackend.domain.face.entity.Enum.FaceLengthType;
-import com.example.hairbackend.domain.face.entity.Enum.FaceShapeType;
+import com.example.hairbackend.domain.analysisFace.entity.Enum.FaceLengthType;
+import com.example.hairbackend.domain.analysisFace.entity.Enum.FaceShapeType;
 import com.example.hairbackend.domain.report.entity.FaceShapeReport;
 import com.example.hairbackend.domain.report.repository.FaceShapeReportRepository;
 import com.example.hairbackend.domain.report.service.PartReportService;

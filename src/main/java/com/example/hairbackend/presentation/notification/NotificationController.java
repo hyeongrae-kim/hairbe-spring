@@ -1,6 +1,6 @@
 package com.example.hairbackend.presentation.notification;
 
-import com.example.hairbackend.domain.notification.service.NotificationService;
+import com.example.hairbackend.domain.notification.NotificationService;
 import com.example.hairbackend.domain.user.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;

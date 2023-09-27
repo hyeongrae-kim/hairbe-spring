@@ -2,6 +2,7 @@ plugins {
 	id 'java'
 	id 'org.springframework.boot' version '2.7.13'
 	id 'io.spring.dependency-management' version '1.0.15.RELEASE'
+	id "io.sentry.jvm.gradle" version "3.12.0"
 }
 
 group = 'com.example'
@@ -20,17 +21,31 @@ configurations {
 repositories {
 	mavenCentral()
 }
-
+sentry {
+	includeSourceContext = true
+	org = "hairbe"
+	projectName = "java-spring-boot"
+	authToken ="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"
+}
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-security'
+	implementation 'org.springframework.boot:spring-boot-starter-oauth2-client'
+	implementation group: 'io.sentry', name: 'sentry', version: '6.29.0'
+//	implementation 'org.flywaydb:flyway-mysql'
+//	implementation 'io.sentry:sentry-spring-boot-starter'
 //	implementation 'io.jsonwebtoken:jjwt:0.11.5'
 	implementation 'org.springframework.cloud:spring-cloud-starter-aws:2.2.6.RELEASE'
+	implementation 'org.springframework.boot:spring-boot-starter-webflux'
 	implementation 'com.google.firebase:firebase-admin:8.1.0'
 	implementation 'org.springdoc:springdoc-openapi-ui:1.6.15'
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
 	implementation 'org.springframework.boot:spring-boot-starter-web'
 	implementation 'org.springframework.boot:spring-boot-starter-aop'
+	implementation 'org.springframework.kafka:spring-kafka'
+	implementation 'org.springframework.boot:spring-boot-starter-amqp'
+	implementation 'com.fasterxml.jackson.core:jackson-databind'
+	implementation 'org.springframework.retry:spring-retry'
 	compileOnly 'org.projectlombok:lombok'
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
 	annotationProcessor 'org.projectlombok:lombok'

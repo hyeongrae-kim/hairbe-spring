@@ -1,7 +1,6 @@
 package com.example.hairbackend.domain.report.entity;
 
-import com.example.hairbackend.domain.common.BaseEntity;
-import com.example.hairbackend.domain.face.entity.Enum.FaceEyesSizeType;
+import com.example.hairbackend.domain.analysisFace.entity.Enum.FaceEyesSizeType;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

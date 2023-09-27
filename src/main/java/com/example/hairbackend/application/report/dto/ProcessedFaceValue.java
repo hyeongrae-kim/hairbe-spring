@@ -2,8 +2,8 @@ package com.example.hairbackend.application.report.dto;
 
 // 사용자 값 확인하는데 내가 필요한 정보만으로 생성한 객체
 
-import com.example.hairbackend.domain.face.entity.Enum.*;
-import com.example.hairbackend.domain.face.entity.FaceFeature;
+import com.example.hairbackend.domain.analysisFace.entity.Enum.*;
+import com.example.hairbackend.domain.analysisFace.entity.FaceFeature;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

@@ -1,6 +1,6 @@
 package com.example.hairbackend.infrastructure.report.repository.Philtrum;
 
-import com.example.hairbackend.domain.face.entity.Enum.FacePhiltrumType;
+import com.example.hairbackend.domain.analysisFace.entity.Enum.FacePhiltrumType;
 import com.example.hairbackend.domain.report.entity.FacePhiltrumReport;
 import org.springframework.data.jpa.repository.JpaRepository;
 

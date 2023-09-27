@@ -1,7 +1,7 @@
 package com.example.hairbackend.infrastructure.report.repository.Temple;
 
 import com.example.hairbackend.domain.common.exception.ReportNotFoundException;
-import com.example.hairbackend.domain.face.entity.Enum.FaceTempleType;
+import com.example.hairbackend.domain.analysisFace.entity.Enum.FaceTempleType;
 import com.example.hairbackend.domain.report.entity.FaceTempleReport;
 import com.example.hairbackend.domain.report.repository.FaceTempleReportRepository;
 import lombok.RequiredArgsConstructor;

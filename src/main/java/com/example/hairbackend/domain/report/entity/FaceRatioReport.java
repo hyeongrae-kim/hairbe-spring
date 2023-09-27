@@ -1,6 +1,6 @@
 package com.example.hairbackend.domain.report.entity;
 
-import com.example.hairbackend.domain.face.entity.Enum.FaceRatioType;
+import com.example.hairbackend.domain.analysisFace.entity.Enum.FaceRatioType;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

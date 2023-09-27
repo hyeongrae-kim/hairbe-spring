@@ -1,7 +1,7 @@
 package com.example.hairbackend.infrastructure.report.repository.Philtrum;
 
 import com.example.hairbackend.domain.common.exception.ReportNotFoundException;
-import com.example.hairbackend.domain.face.entity.Enum.FacePhiltrumType;
+import com.example.hairbackend.domain.analysisFace.entity.Enum.FacePhiltrumType;
 import com.example.hairbackend.domain.report.entity.FacePhiltrumReport;
 import com.example.hairbackend.domain.report.repository.FacePhiltrumReportRepository;
 import lombok.RequiredArgsConstructor;
