@@ -35,7 +35,7 @@ public class LoggingAspect {
         ObjectMapper objectMapper = new ObjectMapper();
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();
         log.info("[LOG-REQUEST] Class Method: {}.{}", joinPoint.getTarget().getClass().getSimpleName(), joinPoint.getSignature().getName());
-        if (request.getContentType().toLowerCase().contains("multipart/form-data")) {
+        if (request.getContentType() != null && request.getContentType().toLowerCase().contains("multipart/form-data")) {
             log.info("[LOG-REQUEST] Request Body: {}", Arrays.toString(joinPoint.getArgs()));
         }
         else {
