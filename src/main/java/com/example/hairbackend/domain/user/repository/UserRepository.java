@@ -12,4 +12,6 @@ public interface UserRepository{
     boolean existsByUserNameAndToken(String name, String token);
     List<User> findByPrivacyPolicyAgreementAdvertisementConsent(Boolean state);
 
+    List<String> findTokenAll();
+
 }

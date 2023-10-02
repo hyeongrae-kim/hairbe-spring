@@ -58,6 +58,10 @@ public class User extends BaseEntity {
         faceAnalysisReport.setUser(this);
     }
 
+    public String getToken(){
+        return deviceInfo.getToken();
+    }
+
     public User updatePhoneNumber(String phoneNumber){
         this.phoneNumber = phoneNumber;
         return this;
