@@ -9,9 +9,11 @@ import com.example.hairbackend.infrastructure.messaging.rabbitmq.EditorRabbitMqP
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.sun.jdi.request.DuplicateRequestException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -21,6 +23,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 
 @Service
 @Slf4j
@@ -31,6 +34,7 @@ public class EditToolWebuiService {
     private final FileServerService fileServerService;
     private final HairStickerRepository hairStickerRepository;
     private final UserRepository userRepository;
+    private final RedisTemplate<String, String> redisTemplate;
 
     @Value("${server.hair.editTool.url}")
     private String url;
@@ -104,6 +108,7 @@ public class EditToolWebuiService {
     }
 
     public void editHairBangSend(String imgName,String userName,String token){
+        isDuplicatedRequest(imgName);
         userRepository.existsByUserNameAndToken(userName,token);
 
         String oriUrl = bucketUploadName(HairStickerPart.BANG,imgName,"ori");
@@ -134,5 +139,14 @@ public class EditToolWebuiService {
     }
     private String bucketResultName(HairStickerPart part, String imgName){
         return part+"/result/"+imgName+"_result.png";
+    }
+
+    private void isDuplicatedRequest(String requestKey) {
+        String requestIdentifier = "user:" + requestKey;
+        if (redisTemplate.hasKey(requestIdentifier)) {
+            throw new DuplicateRequestException("Duplicate request detected for user: " + requestKey);
+        } else {
+            redisTemplate.opsForValue().set(requestIdentifier, "processed", 4, TimeUnit.SECONDS);
+        }
     }
 }
