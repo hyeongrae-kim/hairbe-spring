@@ -9,7 +9,7 @@ public interface EffectOfStyleRepository {
 
     EffectOfStyle findById(Long effectOfStyleId);
     List<EffectOfStyle> findAll();
-//    List<EffectOfStyle> getEffectsByCategory(Category category);
+
     List<EffectOfStyle> findAllByHairStyle(HairStyle hairStyle);
 
     List<EffectOfStyle> findAllAndDescriptionByHairStyle(HairStyle hairStyle);

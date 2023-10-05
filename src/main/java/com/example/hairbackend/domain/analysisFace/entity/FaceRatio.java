@@ -31,15 +31,4 @@ public class FaceRatio {
         this.eyesRatio = eyesRatio;
         this.philtrumRatio = philtrumRatio;
     }
-
-    public void update(FaceRatio faceRatio){
-        this.upperFace = upperFace;
-        this.midFace = midFace;
-        this.lowerFace = lowerFace;
-        this.templeRatio = templeRatio;
-        this.faceWidth = faceWidth;
-        this.faceHeight = faceHeight;
-        this.eyesRatio = eyesRatio;
-        this.philtrumRatio = philtrumRatio;
-    }
 }
