@@ -35,10 +35,11 @@ public class LoggingAspect {
         ObjectMapper objectMapper = new ObjectMapper();
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();
         log.info("[LOG-REQUEST] Class Method: {}.{}", joinPoint.getTarget().getClass().getSimpleName(), joinPoint.getSignature().getName());
-        log.info("[LOG-REQUEST] Request Body: {}", objectMapper.writeValueAsString(joinPoint.getArgs()));
+        if (request.getContentType() != null && request.getContentType().toLowerCase().contains("multipart/form-data")) {
+            log.info("[LOG-REQUEST] Request Body: {}", Arrays.toString(joinPoint.getArgs()));
+        }
+        else {
+            log.info("[LOG-REQUEST] Request Body: {}", objectMapper.writeValueAsString(joinPoint.getArgs()));
+        }
     }
-//    @AfterReturning(pointcut = "controllerMethods()", returning = "response")
-//    public void loggingResponse(JoinPoint joinPoint, Object response) {
-//        log.info("[LOG-RESPONSE] Response: {}", response.toString());
-//    }
 }
