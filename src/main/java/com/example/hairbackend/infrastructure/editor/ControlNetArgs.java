@@ -1,33 +1,28 @@
 package com.example.hairbackend.infrastructure.editor;
 
-import com.example.hairbackend.common.CustomMultipartFile;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.core.io.ByteArrayResource;
-import org.springframework.web.multipart.MultipartFile;
-
-import java.io.IOException;
 
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
 @Slf4j
 public class ControlNetArgs {
-    public String input_image;
-    public String module;
-    public String model;
-    public double weight;
-    public String resize_mode;
-    public boolean pixel_perfect;
-    public boolean enable;
-    public int threshold_a;
-    public int threshold_b;
+    private String input_image;
+    private String module;
+    private String model;
+    private double weight;
+    private String resize_mode;
+    private boolean pixel_perfect;
+    private boolean enable;
+    private int threshold_a;
+    private int threshold_b;
     public int guidance;
-    public int guidance_start;
-    public int guidance_end;
-    public String control_mode;
+    private int guidance_start;
+    private int guidance_end;
+    private String control_mode;
 
     public void setCannyImage(String cannyImg, Long imgSize){
         this.input_image = cannyImg;
