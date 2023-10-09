@@ -63,6 +63,11 @@ public class User extends BaseEntity {
         return this;
     }
 
+    public User updateToken(String token){
+        this.deviceInfo.token = token;
+        return this;
+    }
+
 
     public static User anonymousUser(DeviceInfo deviceInfo){
         String name = String.valueOf(UUID.randomUUID());

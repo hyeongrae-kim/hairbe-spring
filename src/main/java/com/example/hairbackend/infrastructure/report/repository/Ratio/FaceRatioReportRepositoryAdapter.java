@@ -1,7 +1,7 @@
 package com.example.hairbackend.infrastructure.report.repository.Ratio;
 
 import com.example.hairbackend.domain.common.exception.ReportNotFoundException;
-import com.example.hairbackend.domain.face.entity.Enum.FaceRatioType;
+import com.example.hairbackend.domain.analysisFace.entity.Enum.FaceRatioType;
 import com.example.hairbackend.domain.report.entity.FaceRatioReport;
 import com.example.hairbackend.domain.report.repository.FaceRatioReportRepository;
 import lombok.RequiredArgsConstructor;

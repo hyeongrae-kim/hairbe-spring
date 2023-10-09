@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class ControlNetScript {
     @JsonProperty("args")
-    public ControlNetArgs[] args;
+    private ControlNetArgs[] args;
 
     public void setControlNetArg(ControlNetArgs[] arg){
         this.args = arg;

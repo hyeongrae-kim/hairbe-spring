@@ -10,8 +10,7 @@ public interface UserService {
     User getUserByName(String name);
     boolean existsUserByName(String name);
     void duplicatedName(String name);
-
     List<String> getTokenListByAdvertisementConsent();
-
     User updatePhoneNumber(String phoneNumber,String username);
+    User updateToken(String username, String newToken, String beforeToken);
 }

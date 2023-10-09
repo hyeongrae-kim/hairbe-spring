@@ -1,6 +1,6 @@
 package com.example.hairbackend.infrastructure;
 
-import com.example.hairbackend.application.face.dto.FaceImageAnalysisApiRequest;
+import com.example.hairbackend.application.analysisFace.dto.FaceImageAnalysisApiRequest;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.*;

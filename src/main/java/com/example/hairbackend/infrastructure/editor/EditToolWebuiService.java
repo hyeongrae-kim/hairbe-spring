@@ -3,6 +3,7 @@ import com.example.hairbackend.domain.common.service.FileServerService;
 import com.example.hairbackend.domain.editor.HairSticker;
 import com.example.hairbackend.domain.editor.HairStickerPart;
 import com.example.hairbackend.domain.editor.HairStickerRepository;
+import com.example.hairbackend.domain.user.repository.UserRepository;
 import com.example.hairbackend.infrastructure.messaging.Message;
 import com.example.hairbackend.infrastructure.messaging.rabbitmq.EditorRabbitMqProducer;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -29,6 +30,7 @@ public class EditToolWebuiService {
     private final EditorRabbitMqProducer editorRabbitMqProducer;
     private final FileServerService fileServerService;
     private final HairStickerRepository hairStickerRepository;
+    private final UserRepository userRepository;
 
     @Value("${server.hair.editTool.url}")
     private String url;
@@ -62,7 +64,7 @@ public class EditToolWebuiService {
         return mono;
     }
 
-    public Mono<String> editHairBangAsync(String originalImg, String maskImg, String cannyImg, Long imgSize) throws JsonProcessingException {
+    public Mono<String> editHairBangAsync(String originalImg, String maskImg, String cannyImg, Long imgSize) {
         EditToolBangRequests bangReq = EditToolBangRequests.create(
                 new String[]{originalImg},maskImg,cannyImg,imgSize
         );
@@ -98,11 +100,11 @@ public class EditToolWebuiService {
     }
 
     public boolean resultImgExist(HairStickerPart part, String imgName){
-        return fileServerService.fileExists(bucket,bucketResultName(part,imgName));
+        return fileServerService.isFileExists(bucket,bucketResultName(part,imgName));
     }
 
     public void editHairBangSend(String imgName,String userName,String token){
-        String storgeUrl = "https://"+bucket+".s3."+region+".amazonaws.com";
+        userRepository.existsByUserNameAndToken(userName,token);
 
         String oriUrl = bucketUploadName(HairStickerPart.BANG,imgName,"ori");
         String maskUrl = bucketUploadName(HairStickerPart.BANG,imgName,"mask");

@@ -9,7 +9,7 @@ public interface UserRepository{
     boolean existsByName(String name);
     User save(User user);
     User findById(Long id);
-
+    boolean existsByUserNameAndToken(String name, String token);
     List<User> findByPrivacyPolicyAgreementAdvertisementConsent(Boolean state);
 
 }
