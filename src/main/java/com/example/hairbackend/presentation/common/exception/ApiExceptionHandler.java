@@ -2,6 +2,7 @@ package com.example.hairbackend.presentation.common.exception;
 
 import com.example.hairbackend.domain.common.exception.*;
 import com.example.hairbackend.presentation.common.ApiResponse;
+import com.sun.jdi.request.DuplicateRequestException;
 import io.sentry.Sentry;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.BindingResult;
@@ -13,7 +14,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ResponseStatus(HttpStatus.CONFLICT)
     @ExceptionHandler(DuplicateUserNameException.class)
     public ApiResponse<Object> handler(DuplicateUserNameException e) {
         Sentry.captureException(e);
@@ -71,5 +72,12 @@ public class ApiExceptionHandler {
         FieldError fieldError = bindingResult.getFieldError();
         Sentry.captureException(e);
         return ApiResponse.fail("B001", fieldError.getDefaultMessage());
+    }
+
+    @ResponseStatus(HttpStatus.CONFLICT)
+    @ExceptionHandler(HairBookNotFoundException.class)
+    public ApiResponse<Object> handler(DuplicateRequestException e) {
+        Sentry.captureException(e);
+        return ApiResponse.fail("E100", e.getMessage());
     }
 }
