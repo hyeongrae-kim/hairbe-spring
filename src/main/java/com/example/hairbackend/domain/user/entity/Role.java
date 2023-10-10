@@ -1,7 +1,13 @@
 package com.example.hairbackend.domain.user.entity;
 
-import javax.servlet.http.HttpSession;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
+@Getter
+@RequiredArgsConstructor
 public enum Role {
-    ANONYMOUS, USER
+    ANONYMOUS("ROLE_ANONYMOUS"),
+    USER("ROLE_USER");
+
+    private final String key;
 }

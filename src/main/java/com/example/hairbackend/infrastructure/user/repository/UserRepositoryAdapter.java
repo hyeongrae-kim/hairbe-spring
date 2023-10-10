@@ -25,6 +25,11 @@ public class UserRepositoryAdapter implements UserRepository {
     }
 
     @Override
+    public Optional<User> findByEmail(String email) {
+        return jpaUserRepository.findByEmail(email);
+    }
+
+    @Override
     public boolean existsByUserNameAndToken(String name, String token){
         if (!jpaUserRepository.existsByNameAndDeviceInfoToken(name, token)) {
             throw new IncorrectAccessException("잘못된 접근입니다. - 사용자를 찾을 수 없습니다.");

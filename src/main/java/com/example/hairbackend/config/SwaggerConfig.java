@@ -3,9 +3,12 @@ package com.example.hairbackend.config;
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.security.*;
 import org.springdoc.core.GroupedOpenApi;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
+import java.util.Arrays;
 
 
 @Configuration
@@ -57,12 +60,40 @@ public class SwaggerConfig {
                 .build();
     }
 
-    @Bean // swagger 기본 정보
+    @Bean // swagger 문서 그룹화
+    public GroupedOpenApi test() {
+        return GroupedOpenApi.builder()
+                .group("test-api")
+                .pathsToMatch("/login/**")
+                .build();
+    }
+
+    @Bean
     public OpenAPI openAPI() {
+        Info info = new Info()
+                .title("HaiR Backend API")
+                .description("HaiR Backend 서버 API 명세서")
+                .version("v0.0.1");
+
+        OAuthFlow oAuthFlow = new OAuthFlow()
+                .tokenUrl("${spring.security.oauth2.client.token-uri}")
+                .scopes(new Scopes()
+                        .addString("read", "for read operations")
+                        .addString("write", "for write operations")
+                );
+        OAuthFlows oAuthFlows = new OAuthFlows()
+                .clientCredentials(oAuthFlow);
+
+        Components components = new Components().addSecuritySchemes("spring_oauth", new SecurityScheme()
+                .type(SecurityScheme.Type.OAUTH2)
+                .description("Oauth2 flow")
+                .flows(oAuthFlows));
+
         return new OpenAPI()
-                .components(new Components())
-                .info(new Info().title("HaiR Backend API")
-                        .description("HaiR Backend 서버 API 명세서")
-                        .version("v0.0.1"));
+                .components(components)
+                .security(Arrays.asList(new SecurityRequirement().addList("spring_oauth")))
+                .info(info)
+                ;
+
     }
 }

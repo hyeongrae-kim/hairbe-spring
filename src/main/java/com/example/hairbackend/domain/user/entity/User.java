@@ -6,8 +6,11 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
 import javax.persistence.*;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -20,6 +23,7 @@ public class User extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "user_id")
     private Long id;
+    private String email;
     private String name;
     @JsonIgnore
     private String password;
@@ -37,15 +41,25 @@ public class User extends BaseEntity {
 
     private String phoneNumber;
 
+    private String provider;
+
     @OneToMany(mappedBy = "user")
     private final List<FaceAnalysisReport> faceAnalysisReportList = new ArrayList<>();
 
+    private LocalDateTime lastLoginDate;
+
     @Builder
-    public User(String name, String password, Role authorities, DeviceInfo deviceInfo) {
+    public User(String email, String name, String password, Role authorities, DeviceInfo deviceInfo, String provider) {
+        this.email = email;
         this.name = name;
         this.password = password;
         this.authorities = authorities;
         this.deviceInfo = deviceInfo;
+        this.provider = provider;
+    }
+
+    public GrantedAuthority getAuthority() {
+        return new SimpleGrantedAuthority(authorities.getKey());
     }
 
     public User updatePassword(String password){
@@ -66,6 +80,10 @@ public class User extends BaseEntity {
     public User updateToken(String token){
         this.deviceInfo.token = token;
         return this;
+    }
+
+    public void updateLastLoginDate(){
+        this.lastLoginDate = LocalDateTime.now();
     }
 
 

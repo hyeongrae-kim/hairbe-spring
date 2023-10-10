@@ -8,6 +8,7 @@ import java.util.Optional;
 
 public interface JpaUserRepository extends JpaRepository<User, Long> {
     Optional<User> findByName(String name);
+    Optional<User> findByEmail(String email);
     boolean existsByName(String name);
     boolean existsByNameAndDeviceInfoToken(String name, String token);
     List<User> findByPrivacyPolicyAgreementAdvertisementConsent(Boolean state);
