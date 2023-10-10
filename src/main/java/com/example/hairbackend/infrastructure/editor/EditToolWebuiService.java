@@ -68,7 +68,7 @@ public class EditToolWebuiService {
         return mono;
     }
 
-    public Mono<String> editHairBangAsync(String originalImg, String maskImg, String cannyImg, Long imgSize) throws JsonProcessingException {
+    public Mono<String> editHairBangAsync(String originalImg, String maskImg, String cannyImg, Long imgSize) {
         EditToolBangRequests bangReq = EditToolBangRequests.create(
                 new String[]{originalImg},maskImg,cannyImg,imgSize
         );

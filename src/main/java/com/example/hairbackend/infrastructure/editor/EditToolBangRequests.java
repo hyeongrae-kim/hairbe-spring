@@ -7,28 +7,28 @@ import lombok.NoArgsConstructor;
 @Getter
 @NoArgsConstructor
 public class EditToolBangRequests {
-    public final String sd_model_checkpoint = "realisticVisionV51_v51VAE";
-    public String prompt;
-    public String negative_prompt;
-    public String[] init_images;
-    public String mask;
-    public final int resize_mode = 1;
-    public int mask_blur;
-    public final int inpainting_mask_invert = 0;
-    public final int inpainting_fill = 1;
-    public final int inpaint_full_res = 0;
-    public int inpaint_full_res_padding;
-    public String sampler_index;
-    public int steps;
-    public int width;
-    public int height;
-    public final int batch_count = 1;
-    public final int batch_size = 1;
-    public double cfg_scale;
-    public double denoising_strength;
-    public final int seed = -1;
+    private final String sd_model_checkpoint = "realisticVisionV51_v51VAE";
+    private String prompt;
+    private String negative_prompt;
+    private String[] init_images;
+    private String mask;
+    private final int resize_mode = 1;
+    private int mask_blur;
+    private final int inpainting_mask_invert = 0;
+    private final int inpainting_fill = 1;
+    private final int inpaint_full_res = 0;
+    private int inpaint_full_res_padding;
+    private String sampler_index;
+    private int steps;
+    private int width;
+    private int height;
+    private final int batch_count = 1;
+    private final int batch_size = 1;
+    private double cfg_scale;
+    private double denoising_strength;
+    private final int seed = -1;
     @JsonProperty("alwayson_scripts")
-    public AlwaysonScripts alwayson_scripts;
+    private AlwaysonScripts alwayson_scripts;
 
     public static EditToolBangRequests create(String[] originalImg, String maskImg, String cannyImg, Long imgSize){
         EditToolBangRequests req = new EditToolBangRequests();
