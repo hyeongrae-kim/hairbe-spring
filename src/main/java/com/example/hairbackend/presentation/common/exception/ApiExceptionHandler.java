@@ -75,7 +75,7 @@ public class ApiExceptionHandler {
     }
 
     @ResponseStatus(HttpStatus.CONFLICT)
-    @ExceptionHandler(HairBookNotFoundException.class)
+    @ExceptionHandler(DuplicateRequestException.class)
     public ApiResponse<Object> handler(DuplicateRequestException e) {
         Sentry.captureException(e);
         return ApiResponse.fail("E100", e.getMessage());
