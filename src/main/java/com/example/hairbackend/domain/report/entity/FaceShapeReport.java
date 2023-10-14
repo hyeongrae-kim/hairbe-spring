@@ -28,4 +28,5 @@ public class FaceShapeReport {
     private String name;
     @Column(length = 1000)
     private String description;
+    private String language;
 }

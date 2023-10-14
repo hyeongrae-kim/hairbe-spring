@@ -28,4 +28,6 @@ public class DescriptionOfEffect {
     private String subMessageForToAvoid;
     @Column(length = 2000)
     private String MessageForToAvoid;
+
+    private String language;
 }

@@ -63,4 +63,6 @@ public class EffectOfStyle {
     private Float isPhiltrumLong;
     // 관자놀이 여백 긴지
     private Float isTempleWide;
+
+    private String language;
 }

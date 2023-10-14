@@ -25,4 +25,5 @@ public class FaceRatioReport {
 
     @Column(length = 1000)
     private String description;
+    private String language;
 }

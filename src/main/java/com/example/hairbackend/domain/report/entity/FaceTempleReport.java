@@ -23,4 +23,5 @@ public class FaceTempleReport {
     private String title;
     @Column(length = 1000)
     private String description;
+    private String language;
 }

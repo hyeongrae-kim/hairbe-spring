@@ -8,4 +8,5 @@ import lombok.NoArgsConstructor;
 public class CreateAnalysisReportRequest {
     String username;
     Long analysisFaceId;
+    String language;
 }
