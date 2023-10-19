@@ -40,12 +40,18 @@ public class User extends BaseEntity {
     @OneToMany(mappedBy = "user")
     private final List<FaceAnalysisReport> faceAnalysisReportList = new ArrayList<>();
 
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "language")
+    private Language language;
+
     @Builder
-    public User(String name, String password, Role authorities, DeviceInfo deviceInfo) {
+    public User(String name, String password, Role authorities, DeviceInfo deviceInfo, Language language) {
         this.name = name;
         this.password = password;
         this.authorities = authorities;
         this.deviceInfo = deviceInfo;
+        this.language = language;
     }
 
     public User updatePassword(String password){
@@ -69,12 +75,13 @@ public class User extends BaseEntity {
     }
 
 
-    public static User anonymousUser(DeviceInfo deviceInfo){
+    public static User anonymousUser(DeviceInfo deviceInfo,Language language){
         String name = String.valueOf(UUID.randomUUID());
         return User.builder()
                 .name(name)
                 .authorities(Role.ANONYMOUS)
                 .deviceInfo(deviceInfo)
+                .language(language)
                 .build();
     }
 }

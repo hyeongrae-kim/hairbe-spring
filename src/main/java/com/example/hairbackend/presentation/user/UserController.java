@@ -23,7 +23,7 @@ public class UserController {
     @Operation(summary = "익명 유저 생성", description = "임시 익명유저 생성")
     @PostMapping("/create/anonymous")
     public ApiResponse<String> createAnonymous(@Valid @RequestBody AnonyMousUserCreateRequest request) {
-        User user = userService.create(User.anonymousUser(request.getDeviceInfoRequest().toEntity()), request.getPrivacyPolicyAgreementRequest().toEntity());
+        User user = userService.create(User.anonymousUser(request.getDeviceInfoRequest().toEntity(),request.getLanguage()), request.getPrivacyPolicyAgreementRequest().toEntity());
         return ApiResponse.success(user.getName());
     }
 

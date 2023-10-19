@@ -53,6 +53,11 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
     public FaceAnalysisReportDto create(String username, Long analysisFaceId) {
         User user = userRepository.findByName(username);
         FaceAnalysis faceAnalysis = faceAnalysisRepository.findById(analysisFaceId);
+        /* 안넣어도 될것같지만 혹시모르니 검증 추가 */
+        if (faceAnalysis.getUser().getId() != user.getId()){
+            throw new RuntimeException("잘못된 접근입니다.");
+        }
+
         // 1. FaceAnalysis 에서 불필요한 값 정제
         ProcessedFaceValue processedFaceValue = ProcessedFaceValue.from(faceAnalysis.getFaceFeature());
 
