@@ -30,20 +30,17 @@ public class EditorRabbitMqConsumer {
         Map<String,String> msgData = new HashMap<>();
         msgData.put("type", "editor");
         msgData.put("img_url", message.get("img_url").toString());
+        String token = message.get("token").toString();
 
         String title = NotificationMessage.EDIT_COMPLETE_TITLE;
         String content = NotificationMessage.EDIT_COMPLETE_CONTENT;
 
-        String token = message.get("token").toString();
-
-        if (message.get("lang") != null && message.get("lang").toString().equals(Language.KO)){
+        if (message.get("language") != null && message.get("language").toString().equals(Language.KO)){
             title = NotificationMessage.EDIT_COMPLETE_TITLE_EN;
             content = NotificationMessage.EDIT_COMPLETE_CONTENT_EN;
-        }else {
-
         }
 
-        notificationService.sendNotificationWithDataMessage(token, "", NotificationMessage.EDIT_COMPLETE_TITLE, NotificationMessage.EDIT_COMPLETE_CONTENT,msgData);
+        notificationService.sendNotificationWithDataMessage(token, "", title, content,msgData);
     }
 
     private void validateMessage(LinkedHashMap message) {
