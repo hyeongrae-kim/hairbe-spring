@@ -1,6 +1,7 @@
 package com.example.hairbackend.domain.report.entity;
 
 import com.example.hairbackend.domain.analysisFace.entity.Enum.FaceRatioType;
+import com.example.hairbackend.domain.user.entity.Language;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -25,5 +26,7 @@ public class FaceRatioReport {
 
     @Column(length = 1000)
     private String description;
-    private String language;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "language")
+    private Language language;
 }

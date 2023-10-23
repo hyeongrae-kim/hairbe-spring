@@ -1,4 +1,4 @@
-package com.example.hairbackend.application.report.dto;
+package com.example.hairbackend.application.report;
 
 import com.example.hairbackend.domain.hair.entity.Enum.HairStyle;
 import lombok.*;

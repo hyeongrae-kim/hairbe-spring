@@ -7,6 +7,7 @@ import com.example.hairbackend.domain.report.entity.FaceShapeReport;
 import com.example.hairbackend.domain.report.entity.FaceAnalysisReport;
 import com.example.hairbackend.domain.report.service.FaceAnalysisReportService;
 import com.example.hairbackend.domain.report.service.PartReportService;
+import com.example.hairbackend.domain.user.entity.Language;
 import com.example.hairbackend.presentation.common.ApiResponse;
 import com.example.hairbackend.presentation.report.request.CreateAnalysisReportRequest;
 import com.example.hairbackend.presentation.report.response.UserFaceAnalysisResultsResponse;
@@ -28,8 +29,9 @@ public class ReportController {
     @Operation(summary = "요약보고서 조회", description = "공유용 요약보고서 조회")
     @GetMapping("/part")
     public ApiResponse getFaceShapeReport(@RequestParam(value = "faceLengthType") FaceLengthType faceLengthType,
-                                       @RequestParam(value = "faceShapeType") FaceShapeType faceShapeType){
-        FaceShapeReport faceShapeReport = partReportService.getPartReport(faceLengthType, faceShapeType);
+                                          @RequestParam(value = "faceShapeType") FaceShapeType faceShapeType,
+                                          @RequestParam(value = "language", required = false, defaultValue = "KO")Language language){
+        FaceShapeReport faceShapeReport = partReportService.getPartReport(faceLengthType, faceShapeType, language);
         return ApiResponse.success(PartReportResponse.fromEntity(faceShapeReport));
     }
 

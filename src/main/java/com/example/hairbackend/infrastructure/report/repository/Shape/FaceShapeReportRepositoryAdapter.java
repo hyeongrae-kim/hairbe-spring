@@ -5,6 +5,7 @@ import com.example.hairbackend.domain.analysisFace.entity.Enum.FaceLengthType;
 import com.example.hairbackend.domain.analysisFace.entity.Enum.FaceShapeType;
 import com.example.hairbackend.domain.report.entity.FaceShapeReport;
 import com.example.hairbackend.domain.report.repository.FaceShapeReportRepository;
+import com.example.hairbackend.domain.user.entity.Language;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -19,7 +20,7 @@ public class FaceShapeReportRepositoryAdapter implements FaceShapeReportReposito
     }
 
     @Override
-    public FaceShapeReport findByType(FaceShapeType faceShapeType, FaceLengthType faceLengthType) {
-        return jpaFaceShapeReportRepository.findByFaceShapeTypeAndFaceLengthType(faceShapeType, faceLengthType).orElseThrow(() -> new ReportNotFoundException("얼굴형 보고서를 찾지못했습니다."));
+    public FaceShapeReport findByType(FaceShapeType faceShapeType, FaceLengthType faceLengthType, Language language) {
+        return jpaFaceShapeReportRepository.findByFaceShapeTypeAndFaceLengthTypeAndLanguage(faceShapeType, faceLengthType, language).orElseThrow(() -> new ReportNotFoundException("얼굴형 보고서를 찾지못했습니다."));
     }
 }

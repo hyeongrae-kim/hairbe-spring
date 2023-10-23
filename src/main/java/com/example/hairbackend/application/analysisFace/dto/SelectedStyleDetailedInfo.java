@@ -1,7 +1,7 @@
 package com.example.hairbackend.application.analysisFace.dto;
 
 import com.example.hairbackend.domain.hair.entity.Enum.HairStyle;
-import com.example.hairbackend.application.report.dto.ProcessedFaceValue;
+import com.example.hairbackend.application.report.ProcessedFaceValue;
 
 import java.util.List;
 

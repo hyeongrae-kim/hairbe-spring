@@ -54,10 +54,18 @@ public class User extends BaseEntity {
         this.language = language;
     }
 
+    public Language getLanguage(){
+        if (this.language == null){
+            return Language.KO;
+        }
+        return this.language;
+    }
+
     public User updatePassword(String password){
         this.password = password;
         return this;
     }
+
     // 따라서 사용자 검사 결과인 UserFaceAnalysisResults 를 연결
     public void addFaceAnalysisReport(FaceAnalysisReport faceAnalysisReport) {
         this.faceAnalysisReportList.add(faceAnalysisReport);
