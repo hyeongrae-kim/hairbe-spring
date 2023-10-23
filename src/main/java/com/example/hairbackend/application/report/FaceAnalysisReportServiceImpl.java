@@ -228,151 +228,23 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
         return effectedBy;
     }
 
+
     // 각 효과별 사용자의 얼굴 특징에 맞게 점수 계산
     private Float calculateEffectScore(ProcessedFaceValue processedFaceValue, EffectOfStyle effectValues){
         float result = 1.0F;
-        // 얼굴형
-        FaceShapeType fst = processedFaceValue.getFaceShapeType();
-        if(fst.equals(FaceShapeType.ROUND)){
-            result *= effectValues.getRoundFaceShape();
-        }
-        else if(fst.equals(FaceShapeType.OVAL)){
-            result *= effectValues.getOvalFaceShape();
-        }
-
-        // 이목구비 크기
-        FaceEyesSizeType fft = processedFaceValue.getFaceEyesSizeType();
-        if(fft.equals(FaceEyesSizeType.LARGE_EYE)){
-            result *= effectValues.getFeatureBig();
-        }
-        else if(fft.equals(FaceEyesSizeType.SMALL_EYE)){
-            result *= effectValues.getFeatureSmall();
-        }
-        else if(fft.equals(FaceEyesSizeType.WELL_PROPORTIONED)){
-            result *= effectValues.getFeatureNotSmall();
-        }
-        // 옆광대
-        if(Boolean.TRUE.equals(fst.getCheekbone())){
-            result *= effectValues.getSideCheekBone();
-        }
-        // 옆광대
-        JawShapeType jst = fst.getJawShape();
-        if(jst.equals(JawShapeType.SQUARE) || jst.equals(JawShapeType.DIAMOND)){
-            result *= effectValues.getSideJaw();
-        }
-
-        // 얼굴 가로 세로 비율
-        FaceLengthType flt = processedFaceValue.getFaceLengthType();
-        if(flt.equals(FaceLengthType.SHORT)){
-            result *= effectValues.getShortFace();
-        }
-        else if(flt.equals(FaceLengthType.LONG)) {
-            result *= effectValues.getLongFace();
-        }
-
-        // 상 중 하안부
-        FaceRatioType frt = processedFaceValue.getFaceRatioType();
-        if(frt.equals(FaceRatioType.LONG_UPPER)){
-            result *= effectValues.getLongUpperFace();
-        }
-        else if(frt.equals(FaceRatioType.LONG_MIDDLE)){
-            result *= effectValues.getLongMidFace();
-        }
-        else if(frt.equals(FaceRatioType.LONG_LOWER)){
-            result *= effectValues.getLongLowerFace();
-        }
-        else if(frt.equals(FaceRatioType.SHORT_UPPER)){
-            result *= effectValues.getShortUpperFace();
-        }
-        else if(frt.equals(FaceRatioType.SHORT_MIDDLE)){
-            result *= effectValues.getShortMidFace();
-        }
-        else if(frt.equals(FaceRatioType.SHORT_LOWER)){
-            result *= effectValues.getShortLowerFace();
-        }
-
-        // 인중 긴지
-        if(processedFaceValue.getFacePhiltrumType().equals(FacePhiltrumType.LONG)){
-            result *= effectValues.getIsPhiltrumLong();
-        }
-        // 관자놀이 여백 있는지
-        if(processedFaceValue.getFaceTempleType().equals(FaceTempleType.WIDE)){
-            result *= effectValues.getIsTempleWide();
+        for (ValidFaceFeature feature : ValidFaceFeature.values()) {
+            result *= feature.getEffectScore(processedFaceValue, effectValues);
         }
         return result;
     }
 
     // ('짧은 얼굴', '옆 턱'가 영향을 미쳤어요) - 어떠한 얼굴 특징으로 인해 헤어가 추천되었는지 요소들을 String List 로 반환해주는 함수
-    private List<String> getValidFaceFeature(ProcessedFaceValue processedFaceValue, EffectOfStyle effectValues){
+    private List<String> getValidFaceFeature(ProcessedFaceValue processedFaceValue, EffectOfStyle effectValues, Language language){
         List<String> ret = new ArrayList<>();
-
-        // 얼굴형
-        FaceShapeType fst = processedFaceValue.getFaceShapeType();
-        if(fst.equals(FaceShapeType.ROUND) && effectValues.getRoundFaceShape() != 1.0){
-            ret.add("'둥근형 얼굴'");
-        }
-        else if(fst.equals(FaceShapeType.OVAL) && effectValues.getOvalFaceShape() != 1.0){
-            ret.add("'계란형 얼굴'");
-        }
-
-        // 이목구비 크기
-        FaceEyesSizeType fft = processedFaceValue.getFaceEyesSizeType();
-        if(fft.equals(FaceEyesSizeType.LARGE_EYE) && effectValues.getFeatureBig() != 1.0){
-            ret.add("'큰 눈'");
-        }
-        else if(fft.equals(FaceEyesSizeType.SMALL_EYE) && effectValues.getFeatureSmall() != 1.0){
-            ret.add("'수수한 눈'");
-        }
-        else if(fft.equals(FaceEyesSizeType.WELL_PROPORTIONED) && effectValues.getFeatureNotSmall() != 1.0){
-            ret.add("'적절한 크기의 눈'");
-        }
-        // 옆광대
-        if(Boolean.TRUE.equals(fst.getCheekbone()) && effectValues.getSideCheekBone() != 1.0){
-            ret.add("'옆 광대'");
-        }
-        // 옆광대
-        JawShapeType jst = fst.getJawShape();
-        if((jst.equals(JawShapeType.SQUARE) || jst.equals(JawShapeType.DIAMOND)) && effectValues.getSideJaw() != 1.0){
-            ret.add("'옆 턱'");
-        }
-
-        // 얼굴 가로 세로 비율
-        FaceLengthType flt = processedFaceValue.getFaceLengthType();
-        if(flt.equals(FaceLengthType.SHORT) && effectValues.getShortFace() != 1){
-            ret.add("'짧은 얼굴'");
-        }
-        else if(flt.equals(FaceLengthType.LONG) && effectValues.getLongFace() != 1) {
-            ret.add("'긴 얼굴'");
-        }
-
-        // 상 중 하안부
-        FaceRatioType frt = processedFaceValue.getFaceRatioType();
-        if(frt.equals(FaceRatioType.LONG_UPPER) && effectValues.getLongUpperFace() != 1){
-            ret.add("'긴 상안부'");
-        }
-        else if(frt.equals(FaceRatioType.LONG_MIDDLE) && effectValues.getLongMidFace() != 1){
-            ret.add("'긴 중안부'");
-        }
-        else if(frt.equals(FaceRatioType.LONG_LOWER) && effectValues.getLongLowerFace() != 1){
-            ret.add("'긴 하안부'");
-        }
-        else if(frt.equals(FaceRatioType.SHORT_UPPER) && effectValues.getShortUpperFace() != 1){
-            ret.add("'짧은 상안부'");
-        }
-        else if(frt.equals(FaceRatioType.SHORT_MIDDLE) && effectValues.getShortMidFace() != 1){
-            ret.add("'짧은 중안부'");
-        }
-        else if(frt.equals(FaceRatioType.SHORT_LOWER) && effectValues.getShortLowerFace() != 1){
-            ret.add("'짧은 하안부'");
-        }
-
-        // 인중 긴지
-        if(processedFaceValue.getFacePhiltrumType().equals(FacePhiltrumType.LONG) && effectValues.getIsPhiltrumLong() != 1){
-            ret.add("'긴 인중'");
-        }
-        // 관자놀이 여백 있는지
-        if(processedFaceValue.getFaceTempleType().equals(FaceTempleType.WIDE) && effectValues.getIsTempleWide() != 1){
-            ret.add("'관자놀이 쪽 여백'");
+        for (ValidFaceFeature feature : ValidFaceFeature.values()) {
+            if (feature.isValidFeature(processedFaceValue, effectValues)) {
+                ret.add(feature.getMessage(language));
+            }
         }
         return ret;
     }
