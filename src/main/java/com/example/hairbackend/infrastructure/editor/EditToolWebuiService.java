@@ -1,8 +1,10 @@
 package com.example.hairbackend.infrastructure.editor;
+import com.example.hairbackend.domain.common.exception.IncorrectAccessException;
 import com.example.hairbackend.domain.common.service.FileServerService;
 import com.example.hairbackend.domain.editor.HairSticker;
 import com.example.hairbackend.domain.editor.HairStickerPart;
 import com.example.hairbackend.domain.editor.HairStickerRepository;
+import com.example.hairbackend.domain.user.entity.User;
 import com.example.hairbackend.domain.user.repository.UserRepository;
 import com.example.hairbackend.infrastructure.messaging.Message;
 import com.example.hairbackend.infrastructure.messaging.rabbitmq.EditorRabbitMqProducer;
@@ -104,7 +106,8 @@ public class EditToolWebuiService {
     }
 
     public void editHairBangSend(String imgName,String userName,String token){
-        userRepository.existsByUserNameAndToken(userName,token);
+        User user = userRepository.findByName(userName);
+        isTokenExists(user, token);
 
         String oriUrl = bucketUploadName(HairStickerPart.BANG,imgName,"ori");
         String maskUrl = bucketUploadName(HairStickerPart.BANG,imgName,"mask");
@@ -116,17 +119,24 @@ public class EditToolWebuiService {
             new String[]{oriUrl},maskUrl,cannyUrl,0l
         );
 
-        Map<String, String> info = new HashMap<>();
-        info.put("bucket", bucket);
-        info.put("key", bucketResultName(HairStickerPart.BANG,imgName));
-        info.put("imgName", imgName);
+        Map<String, String> attr = new HashMap<>();
+        attr.put("bucket", bucket);
+        attr.put("key", bucketResultName(HairStickerPart.BANG,imgName));
+        attr.put("imgName", imgName);
+        attr.put("language", user.getLanguage().name());
 
-        Message message = new Message("Bang_msg", bangReq, userName, token, info);
+        Message message = new Message("Bang_msg", bangReq, userName, token, attr);
         editorRabbitMqProducer.send(message);
     }
 
     public List<HairSticker> getHairStickerList(HairStickerPart part){
         return hairStickerRepository.findByPartAndUse(part,true);
+    }
+
+    private void isTokenExists(User user, String token){
+        if (!user.getDeviceInfo().getToken().equals(token)){
+            throw new IncorrectAccessException("잘못된 접근입니다. - 사용자를 찾을 수 없습니다.");
+        }
     }
 
     private String bucketUploadName(HairStickerPart part, String imgName, String state){

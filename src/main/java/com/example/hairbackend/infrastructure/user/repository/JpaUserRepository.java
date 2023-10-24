@@ -11,4 +11,5 @@ public interface JpaUserRepository extends JpaRepository<User, Long> {
     boolean existsByName(String name);
     boolean existsByNameAndDeviceInfoToken(String name, String token);
     List<User> findByPrivacyPolicyAgreementAdvertisementConsent(Boolean state);
+    User findByDeviceInfoToken(String token);
 }

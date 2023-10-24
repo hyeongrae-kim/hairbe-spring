@@ -46,6 +46,7 @@ public class FaceAnalysisServiceImpl implements FaceAnalysisService {
                 .faceRatio(faceRatio)
                 .faceFeature(faceFeature)
                 .facePoint(facePoint)
+                .user(user)
                 .build();
         return faceAnalysisRepository.save(faceAnalysis);
     }

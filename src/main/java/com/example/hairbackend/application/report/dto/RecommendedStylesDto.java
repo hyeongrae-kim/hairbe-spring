@@ -1,5 +1,6 @@
 package com.example.hairbackend.application.report.dto;
 
+import com.example.hairbackend.application.report.SelectedStyleAndReason;
 import lombok.*;
 
 @Getter
