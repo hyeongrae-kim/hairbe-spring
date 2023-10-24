@@ -66,8 +66,6 @@ public enum ValidFaceFeature {
         return 1F;
     }
 
-
-
     public String getMessage(Language language){
         return message.getMessage(language);
     }

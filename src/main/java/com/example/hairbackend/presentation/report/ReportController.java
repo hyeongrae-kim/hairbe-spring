@@ -17,6 +17,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
@@ -35,11 +36,6 @@ public class ReportController {
         return ApiResponse.success(PartReportResponse.fromEntity(faceShapeReport));
     }
 
-    /**
-     * @// TODO: 2023/07/05 DetailReport(entity)로 반환 못하고, 저장되어있는 값에 이미지 url 붙여서 반환해야하므로 dto로 감싸서 보내야함.
-     * @param request
-     * @return
-     */
     @Operation(summary = "상세보고서 생성", description = "얼굴 분석결과를 받아와 상세 보고서 작성")
     @PostMapping("/create")
     public ApiResponse createDetailReport(@RequestBody CreateAnalysisReportRequest request){

@@ -1,7 +1,6 @@
 package com.example.hairbackend.application.report;
 
 import com.example.hairbackend.application.report.dto.*;
-import com.example.hairbackend.domain.analysisFace.entity.Enum.*;
 import com.example.hairbackend.domain.analysisFace.entity.FaceAnalysis;
 import com.example.hairbackend.domain.analysisFace.repository.FaceAnalysisRepository;
 import com.example.hairbackend.domain.hair.entity.Enum.Category;
@@ -25,7 +24,7 @@ import org.springframework.stereotype.Service;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static com.example.hairbackend.application.util.TextGeneratorUtil.*;
+import static com.example.hairbackend.application.report.util.TextGeneratorUtil.*;
 
 @Slf4j
 @Service
@@ -71,14 +70,15 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
         saveValidDescriptionOfEffect(selectedStyles, processedFaceValue, faceAnalysisReport, user.getLanguage());
 
         // 3. FaceAnalysisReportDto 로 변환해서 반환
-        return FaceAnalysisReportDto.from(faceAnalysisReport,writeRecommendedStyle(faceAnalysisReport),writeStylesToAvoid(faceAnalysisReport));
+        return FaceAnalysisReportDto.from(faceAnalysisReport,writeRecommendedStyle(faceAnalysisReport, user.getLanguage()),writeStylesToAvoid(faceAnalysisReport, user.getLanguage()));
     }
 
 
     @Override
     public FaceAnalysisReportDto getFaceAnalysisReport(String username, Long userFaceAnalysisResultsId) {
+        User user = userRepository.findByName(username);
         FaceAnalysisReport faceAnalysisReport = faceAnalysisReportRepository.findByIdAndUserName(userFaceAnalysisResultsId, username);
-        return FaceAnalysisReportDto.from(faceAnalysisReport,writeRecommendedStyle(faceAnalysisReport),writeStylesToAvoid(faceAnalysisReport));
+        return FaceAnalysisReportDto.from(faceAnalysisReport,writeRecommendedStyle(faceAnalysisReport, user.getLanguage()),writeStylesToAvoid(faceAnalysisReport, user.getLanguage()));
     }
 
     /**
@@ -213,7 +213,7 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
 
     // ~~에 의해 영향을 받았어요
     private String writeEffectedBy(HairStyle hairStyle, ProcessedFaceValue processedFaceValue, Language language){
-        // 사용자가 엉울리는 헤어 받음 -> 긴머리 -> 긴머리 골라진 이유 다시 확인 -> 짧은 얼굴에 긴중안부 -> 이유 확인
+        // 사용자가 어울리는 헤어 받음 -> 긴머리 -> 긴머리 골라진 이유 다시 확인 -> 짧은 얼굴에 긴중안부 -> 이유 확인
         List<String> faceFeatureNames = new ArrayList<>();
         List<EffectOfStyle> effects = effectOfStyleRepository.findAllByHairStyle(hairStyle);
         for(EffectOfStyle effect : effects){
@@ -283,38 +283,38 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
     /**
      * FaceAnalysisReportDto . RecommendedStyles 을 반환
      */
-    private RecommendedStylesDto writeRecommendedStyle(FaceAnalysisReport faceAnalysisReport){
+    private RecommendedStylesDto writeRecommendedStyle(FaceAnalysisReport faceAnalysisReport, Language language){
         return RecommendedStylesDto.builder()
-                .length(writeRecommendedStyleAndReason(faceAnalysisReport, Category.LENGTH))
-                .bang(writeRecommendedStyleAndReason(faceAnalysisReport, Category.BANG))
-                .layered(writeRecommendedStyleAndReason(faceAnalysisReport, Category.LAYERED))
-                .perm(writeRecommendedStyleAndReason(faceAnalysisReport, Category.PERM))
+                .length(writeRecommendedStyleAndReason(faceAnalysisReport, Category.LENGTH, language))
+                .bang(writeRecommendedStyleAndReason(faceAnalysisReport, Category.BANG, language))
+                .layered(writeRecommendedStyleAndReason(faceAnalysisReport, Category.LAYERED, language))
+                .perm(writeRecommendedStyleAndReason(faceAnalysisReport, Category.PERM, language))
                 .build();
     }
 
     /**
      * FaceAnalysisReportDto . StylesToAvoid 를 반환
      */
-    private StylesToAvoidDto writeStylesToAvoid(FaceAnalysisReport faceAnalysisReport){
+    private StylesToAvoidDto writeStylesToAvoid(FaceAnalysisReport faceAnalysisReport, Language language){
 
         return StylesToAvoidDto.builder()
-                .worst(writeAvoidedStyleAndReason(faceAnalysisReport, 1))
-                .secondWorst(writeAvoidedStyleAndReason(faceAnalysisReport, 2))
+                .worst(writeAvoidedStyleAndReason(faceAnalysisReport, 1,language))
+                .secondWorst(writeAvoidedStyleAndReason(faceAnalysisReport, 2,language))
                 .build();
     }
 
     /**
      * FaceAnalysisReportDto . RecommendedStyles . SelectedStyleAndReason 을 반환
      */
-    private SelectedStyleAndReason writeRecommendedStyleAndReason(FaceAnalysisReport faceAnalysisReport, Category category){
+    private SelectedStyleAndReason writeRecommendedStyleAndReason(FaceAnalysisReport faceAnalysisReport, Category category, Language language){
         RecommendedStyles recommendedStyles = faceAnalysisReport.getSelectedStyles().getRecommendedStyles();
         HairStyle hairStyle = recommendedStyles.getRecommendedHair(category);
-        SelectedReason selectedReason = writeSelectedReason(faceAnalysisReport, hairStyle, true);
+        SelectedReason selectedReason = writeSelectedReason(faceAnalysisReport, hairStyle, true, language);
 
         return SelectedStyleAndReason.builder()
                 .hairStyleCode(hairStyle) // getRecommendedHair
-                .styleName(hairStyle.getName())
-                .effectedBy(generateEffectedByText(recommendedStyles.getRecommendedEffectedBy(category)))
+                .styleName(hairStyle.getName(language))
+                .effectedBy(generateEffectedByText(recommendedStyles.getRecommendedEffectedBy(category),language))
                 .imgUrl(getSingleImgUrl(selectedReason.getImgUrls()))
                 .selectedReason(selectedReason)
                 .build();
@@ -324,14 +324,14 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
     /**
      * FaceAnalysisReportDto . StylesToAvoid . SelectedStyleAndReason 을 반환
      */
-    private SelectedStyleAndReason writeAvoidedStyleAndReason(FaceAnalysisReport faceAnalysisReport, int worstRank){
+    private SelectedStyleAndReason writeAvoidedStyleAndReason(FaceAnalysisReport faceAnalysisReport, int worstRank, Language language){
         StylesToAvoid stylesToAvoid = faceAnalysisReport.getSelectedStyles().getStylesToAvoid();
-        SelectedReason selectedReason = writeSelectedReason(faceAnalysisReport, getWorstHair(stylesToAvoid, worstRank), false);
+        SelectedReason selectedReason = writeSelectedReason(faceAnalysisReport, getWorstHair(stylesToAvoid, worstRank), false, language);
 
         return SelectedStyleAndReason.builder()
                 .hairStyleCode(getWorstHair(stylesToAvoid, worstRank)) // getRecommendedHair
-                .styleName(getWorstHair(stylesToAvoid, worstRank).getName())
-                .effectedBy(generateEffectedByText(getWorstEffectedBy(stylesToAvoid, worstRank)))
+                .styleName(getWorstHair(stylesToAvoid, worstRank).getName(language))
+                .effectedBy(generateEffectedByText(getWorstEffectedBy(stylesToAvoid, worstRank), language))
                 .imgUrl(getSingleImgUrl(selectedReason.getImgUrls()))
                 .selectedReason(selectedReason)
                 .build();
@@ -361,18 +361,18 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
     /**
      * FaceAnalysisReportDto . RecommendedStyles / StylesToAvoid . SelectedStyleAndReason . SelectedReason 을 반환
     */
-    private SelectedReason writeSelectedReason(FaceAnalysisReport faceAnalysisReport, HairStyle hairStyle, Boolean isRecommended){
+    private SelectedReason writeSelectedReason(FaceAnalysisReport faceAnalysisReport, HairStyle hairStyle, Boolean isRecommended, Language language){
         List<ValidDescriptionOfEffect> validDescriptionOfEffectList =
                 faceAnalysisReport.getValidDescriptionOfEffects().stream()
                 .filter(self->self.getDescriptionOfEffect().getEffectOfStyle().getHairStyle().equals(hairStyle))
                 .collect(Collectors.toList());
 
         SelectedReasonBody reason = SelectedReasonBody.builder()
-                .title(generateReasonTitle(hairStyle.getName(), isRecommended))
+                .title(generateReasonTitle(hairStyle.getName(language), isRecommended, language))
                 .build();
 
         SelectedReasonBody preferredStyling = SelectedReasonBody.builder()
-                .title(generatePreferredStylingTitle(hairStyle.getName(), isRecommended)).build();
+                .title(generatePreferredStylingTitle(hairStyle.getName(language), isRecommended, language)).build();
 
         for (ValidDescriptionOfEffect validEffect : validDescriptionOfEffectList) {
             DescriptionOfEffect descriptionOfEffect = validEffect.getDescriptionOfEffect();
@@ -396,7 +396,7 @@ public class FaceAnalysisReportServiceImpl implements FaceAnalysisReportService 
         return SelectedReason.builder()
                 .reason(reason)
                 .preferredStyling(preferredStyling)
-                .writtenAbout(generateWrittenAboutText(selectedStyles.getEffectedBy(hairStyle)))
+                .writtenAbout(generateWrittenAboutText(selectedStyles.getEffectedBy(hairStyle), language))
                 .imgUrls(hairBookService.getHairImgUrlListByHairStyle(hairStyle))
                 .build();
     }
