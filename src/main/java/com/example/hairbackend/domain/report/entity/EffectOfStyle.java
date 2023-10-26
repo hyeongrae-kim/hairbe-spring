@@ -3,6 +3,7 @@ package com.example.hairbackend.domain.report.entity;
 
 import com.example.hairbackend.domain.hair.entity.Enum.HairStyle;
 import com.example.hairbackend.domain.hair.entity.Enum.SentimentType;
+import com.example.hairbackend.domain.user.entity.Language;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -63,4 +64,8 @@ public class EffectOfStyle {
     private Float isPhiltrumLong;
     // 관자놀이 여백 긴지
     private Float isTempleWide;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "language")
+    private Language language;
 }
