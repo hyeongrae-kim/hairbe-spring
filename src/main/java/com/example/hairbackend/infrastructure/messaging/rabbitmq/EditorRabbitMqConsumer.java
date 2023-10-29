@@ -3,6 +3,7 @@ package com.example.hairbackend.infrastructure.messaging.rabbitmq;
 import com.example.hairbackend.config.RabbitMqName;
 import com.example.hairbackend.domain.notification.NotificationService;
 import com.example.hairbackend.domain.user.entity.Language;
+import com.example.hairbackend.domain.user.entity.User;
 import com.example.hairbackend.domain.user.service.UserService;
 import com.example.hairbackend.infrastructure.messaging.notification.NotificationMessage;
 import lombok.RequiredArgsConstructor;
@@ -35,10 +36,17 @@ public class EditorRabbitMqConsumer {
         String title = NotificationMessage.EDIT_COMPLETE_TITLE;
         String content = NotificationMessage.EDIT_COMPLETE_CONTENT;
 
-        if (message.get("language") != null && message.get("language").toString().equals(Language.KO)){
+        User user = userService.getToken(token);
+
+        if (user.getLanguage() != null && user.getLanguage().equals(Language.EN)){
             title = NotificationMessage.EDIT_COMPLETE_TITLE_EN;
             content = NotificationMessage.EDIT_COMPLETE_CONTENT_EN;
         }
+
+//        if (message.get("language") != null && message.get("language").toString().equals(Language.KO)){
+//            title = NotificationMessage.EDIT_COMPLETE_TITLE_EN;
+//            content = NotificationMessage.EDIT_COMPLETE_CONTENT_EN;
+//        }
 
         notificationService.sendNotificationWithDataMessage(token, "", title, content,msgData);
     }
