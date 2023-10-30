@@ -4,6 +4,7 @@ import com.example.hairbackend.domain.common.service.FileServerService;
 import com.example.hairbackend.domain.editor.HairSticker;
 import com.example.hairbackend.domain.editor.HairStickerPart;
 import com.example.hairbackend.domain.editor.HairStickerRepository;
+import com.example.hairbackend.domain.user.entity.Language;
 import com.example.hairbackend.domain.user.entity.User;
 import com.example.hairbackend.domain.user.repository.UserRepository;
 import com.example.hairbackend.infrastructure.messaging.Message;
@@ -129,8 +130,9 @@ public class EditToolWebuiService {
         editorRabbitMqProducer.send(message);
     }
 
-    public List<HairSticker> getHairStickerList(HairStickerPart part){
-        return hairStickerRepository.findByPartAndUse(part,true);
+    public List<HairSticker> getHairStickerList(HairStickerPart part, Language language){
+        if (language == null) language = Language.KO;
+        return hairStickerRepository.findByPartAndUse(part,true, language);
     }
 
     private void isTokenExists(User user, String token){
