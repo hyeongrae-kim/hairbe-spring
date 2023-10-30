@@ -5,6 +5,7 @@ import com.example.hairbackend.domain.editor.HairSticker;
 import com.example.hairbackend.domain.user.entity.Language;
 import com.example.hairbackend.infrastructure.editor.EditToolWebuiService;
 import com.example.hairbackend.domain.editor.HairStickerPart;
+import com.example.hairbackend.infrastructure.editor.HairStickerUrlListDto;
 import com.example.hairbackend.infrastructure.editor.PresignedUrlObject;
 import com.example.hairbackend.infrastructure.messaging.rabbitmq.EditorRabbitMqProducer;
 import com.example.hairbackend.presentation.common.ApiResponse;
@@ -73,10 +74,24 @@ public class EditToolController {
         return ApiResponse.success(editToolWebuiService.getPresignedDownloadUrl(part,imgName));
     }
 
-    @Operation(summary = "가상헤어스티커 호출 API ", description = "가상헤어사진")
+    @Operation(summary = "가상헤어스티커 호출 API ", description = "가상헤어사진 이전 버전 s3경로")
     @GetMapping(value = "/api/v1/HairEditTool/getHairImgs")
     public ApiResponse getHairEditorImgList(@RequestParam HairStickerPart part, @RequestParam(required = false, defaultValue = "KO") Language language){
         List<HairSticker> hairSticker = editToolWebuiService.getHairStickerList(part, language);
         return ApiResponse.success(hairSticker.stream().map(sticker -> HairStickerResponse.fromEntity(sticker)));
+    }
+
+    @Operation(summary = "가상헤어스티커 호출 API ", description = "가상헤어사진 google drive 경로")
+    @GetMapping(value = "/api/v2/HairEditTool/getHairImgs")
+    public ApiResponse getHairEditorImgListV2(@RequestParam HairStickerPart part, @RequestParam(required = false, defaultValue = "KO") Language language){
+        List<HairSticker> hairSticker = editToolWebuiService.getHairStickerList(part, language);
+        return ApiResponse.success(hairSticker.stream().map(sticker -> HairStickerResponse.fromEntity(sticker, language)));
+    }
+
+    @Operation(summary = "가상헤어스티커 호출 API ", description = "가상헤어사진 s3 접근 권한 url 반환")
+    @GetMapping(value = "/api/v3/HairEditTool/getHairImgs")
+    public ApiResponse getHairEditorImgListV3(@RequestParam HairStickerPart part, @RequestParam(required = false, defaultValue = "KO") Language language){
+        List<HairStickerUrlListDto> hairSticker = editToolWebuiService.getHairStickerListDownloadUrl(part, language);
+        return ApiResponse.success(hairSticker.stream().map(sticker -> HairStickerResponse.fromEntity(sticker, language)));
     }
 }
