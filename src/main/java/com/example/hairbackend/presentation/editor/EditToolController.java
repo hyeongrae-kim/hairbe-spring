@@ -2,6 +2,7 @@ package com.example.hairbackend.presentation.editor;
 
 import com.example.hairbackend.common.CustomMultipartFile;
 import com.example.hairbackend.domain.editor.HairSticker;
+import com.example.hairbackend.domain.user.entity.Language;
 import com.example.hairbackend.infrastructure.editor.EditToolWebuiService;
 import com.example.hairbackend.domain.editor.HairStickerPart;
 import com.example.hairbackend.infrastructure.editor.PresignedUrlObject;
@@ -72,10 +73,10 @@ public class EditToolController {
         return ApiResponse.success(editToolWebuiService.getPresignedDownloadUrl(part,imgName));
     }
 
-    @Operation(summary = "가상헤어사진 호출 API ", description = "가상헤어사진")
+    @Operation(summary = "가상헤어스티커 호출 API ", description = "가상헤어사진")
     @GetMapping(value = "/api/v1/HairEditTool/getHairImgs")
-    public ApiResponse getHairEditorImgList(@RequestParam HairStickerPart part){
-        List<HairSticker> hairSticker = editToolWebuiService.getHairStickerList(part);
+    public ApiResponse getHairEditorImgList(@RequestParam HairStickerPart part, @RequestParam(required = false, defaultValue = "KO") Language language){
+        List<HairSticker> hairSticker = editToolWebuiService.getHairStickerList(part, language);
         return ApiResponse.success(hairSticker.stream().map(sticker -> HairStickerResponse.fromEntity(sticker)));
     }
 }
