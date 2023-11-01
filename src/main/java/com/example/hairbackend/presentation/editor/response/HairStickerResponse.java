@@ -1,6 +1,8 @@
 package com.example.hairbackend.presentation.editor.response;
 
 import com.example.hairbackend.domain.editor.HairSticker;
+import com.example.hairbackend.domain.user.entity.Language;
+import com.example.hairbackend.infrastructure.editor.HairStickerUrlListDto;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -11,6 +13,26 @@ public class HairStickerResponse {
     private String partPath;
     private String imgPath;
     private String stickerCategory;
+
+    public static HairStickerResponse fromEntity(HairStickerUrlListDto sticker, Language language){
+        HairStickerResponse response = HairStickerResponse.builder()
+                .name(sticker.getName())
+                .stickerCategory(sticker.getStickerCategory().toString())
+                .partPath(sticker.getPartPath())
+                .imgPath(sticker.getImgPath())
+                .build();
+        return response;
+    }
+
+    public static HairStickerResponse fromEntity(HairSticker sticker, Language language){
+        HairStickerResponse response = HairStickerResponse.builder()
+                .name(sticker.getName())
+                .stickerCategory(sticker.getStickerCategory().toString())
+                .partPath(sticker.getPartPath())
+                .imgPath(sticker.getImgPath())
+                .build();
+        return response;
+    }
 
     public static HairStickerResponse fromEntity(HairSticker sticker){
         HairStickerResponse response = HairStickerResponse.builder()

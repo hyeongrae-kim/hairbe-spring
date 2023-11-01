@@ -4,6 +4,7 @@ import com.example.hairbackend.domain.common.exception.ReportNotFoundException;
 import com.example.hairbackend.domain.analysisFace.entity.Enum.FacePhiltrumType;
 import com.example.hairbackend.domain.report.entity.FacePhiltrumReport;
 import com.example.hairbackend.domain.report.repository.FacePhiltrumReportRepository;
+import com.example.hairbackend.domain.user.entity.Language;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -18,7 +19,7 @@ public class FacePhiltrumReportRepositoryAdapter implements FacePhiltrumReportRe
     }
 
     @Override
-    public FacePhiltrumReport findByType(FacePhiltrumType facePhiltrumType) {
-        return jpaFacePhiltrumReportRepository.findByFacePhiltrumType(facePhiltrumType).orElseThrow(() -> new ReportNotFoundException("인중 보고서를 찾지 못하였습니다."));
+    public FacePhiltrumReport findByType(FacePhiltrumType facePhiltrumType, Language language) {
+        return jpaFacePhiltrumReportRepository.findByFacePhiltrumTypeAndLanguage(facePhiltrumType, language).orElseThrow(() -> new ReportNotFoundException("인중 보고서를 찾지 못하였습니다."));
     }
 }

@@ -1,6 +1,7 @@
 package com.example.hairbackend.domain.report.entity;
 
 import com.example.hairbackend.domain.analysisFace.entity.Enum.FaceEyesSizeType;
+import com.example.hairbackend.domain.user.entity.Language;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -24,4 +25,8 @@ public class FaceEyesReport {
     private String title;
     @Column(length = 1000)
     private String description;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "language")
+    private Language language;
 }

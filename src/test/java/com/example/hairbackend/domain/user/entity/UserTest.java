@@ -22,7 +22,7 @@ public class UserTest {
     @Test
     public void testAnonymousUser() {
 
-        User anonymousUser = User.anonymousUser(DeviceInfo.from("토큰"));
+        User anonymousUser = User.anonymousUser(DeviceInfo.from("토큰"),Language.KO);
 
         assertEquals(Role.ANONYMOUS, anonymousUser.getAuthorities());
 

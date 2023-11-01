@@ -20,6 +20,11 @@ public class UserRepositoryAdapter implements UserRepository {
     }
 
     @Override
+    public User findByToken(String token) {
+        return jpaUserRepository.findByDeviceInfoToken(token);
+    }
+
+    @Override
     public boolean existsByName(String name) {
         return jpaUserRepository.existsByName(name);
     }
