@@ -23,6 +23,4 @@ public class HairSticker {
     @Enumerated(EnumType.STRING)
     private HairStickerPartCategory stickerCategory;
     private Boolean use;
-    @Enumerated(EnumType.STRING)
-    private Language language;
 }
