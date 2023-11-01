@@ -15,7 +15,7 @@ public class HairStickerRepositoryAdapter implements HairStickerRepository {
     private final JpaHairStickerRepository jpaHairStickerRepository;
 
     @Override
-    public List<HairSticker> findByPartAndUse(HairStickerPart part, Boolean use, Language language) {
-        return jpaHairStickerRepository.findByPartAndUseAndLanguage(part, use, language);
+    public List<HairSticker> findByPartAndUse(HairStickerPart part, Boolean use) {
+        return jpaHairStickerRepository.findByPartAndUse(part, use);
     }
 }
