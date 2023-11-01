@@ -26,11 +26,11 @@ public class HairStickerUrlListDto {
         return dto;
     }
 
-    public static HairStickerUrlListDto fromEntity(HairSticker sticker, String partPath, String imgPath){
+    public static HairStickerUrlListDto fromEntity(HairSticker sticker, String imgPath, String partPath){
         HairStickerUrlListDto dto = HairStickerUrlListDto.builder()
                 .name(sticker.getName())
-                .partPath(partPath)
                 .imgPath(imgPath)
+                .partPath(partPath)
                 .stickerCategory(sticker.getStickerCategory())
                 .build()
                 ;

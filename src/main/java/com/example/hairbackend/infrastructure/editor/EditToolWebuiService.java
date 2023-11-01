@@ -147,8 +147,8 @@ public class EditToolWebuiService {
         return hairStickers.stream()
                 .map(hairSticker -> HairStickerUrlListDto.fromEntity(
                         hairSticker,
-                        fileServerService.getPresignedUrl(sticker_bucket, stickerBucketName(part, hairSticker.getName(), finalLanguage)),
-                        fileServerService.getPresignedUrl(sticker_bucket, stickerBucketName(part, hairSticker.getName()))
+                        fileServerService.getPresignedUrl(sticker_bucket, stickerImgBucketName(part, hairSticker.getName(), finalLanguage)),
+                        fileServerService.getPresignedUrl(sticker_bucket, stickerPartBucketName(part, hairSticker.getName()))
                         )
                 )
                 .collect(Collectors.toList())
@@ -160,10 +160,10 @@ public class EditToolWebuiService {
             throw new IncorrectAccessException("잘못된 접근입니다. - 사용자를 찾을 수 없습니다.");
         }
     }
-    private String stickerBucketName(HairStickerPart part, String imgName, Language language){
+    private String stickerImgBucketName(HairStickerPart part, String imgName, Language language){
         return part+"/img/"+language.name()+"/"+imgName;
     }
-    private String stickerBucketName(HairStickerPart part, String imgName){
+    private String stickerPartBucketName(HairStickerPart part, String imgName){
         return part+"/part/"+imgName;
     }
 
