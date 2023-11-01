@@ -96,7 +96,7 @@ public class EditToolController {
     }
 
     @Operation(summary = "헤어스티커 검증 API ", description = "헤어스티커 목록 검증 api")
-    @GetMapping(value = "/api/v3/HairEditTool/getHairStickerList")
+    @GetMapping(value = "/api/v1/HairEditTool/getHairStickerList")
     public ApiResponse getHairStickerList(@RequestParam HairStickerPart part){
         List<HairSticker> hairSticker = editToolWebuiService.getHairStickerList(part);
         return ApiResponse.success(hairSticker.stream().map(sticker -> sticker.getName()));
