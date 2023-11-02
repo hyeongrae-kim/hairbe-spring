@@ -134,15 +134,14 @@ public class EditToolWebuiService {
         editorRabbitMqProducer.send(message);
     }
 
-    public List<HairSticker> getHairStickerList(HairStickerPart part, Language language){
-        if (language == null) language = Language.KO;
-        return hairStickerRepository.findByPartAndUse(part,true, language);
+    public List<HairSticker> getHairStickerList(HairStickerPart part){
+        return hairStickerRepository.findByPartAndUse(part,true);
     }
 
     @Transactional(readOnly = true)
     public List<HairStickerUrlListDto> getHairStickerListDownloadUrl(HairStickerPart part, Language language){
         if (language == null) language = Language.KO;
-        List<HairSticker> hairStickers = hairStickerRepository.findByPartAndUse(part,true, language);
+        List<HairSticker> hairStickers = hairStickerRepository.findByPartAndUse(part,true);
         Language finalLanguage = language;
         return hairStickers.stream()
                 .map(hairSticker -> HairStickerUrlListDto.fromEntity(
