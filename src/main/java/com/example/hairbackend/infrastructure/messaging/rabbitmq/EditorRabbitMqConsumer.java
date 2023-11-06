@@ -36,17 +36,19 @@ public class EditorRabbitMqConsumer {
         String title = NotificationMessage.EDIT_COMPLETE_TITLE;
         String content = NotificationMessage.EDIT_COMPLETE_CONTENT;
 
-        User user = userService.getToken(token);
-
-        if (user.getLanguage() != null && user.getLanguage().equals(Language.EN)){
-            title = NotificationMessage.EDIT_COMPLETE_TITLE_EN;
-            content = NotificationMessage.EDIT_COMPLETE_CONTENT_EN;
+        if (message.get("language") == null){
+            User user = userService.getToken(token);
+            if (user.getLanguage() != null && user.getLanguage().equals(Language.EN)){
+                title = NotificationMessage.EDIT_COMPLETE_TITLE_EN;
+                content = NotificationMessage.EDIT_COMPLETE_CONTENT_EN;
+            }
         }
-
-//        if (message.get("language") != null && message.get("language").toString().equals(Language.KO)){
-//            title = NotificationMessage.EDIT_COMPLETE_TITLE_EN;
-//            content = NotificationMessage.EDIT_COMPLETE_CONTENT_EN;
-//        }
+        else {
+            if (message.get("language").toString().equals(Language.EN)){
+                title = NotificationMessage.EDIT_COMPLETE_TITLE_EN;
+                content = NotificationMessage.EDIT_COMPLETE_CONTENT_EN;
+            }
+        }
 
         notificationService.sendNotificationWithDataMessage(token, "", title, content,msgData);
     }
