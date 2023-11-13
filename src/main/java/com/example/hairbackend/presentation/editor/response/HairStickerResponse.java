@@ -2,7 +2,7 @@ package com.example.hairbackend.presentation.editor.response;
 
 import com.example.hairbackend.domain.editor.HairSticker;
 import com.example.hairbackend.domain.user.entity.Language;
-import com.example.hairbackend.infrastructure.editor.HairStickerUrlListDto;
+import com.example.hairbackend.application.editor.HairStickerUrlListDto;
 import lombok.Builder;
 import lombok.Getter;
 

@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
+// control_mode는 추후 enum 변환 추천
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
@@ -24,38 +25,61 @@ public class ControlNetArgs {
     private int guidance_end;
     private String control_mode;
 
-    public void setCannyImage(String cannyImg, Long imgSize){
-        this.input_image = cannyImg;
-        this.module="canny";
-        this.model="control_v11p_sd15_canny [d14c016b]";
-        this.resize_mode="Crop and Resize";
-        this.pixel_perfect=true;
-        this.enable=true;
-        this.guidance=1;
-        this.guidance_start=0;
-        this.guidance_end=1;
-        this.control_mode="ControlNet is more important";
-        setThreshold(imgSize);
+    public static ControlNetArgs setBangCanny(String cannyImg, Long imgSize){
+        ControlNetArgs arg = new ControlNetArgs();
+        setCanny(arg);
+        arg.input_image = cannyImg;
+        arg.control_mode="ControlNet is more important";
+        arg.weight = 1.3;
+        arg.threshold_a = 80;
+        arg.threshold_b = 120;
+        return arg;
+    }
+    public static ControlNetArgs setBaldCanny(){
+        ControlNetArgs arg = new ControlNetArgs();
+        setCanny(arg);
+        // AI서버에서 재설정
+        arg.input_image = "";
+        arg.control_mode="Balanced";
+        arg.weight = 0.5;
+        arg.threshold_a = 100;
+        arg.threshold_b = 200;
+        return arg;
     }
 
-    private void setThreshold(Long imgSize){
-        this.weight = 1.3;
-        this.threshold_a = 80;
-        this.threshold_b = 120;
-
-//        if(imgSize == 1){// 큼
-//            this.weight = 1.3;
-//            this.threshold_a = 70;
-//            this.threshold_b = 110;
-//        } else if (imgSize == 2) { // 보통
-//            this.weight = 1.3;
-//            this.threshold_a = 60;
-//            this.threshold_b = 100;
-//        } else if (imgSize == 3) { // 작을때
-//            this.weight = 1.3;
-//            this.threshold_a = 50;
-//            this.threshold_b = 90;
-//        }
-
+    public static ControlNetArgs setBaldOpenposeFull(){
+        ControlNetArgs arg = new ControlNetArgs();
+        setOpenposeFull(arg);
+        // AI서버에서 재설정
+        arg.input_image = "";
+        arg.control_mode="Balanced";
+        arg.weight = 1;
+        return arg;
     }
+
+    private static void setOpenposeFull(ControlNetArgs arg){
+        // openpose 기본설정
+        arg.module="openpose_full";
+        arg.model="control_v11p_sd15_openpose [cab727d4]";
+        arg.resize_mode="Crop and Resize";
+        arg.pixel_perfect=true;
+        arg.enable=true;
+        arg.guidance=1;
+        arg.guidance_start=0;
+        arg.guidance_end=1;
+    }
+
+
+    private static void setCanny(ControlNetArgs arg){
+        // canny 기본설정
+        arg.module="canny";
+        arg.model="control_v11p_sd15_canny [d14c016b]";
+        arg.resize_mode="Crop and Resize";
+        arg.pixel_perfect=true;
+        arg.enable=true;
+        arg.guidance=1;
+        arg.guidance_start=0;
+        arg.guidance_end=1;
+    }
+
 }

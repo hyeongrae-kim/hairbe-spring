@@ -36,6 +36,7 @@ public class EditorRabbitMqConsumer {
         String title = NotificationMessage.EDIT_COMPLETE_TITLE;
         String content = NotificationMessage.EDIT_COMPLETE_CONTENT;
 
+        // app 버전 올리면 수정 (예전 api 대응 코드)
         if (message.get("language") == null){
             User user = userService.getToken(token);
             if (user.getLanguage() != null && user.getLanguage().equals(Language.EN)){
