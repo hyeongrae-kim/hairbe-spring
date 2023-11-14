@@ -1,31 +1,26 @@
 package com.example.hairbackend.infrastructure.editor;
+import com.example.hairbackend.domain.common.exception.DetectionFaceWebClientRequestException;
 import com.example.hairbackend.domain.common.exception.IncorrectAccessException;
+import com.example.hairbackend.domain.common.exception.WebClientRequestException;
 import com.example.hairbackend.domain.common.service.FileServerService;
-import com.example.hairbackend.domain.editor.HairSticker;
-import com.example.hairbackend.domain.editor.HairStickerPart;
+import com.example.hairbackend.domain.editor.HairEditPart;
 import com.example.hairbackend.domain.editor.HairStickerRepository;
-import com.example.hairbackend.domain.user.entity.Language;
 import com.example.hairbackend.domain.user.entity.User;
 import com.example.hairbackend.domain.user.repository.UserRepository;
 import com.example.hairbackend.infrastructure.messaging.Message;
 import com.example.hairbackend.infrastructure.messaging.rabbitmq.EditorRabbitMqProducer;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.reactive.function.client.ExchangeStrategies;
 import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.reactive.function.client.WebClientResponseException;
 import reactor.core.publisher.Mono;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -41,13 +36,8 @@ public class EditToolWebuiService {
     private String url;
     @Value("${cloud.aws.s3.editor.bucket}")
     private String editor_bucket;
-    @Value("${cloud.aws.s3.sticker.bucket}")
-    private String sticker_bucket;
     @Value("${cloud.aws.region.static}")
     private String region;
-
-
-    private final Queue<Mono<ResponseEntity<String>>> requestQueue = new LinkedList<>();
 
     private final WebClient webClient = WebClient.builder().exchangeStrategies(
             ExchangeStrategies.builder()
@@ -56,67 +46,63 @@ public class EditToolWebuiService {
             ).build()
     ).build();
 
-    private Mono<ResponseEntity<String>> sendAsyncRequest(String endPoint,HttpMethod method, Object payload) {
-        Mono<ResponseEntity<String>> mono = webClient
-                .method(method)
+    private Mono<Map> exchangePostForMono(String endPoint, Object payload) throws WebClientResponseException {
+        return webClient
+                .post()
                 .uri(url + endPoint)
                 .contentType(MediaType.APPLICATION_JSON)
                 .bodyValue(payload)
-                .exchangeToMono(response -> response.toEntity(String.class));
-
-        requestQueue.add(mono);
-
-        mono.doOnTerminate(() -> requestQueue.remove(mono))
-                .subscribe();
-        return mono;
+                .exchangeToMono(response -> {
+                    if (response.statusCode().is2xxSuccessful()) {
+                        return response.bodyToMono(Map.class);
+                    }
+                    else if (response.statusCode().is4xxClientError()) {
+                        log.error("AI API 4xx 에러");
+                        if (response.statusCode().equals(HttpStatus.BAD_REQUEST)){
+                            throw new DetectionFaceWebClientRequestException("Bald API요청 중 AI 서버에서 얼굴을 감지하지 못했습니다.");
+                        }
+                        throw new WebClientRequestException("AI 서버 4XX에러");
+                    }
+                    else {
+                        log.error("AI API 5xx 에러");
+                        throw new WebClientRequestException("AI 서버 5XX에러");
+                    }
+                });
     }
 
-    public Mono<String> editHairBangAsync(String originalImg, String maskImg, String cannyImg, Long imgSize) {
-        EditToolBangRequests bangReq = EditToolBangRequests.create(
-                new String[]{originalImg},maskImg,cannyImg,imgSize
-        );
-
-        Mono<ResponseEntity<String>> responseMono = sendAsyncRequest("/sdapi/v1/img2img", HttpMethod.POST, bangReq);
-
-        return responseMono.map(responseEntity -> {
-            ObjectMapper om = new ObjectMapper();
-            String responseBody = responseEntity.getBody();
-            JsonNode jsonNode = null;
-            try {
-                jsonNode = om.readTree(responseBody);
-                String img = jsonNode.get("images").get(0).asText();
-                return img;
-
-            } catch (JsonProcessingException e) {
-                throw new RuntimeException(e);
-            }
-        });
+    public String editHairBaldAsync(String originalImg) {
+        EditToolBaldRequest baldReq = EditToolBaldRequest.create(editor_bucket+"/BALD/"+originalImg+".png");
+        Map<String, String> request = exchangePostForMono("/hairbe/v1/baldapi", baldReq).block();
+        return request.get("img_url").toString();
     }
 
-    public List<PresignedUrlObject> getPresignedUploadUrlList(String imgName, HairStickerPart part){
-        List<PresignedUrlObject> preSignedUrls = new ArrayList<>();
-        for (String state:List.of("ori","mask","canny")){
-            String presignedUrl = fileServerService.uploadPresignedUrl(editor_bucket, bucketUploadName(part,imgName,state));
-            preSignedUrls.add(PresignedUrlObject.create(state, presignedUrl));
-        }
-        return preSignedUrls;
-    }
+    public void editHairBaldSend(String imgName, String userName, String token){
+        User user = userRepository.findByName(userName);
+        isTokenExists(user, token);
 
-    public String getPresignedDownloadUrl(HairStickerPart part, String imgName){
-        return fileServerService.getPresignedUrl(editor_bucket, bucketResultName(part,imgName));
-    }
+        String imgUrl = "BALD/upload/"+imgName+".png";
 
-    public boolean resultImgExist(HairStickerPart part, String imgName){
-        return fileServerService.isFileExists(editor_bucket,bucketResultName(part,imgName));
+        fileServerService.fileExists(editor_bucket,imgUrl);
+
+        EditToolBaldRequest baldReq = EditToolBaldRequest.create(imgUrl);
+
+        Map<String, String> attr = new HashMap<>();
+        attr.put("bucket", editor_bucket);
+        attr.put("key", imgUrl);
+        attr.put("imgName", imgName);
+        attr.put("language", user.getLanguage().name());
+
+        Message message = new Message("Bald_msg", baldReq, userName, token, attr);
+        editorRabbitMqProducer.send(message);
     }
 
     public void editHairBangSend(String imgName,String userName,String token){
         User user = userRepository.findByName(userName);
         isTokenExists(user, token);
 
-        String oriUrl = bucketUploadName(HairStickerPart.BANG,imgName,"ori");
-        String maskUrl = bucketUploadName(HairStickerPart.BANG,imgName,"mask");
-        String cannyUrl = bucketUploadName(HairStickerPart.BANG,imgName,"canny");
+        String oriUrl = bucketUploadName(HairEditPart.BANG,imgName,"ori");
+        String maskUrl = bucketUploadName(HairEditPart.BANG,imgName,"mask");
+        String cannyUrl = bucketUploadName(HairEditPart.BANG,imgName,"canny");
 
         fileServerService.fileExists(editor_bucket,oriUrl);
 
@@ -126,7 +112,7 @@ public class EditToolWebuiService {
 
         Map<String, String> attr = new HashMap<>();
         attr.put("bucket", editor_bucket);
-        attr.put("key", bucketResultName(HairStickerPart.BANG,imgName));
+        attr.put("key", bucketResultName(HairEditPart.BANG,imgName));
         attr.put("imgName", imgName);
         attr.put("language", user.getLanguage().name());
 
@@ -134,24 +120,28 @@ public class EditToolWebuiService {
         editorRabbitMqProducer.send(message);
     }
 
-    public List<HairSticker> getHairStickerList(HairStickerPart part){
-        return hairStickerRepository.findByPartAndUse(part,true);
+
+    public List<PresignedUrlObject> getPresignedUploadUrlList(String imgName, HairEditPart part){
+        List<PresignedUrlObject> preSignedUrls = new ArrayList<>();
+        for (String state:List.of("ori","mask","canny")){
+            String presignedUrl = fileServerService.uploadPresignedUrl(editor_bucket, bucketUploadName(part,imgName,state));
+            preSignedUrls.add(PresignedUrlObject.create(state, presignedUrl));
+        }
+        return preSignedUrls;
     }
 
-    @Transactional(readOnly = true)
-    public List<HairStickerUrlListDto> getHairStickerListDownloadUrl(HairStickerPart part, Language language){
-        if (language == null) language = Language.KO;
-        List<HairSticker> hairStickers = hairStickerRepository.findByPartAndUse(part,true);
-        Language finalLanguage = language;
-        return hairStickers.stream()
-                .map(hairSticker -> HairStickerUrlListDto.fromEntity(
-                        hairSticker,
-                        fileServerService.getPresignedUrl(sticker_bucket, stickerImgBucketName(part, hairSticker.getName(), finalLanguage)),
-                        fileServerService.getPresignedUrl(sticker_bucket, stickerPartBucketName(part, hairSticker.getName()))
-                        )
-                )
-                .collect(Collectors.toList())
-                ;
+    public PresignedUrlObject getPresignedUploadUrl(String imgName, HairEditPart part){
+        String presignedUrl = fileServerService.uploadPresignedUrl(editor_bucket, "BALD/upload/"+imgName+".png");
+        return PresignedUrlObject.create("BALD", presignedUrl);
+    }
+
+
+    public String getPresignedDownloadUrl(HairEditPart part, String imgName){
+        return fileServerService.getPresignedUrl(editor_bucket, bucketResultName(part,imgName));
+    }
+
+    public boolean resultImgExist(HairEditPart part, String imgName){
+        return fileServerService.isFileExists(editor_bucket,bucketResultName(part,imgName));
     }
 
     private void isTokenExists(User user, String token){
@@ -159,17 +149,10 @@ public class EditToolWebuiService {
             throw new IncorrectAccessException("잘못된 접근입니다. - 사용자를 찾을 수 없습니다.");
         }
     }
-    private String stickerImgBucketName(HairStickerPart part, String imgName, Language language){
-        return part+"/img/"+language.name()+"/"+imgName;
-    }
-    private String stickerPartBucketName(HairStickerPart part, String imgName){
-        return part+"/part/"+imgName;
-    }
-
-    private String bucketUploadName(HairStickerPart part, String imgName, String state){
+    private String bucketUploadName(HairEditPart part, String imgName, String state){
         return part+"/upload/"+imgName+"_"+state+".png";
     }
-    private String bucketResultName(HairStickerPart part, String imgName){
+    private String bucketResultName(HairEditPart part, String imgName){
         return part+"/result/"+imgName+"_result.png";
     }
 }

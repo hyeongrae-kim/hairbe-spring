@@ -4,6 +4,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+// BaseEditToolRequest
+
 @Getter
 @NoArgsConstructor
 public class EditToolBangRequests {
@@ -32,14 +34,13 @@ public class EditToolBangRequests {
 
     public static EditToolBangRequests create(String[] originalImg, String maskImg, String cannyImg, Long imgSize){
         EditToolBangRequests req = new EditToolBangRequests();
-        ControlNetArgs arg = new ControlNetArgs();
-        arg.setCannyImage(cannyImg, imgSize);
+
+        ControlNetArgs arg = ControlNetArgs.setBangCanny(cannyImg, imgSize);
 
         ControlNetScript script = new ControlNetScript();
         script.setControlNetArg(new ControlNetArgs[]{arg});
 
-        AlwaysonScripts alwaysonScripts = new AlwaysonScripts();
-        alwaysonScripts.setControlnet(script);
+        AlwaysonScripts alwaysonScripts = AlwaysonScripts.setControlnet(script);
         req.alwayson_scripts = alwaysonScripts;
         req.init_images = originalImg;
         req.mask = maskImg;
@@ -62,13 +63,4 @@ public class EditToolBangRequests {
         this.mask_blur = 5;
         this.inpaint_full_res_padding =38;
     }
-//
-//    public void setImage(String[] originalImg, String maskImg){
-//        this.init_images = originalImg;
-//        this.mask = maskImg;
-//    }
-//
-//    public void setAlwaysonScripts(AlwaysonScripts alwayson_scripts){
-//        this.alwayson_scripts = alwayson_scripts;
-//    }
 }

@@ -1,8 +1,7 @@
-package com.example.hairbackend.infrastructure.editor;
+package com.example.hairbackend.application.editor;
 
 import com.example.hairbackend.domain.editor.HairSticker;
 import com.example.hairbackend.domain.editor.HairStickerPartCategory;
-import com.example.hairbackend.domain.user.entity.Language;
 import lombok.Builder;
 import lombok.Getter;
 
