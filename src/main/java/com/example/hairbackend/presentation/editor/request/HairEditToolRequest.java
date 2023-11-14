@@ -1,4 +1,4 @@
-package com.example.hairbackend.presentation.editor;
+package com.example.hairbackend.presentation.editor.request;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;

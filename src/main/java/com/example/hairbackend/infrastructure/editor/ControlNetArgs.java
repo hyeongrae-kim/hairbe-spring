@@ -51,7 +51,7 @@ public class ControlNetArgs {
         ControlNetArgs arg = new ControlNetArgs();
         setOpenposeFull(arg);
         // AI서버에서 재설정
-        arg.input_image = "";
+        arg.input_image = "null";
         arg.control_mode="Balanced";
         arg.weight = 1;
         return arg;

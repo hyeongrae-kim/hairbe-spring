@@ -77,11 +77,8 @@ public class EditToolWebuiService {
     }
 
     public String editHairBangAsync(String originalImg) {
-        // 하드코딩... 아 몰라~
-        EditToolBaldRequest baldReq = EditToolBaldRequest.create("BALD/upload/"+originalImg+".png");
-
+        EditToolBaldRequest baldReq = EditToolBaldRequest.create(editor_bucket+"/BALD/"+originalImg+".png");
         Map<String, String> request = exchangePostForMono("/hairbe/v1/baldapi", baldReq).block();
-
         return request.get("img_url").toString();
     }
 

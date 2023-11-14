@@ -5,6 +5,8 @@ import com.example.hairbackend.domain.editor.HairStickerPart;
 import com.example.hairbackend.infrastructure.editor.PresignedUrlObject;
 import com.example.hairbackend.infrastructure.messaging.rabbitmq.EditorRabbitMqProducer;
 import com.example.hairbackend.presentation.common.ApiResponse;
+import com.example.hairbackend.presentation.editor.request.HairEditToolBaldRequest;
+import com.example.hairbackend.presentation.editor.request.HairEditToolRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -31,9 +33,17 @@ public class EditToolController {
     }
     */
 
-    @PostMapping(value = "/api/v1/HairEditTool/remove")
-    public ApiResponse editRemoveHair(@Valid @RequestBody String imgName) {
-        return ApiResponse.success(editToolWebuiService.editHairBangAsync(imgName));
+    @Operation(summary = "대머리 만드는 API", description = "요청 후 이미지 다운받는 S3주소 반환")
+    @PostMapping(value = "/api/v1/HairEditTool/bald")
+    public ApiResponse editRemoveHair(@Valid @RequestBody HairEditToolBaldRequest request) {
+        return ApiResponse.success(editToolWebuiService.editHairBangAsync(request.getImgName()));
+    }
+
+    @Operation(summary = "", description = "")
+    @PostMapping(value = "/api/v1/HairEditTool/full-hair")
+    public ApiResponse editRemoveHair(@Valid @RequestBody HairEditToolRequest request) {
+        editToolWebuiService.editHairBangSend(request.getImgName(),request.getUserName(),request.getToken());
+        return ApiResponse.success(editorRabbitMqProducer.getQueueSize());
     }
 
     @Operation(summary = "V2 앞머리 합성 API - MQ ", description = "V2 합성 요청 후 MQ 대기인원 반환")
