@@ -1,7 +1,10 @@
 package com.example.hairbackend.infrastructure.editor;
 
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
 
+@Getter
 @SuperBuilder
 public class EditToolBaldRequest extends BaseEditToolRequest {
     public static EditToolBaldRequest create(String imgName) {

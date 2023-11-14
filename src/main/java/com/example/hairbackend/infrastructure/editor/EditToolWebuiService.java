@@ -3,23 +3,17 @@ import com.example.hairbackend.domain.common.exception.DetectionFaceWebClientReq
 import com.example.hairbackend.domain.common.exception.IncorrectAccessException;
 import com.example.hairbackend.domain.common.exception.WebClientRequestException;
 import com.example.hairbackend.domain.common.service.FileServerService;
-import com.example.hairbackend.domain.editor.HairStickerPart;
+import com.example.hairbackend.domain.editor.HairEditPart;
 import com.example.hairbackend.domain.editor.HairStickerRepository;
 import com.example.hairbackend.domain.user.entity.User;
 import com.example.hairbackend.domain.user.repository.UserRepository;
 import com.example.hairbackend.infrastructure.messaging.Message;
 import com.example.hairbackend.infrastructure.messaging.rabbitmq.EditorRabbitMqProducer;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
-import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.ExchangeStrategies;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -82,7 +76,7 @@ public class EditToolWebuiService {
         return request.get("img_url").toString();
     }
 
-    public void editHairBaldSend(String imgName,String userName,String token){
+    public void editHairBaldSend(String imgName, String userName, String token){
         User user = userRepository.findByName(userName);
         isTokenExists(user, token);
 
@@ -106,9 +100,9 @@ public class EditToolWebuiService {
         User user = userRepository.findByName(userName);
         isTokenExists(user, token);
 
-        String oriUrl = bucketUploadName(HairStickerPart.BANG,imgName,"ori");
-        String maskUrl = bucketUploadName(HairStickerPart.BANG,imgName,"mask");
-        String cannyUrl = bucketUploadName(HairStickerPart.BANG,imgName,"canny");
+        String oriUrl = bucketUploadName(HairEditPart.BANG,imgName,"ori");
+        String maskUrl = bucketUploadName(HairEditPart.BANG,imgName,"mask");
+        String cannyUrl = bucketUploadName(HairEditPart.BANG,imgName,"canny");
 
         fileServerService.fileExists(editor_bucket,oriUrl);
 
@@ -118,7 +112,7 @@ public class EditToolWebuiService {
 
         Map<String, String> attr = new HashMap<>();
         attr.put("bucket", editor_bucket);
-        attr.put("key", bucketResultName(HairStickerPart.BANG,imgName));
+        attr.put("key", bucketResultName(HairEditPart.BANG,imgName));
         attr.put("imgName", imgName);
         attr.put("language", user.getLanguage().name());
 
@@ -127,7 +121,7 @@ public class EditToolWebuiService {
     }
 
 
-    public List<PresignedUrlObject> getPresignedUploadUrlList(String imgName, HairStickerPart part){
+    public List<PresignedUrlObject> getPresignedUploadUrlList(String imgName, HairEditPart part){
         List<PresignedUrlObject> preSignedUrls = new ArrayList<>();
         for (String state:List.of("ori","mask","canny")){
             String presignedUrl = fileServerService.uploadPresignedUrl(editor_bucket, bucketUploadName(part,imgName,state));
@@ -136,11 +130,17 @@ public class EditToolWebuiService {
         return preSignedUrls;
     }
 
-    public String getPresignedDownloadUrl(HairStickerPart part, String imgName){
+    public PresignedUrlObject getPresignedUploadUrl(String imgName, HairEditPart part){
+        String presignedUrl = fileServerService.uploadPresignedUrl(editor_bucket, "BALD/upload/"+imgName+".png");
+        return PresignedUrlObject.create("BALD", presignedUrl);
+    }
+
+
+    public String getPresignedDownloadUrl(HairEditPart part, String imgName){
         return fileServerService.getPresignedUrl(editor_bucket, bucketResultName(part,imgName));
     }
 
-    public boolean resultImgExist(HairStickerPart part, String imgName){
+    public boolean resultImgExist(HairEditPart part, String imgName){
         return fileServerService.isFileExists(editor_bucket,bucketResultName(part,imgName));
     }
 
@@ -149,10 +149,10 @@ public class EditToolWebuiService {
             throw new IncorrectAccessException("잘못된 접근입니다. - 사용자를 찾을 수 없습니다.");
         }
     }
-    private String bucketUploadName(HairStickerPart part, String imgName, String state){
+    private String bucketUploadName(HairEditPart part, String imgName, String state){
         return part+"/upload/"+imgName+"_"+state+".png";
     }
-    private String bucketResultName(HairStickerPart part, String imgName){
+    private String bucketResultName(HairEditPart part, String imgName){
         return part+"/result/"+imgName+"_result.png";
     }
 }

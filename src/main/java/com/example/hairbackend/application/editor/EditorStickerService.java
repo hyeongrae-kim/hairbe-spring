@@ -1,7 +1,7 @@
 package com.example.hairbackend.application.editor;
 import com.example.hairbackend.domain.common.service.FileServerService;
+import com.example.hairbackend.domain.editor.HairEditPart;
 import com.example.hairbackend.domain.editor.HairSticker;
-import com.example.hairbackend.domain.editor.HairStickerPart;
 import com.example.hairbackend.domain.editor.HairStickerRepository;
 import com.example.hairbackend.domain.user.entity.Language;
 import lombok.RequiredArgsConstructor;
@@ -27,12 +27,12 @@ public class EditorStickerService {
     private String sticker_bucket;
 
     @Transactional(readOnly = true)
-    public List<HairSticker> getHairStickerList(HairStickerPart part){
+    public List<HairSticker> getHairStickerList(HairEditPart part){
         return hairStickerRepository.findByPartAndUse(part,true);
     }
 
     @Transactional(readOnly = true)
-    public List<HairStickerUrlListDto> getHairStickerListDownloadUrl(HairStickerPart part, Language language){
+    public List<HairStickerUrlListDto> getHairStickerListDownloadUrl(HairEditPart part, Language language){
         if (language == null) language = Language.KO;
         List<HairSticker> hairStickers = hairStickerRepository.findByPartAndUse(part,true);
         Language finalLanguage = language;
@@ -47,10 +47,10 @@ public class EditorStickerService {
                 ;
     }
 
-    private String stickerImgBucketName(HairStickerPart part, String imgName, Language language){
+    private String stickerImgBucketName(HairEditPart part, String imgName, Language language){
         return part+"/img/"+language.name()+"/"+imgName;
     }
-    private String stickerPartBucketName(HairStickerPart part, String imgName){
+    private String stickerPartBucketName(HairEditPart part, String imgName){
         return part+"/part/"+imgName;
     }
 

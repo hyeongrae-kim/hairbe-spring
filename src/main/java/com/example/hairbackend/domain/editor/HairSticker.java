@@ -1,6 +1,5 @@
 package com.example.hairbackend.domain.editor;
 
-import com.example.hairbackend.domain.user.entity.Language;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -19,7 +18,7 @@ public class HairSticker {
     private String partPath;
     private String imgPath;
     @Enumerated(EnumType.STRING)
-    private HairStickerPart part;
+    private HairEditPart part;
     @Enumerated(EnumType.STRING)
     private HairStickerPartCategory stickerCategory;
     private Boolean use;

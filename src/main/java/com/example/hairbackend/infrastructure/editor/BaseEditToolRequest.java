@@ -1,12 +1,10 @@
 package com.example.hairbackend.infrastructure.editor;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import lombok.experimental.SuperBuilder;
 
+@Getter
 @SuperBuilder
 public class BaseEditToolRequest {
     private String sd_model_checkpoint;
