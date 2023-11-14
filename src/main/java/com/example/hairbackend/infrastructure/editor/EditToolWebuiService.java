@@ -120,6 +120,30 @@ public class EditToolWebuiService {
         editorRabbitMqProducer.send(message);
     }
 
+    public void editFullHairSend(String imgName,String userName,String token){
+        User user = userRepository.findByName(userName);
+        isTokenExists(user, token);
+
+        String oriUrl = bucketUploadName(HairEditPart.FULL_HAIR,imgName,"ori");
+        String maskUrl = bucketUploadName(HairEditPart.FULL_HAIR,imgName,"mask");
+        String cannyUrl = bucketUploadName(HairEditPart.FULL_HAIR,imgName,"canny");
+
+        fileServerService.fileExists(editor_bucket,oriUrl);
+
+        EditToolBangRequests bangReq = EditToolBangRequests.create(
+                new String[]{oriUrl},maskUrl,cannyUrl,0l
+        );
+
+        Map<String, String> attr = new HashMap<>();
+        attr.put("bucket", editor_bucket);
+        attr.put("key", bucketResultName(HairEditPart.FULL_HAIR,imgName));
+        attr.put("imgName", imgName);
+        attr.put("language", user.getLanguage().name());
+
+        Message message = new Message("Bang_msg", bangReq, userName, token, attr);
+        editorRabbitMqProducer.send(message);
+    }
+
 
     public List<PresignedUrlObject> getPresignedUploadUrlList(String imgName, HairEditPart part){
         List<PresignedUrlObject> preSignedUrls = new ArrayList<>();

@@ -38,7 +38,7 @@ public class EditToolController {
 //        return ApiResponse.success(editToolWebuiService.editHairBangAsync(request.getImgName()));
 //    }
 
-    @Operation(summary = "대머리 만드는 API", description = "요청 후 이미지 다운받는 S3주소 반환")
+    @Operation(summary = "대머리 API", description = "요청 후 대기인원반환 + 이미지 S3경로 message로 반환")
     @PostMapping(value = "/api/v1/HairEditTool/bald")
     public ApiResponse editRemoveHair(@Valid @RequestBody HairEditToolRequest request) {
         editToolWebuiService.editHairBaldSend(request.getImgName(),request.getUserName(),request.getToken());
@@ -58,6 +58,7 @@ public class EditToolController {
         editToolWebuiService.editHairBangSend(request.getImgName(),request.getUserName(),request.getToken());
         return ApiResponse.success(editorRabbitMqProducer.getQueueSize());
     }
+
 
     @Operation(summary = "이미지 합성 대기 인원 API",description = "앞머리 합성하기위한 대기인원만 반환")
     @GetMapping(value = "/api/v1/HairEditTool/queueSize")
