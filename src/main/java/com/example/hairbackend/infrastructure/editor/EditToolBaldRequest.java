@@ -9,8 +9,8 @@ import lombok.experimental.SuperBuilder;
 public class EditToolBaldRequest extends BaseEditToolRequest {
     public static EditToolBaldRequest create(String imgName) {
         ControlNetScript script = new ControlNetScript();
-        script.addControlNetArg(ControlNetArgs.setBaldOpenposeFull());
         script.addControlNetArg(ControlNetArgs.setBaldCanny());
+        script.addControlNetArg(ControlNetArgs.setBaldOpenposeFull());
 
         AlwaysonScripts alwaysonScripts = AlwaysonScripts.setControlnet(script);
 
