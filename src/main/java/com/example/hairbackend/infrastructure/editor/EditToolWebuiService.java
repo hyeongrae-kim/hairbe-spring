@@ -76,10 +76,30 @@ public class EditToolWebuiService {
                 });
     }
 
-    public String editHairBangAsync(String originalImg) {
+    public String editHairBaldAsync(String originalImg) {
         EditToolBaldRequest baldReq = EditToolBaldRequest.create(editor_bucket+"/BALD/"+originalImg+".png");
         Map<String, String> request = exchangePostForMono("/hairbe/v1/baldapi", baldReq).block();
         return request.get("img_url").toString();
+    }
+
+    public void editHairBaldSend(String imgName,String userName,String token){
+        User user = userRepository.findByName(userName);
+        isTokenExists(user, token);
+
+        String imgUrl = "BALD/upload/"+imgName+".png";
+
+        fileServerService.fileExists(editor_bucket,imgUrl);
+
+        EditToolBaldRequest baldReq = EditToolBaldRequest.create(imgUrl);
+
+        Map<String, String> attr = new HashMap<>();
+        attr.put("bucket", editor_bucket);
+        attr.put("key", imgUrl);
+        attr.put("imgName", imgName);
+        attr.put("language", user.getLanguage().name());
+
+        Message message = new Message("Bald_msg", baldReq, userName, token, attr);
+        editorRabbitMqProducer.send(message);
     }
 
     public void editHairBangSend(String imgName,String userName,String token){

@@ -33,15 +33,22 @@ public class EditToolController {
     }
     */
 
+//    @Operation(summary = "대머리 만드는 API", description = "요청 후 이미지 다운받는 S3주소 반환")
+//    @PostMapping(value = "/api/v1/HairEditTool/bald")
+//    public ApiResponse editRemoveHair(@Valid @RequestBody HairEditToolBaldRequest request) {
+//        return ApiResponse.success(editToolWebuiService.editHairBangAsync(request.getImgName()));
+//    }
+
     @Operation(summary = "대머리 만드는 API", description = "요청 후 이미지 다운받는 S3주소 반환")
     @PostMapping(value = "/api/v1/HairEditTool/bald")
-    public ApiResponse editRemoveHair(@Valid @RequestBody HairEditToolBaldRequest request) {
-        return ApiResponse.success(editToolWebuiService.editHairBangAsync(request.getImgName()));
+    public ApiResponse editRemoveHair(@Valid @RequestBody HairEditToolRequest request) {
+        editToolWebuiService.editHairBaldSend(request.getImgName(),request.getUserName(),request.getToken());
+        return ApiResponse.success(editorRabbitMqProducer.getQueueSize());
     }
 
     @Operation(summary = "", description = "")
     @PostMapping(value = "/api/v1/HairEditTool/full-hair")
-    public ApiResponse editRemoveHair(@Valid @RequestBody HairEditToolRequest request) {
+    public ApiResponse editHairV1(@Valid @RequestBody HairEditToolRequest request) {
         editToolWebuiService.editHairBangSend(request.getImgName(),request.getUserName(),request.getToken());
         return ApiResponse.success(editorRabbitMqProducer.getQueueSize());
     }
