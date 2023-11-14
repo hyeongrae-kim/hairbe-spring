@@ -47,6 +47,17 @@ public class ControlNetArgs {
         return arg;
     }
 
+    public static ControlNetArgs setFullHairCanny(String cannyImg){
+        ControlNetArgs arg = new ControlNetArgs();
+        setCanny(arg);
+        arg.input_image = cannyImg;
+        arg.control_mode="ControlNet is more important";
+        arg.weight = 1.3;
+        arg.threshold_a = 80;
+        arg.threshold_b = 121;
+        return arg;
+    }
+
     public static ControlNetArgs setBaldOpenposeFull(){
         ControlNetArgs arg = new ControlNetArgs();
         setOpenposeFull(arg);
