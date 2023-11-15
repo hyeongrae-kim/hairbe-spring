@@ -140,7 +140,7 @@ public class EditToolWebuiService {
         attr.put("imgName", imgName);
         attr.put("language", user.getLanguage().name());
 
-        Message message = new Message("FullHair_msg", fullHairReq, userName, token, attr);
+        Message message = new Message("Full_hair_msg", fullHairReq, userName, token, attr);
         editorRabbitMqProducer.send(message);
     }
 
