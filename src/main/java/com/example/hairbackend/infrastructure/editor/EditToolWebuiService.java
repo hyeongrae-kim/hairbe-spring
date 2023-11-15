@@ -88,7 +88,7 @@ public class EditToolWebuiService {
 
         Map<String, String> attr = new HashMap<>();
         attr.put("bucket", editor_bucket);
-        attr.put("key", imgUrl);
+        attr.put("key", bucketResultName(HairEditPart.BALD,imgName));
         attr.put("imgName", imgName);
         attr.put("language", user.getLanguage().name());
 
