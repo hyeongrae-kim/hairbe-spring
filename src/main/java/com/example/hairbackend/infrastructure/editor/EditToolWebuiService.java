@@ -107,7 +107,7 @@ public class EditToolWebuiService {
         fileServerService.fileExists(editor_bucket,oriUrl);
 
         EditToolBangRequests bangReq = EditToolBangRequests.create(
-            new String[]{oriUrl},maskUrl,cannyUrl,0l
+            oriUrl,maskUrl,cannyUrl,0l
         );
 
         Map<String, String> attr = new HashMap<>();
@@ -130,8 +130,8 @@ public class EditToolWebuiService {
 
         fileServerService.fileExists(editor_bucket,oriUrl);
 
-        EditToolBangRequests bangReq = EditToolBangRequests.create(
-                new String[]{oriUrl},maskUrl,cannyUrl,0l
+        EditToolFullHairRequest fullHairReq = EditToolFullHairRequest.create(
+                oriUrl,maskUrl,cannyUrl
         );
 
         Map<String, String> attr = new HashMap<>();
@@ -140,7 +140,7 @@ public class EditToolWebuiService {
         attr.put("imgName", imgName);
         attr.put("language", user.getLanguage().name());
 
-        Message message = new Message("Bang_msg", bangReq, userName, token, attr);
+        Message message = new Message("FullHair_msg", fullHairReq, userName, token, attr);
         editorRabbitMqProducer.send(message);
     }
 
