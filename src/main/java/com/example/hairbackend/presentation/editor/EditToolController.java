@@ -38,21 +38,21 @@ public class EditToolController {
 //        return ApiResponse.success(editToolWebuiService.editHairBangAsync(request.getImgName()));
 //    }
 
-    @Operation(summary = "대머리 API", description = "요청 후 대기인원반환 + 이미지 S3경로 message로 반환")
+    @Operation(summary = "대머리 API", description = "요청 후 대기인원반환 + 이미지 S3경로 message로 반환 messageId = Bald_msg")
     @PostMapping(value = "/api/v1/HairEditTool/bald")
     public ApiResponse editRemoveHair(@Valid @RequestBody HairEditToolRequest request) {
         editToolWebuiService.editHairBaldSend(request.getImgName(),request.getUserName(),request.getToken());
         return ApiResponse.success(editorRabbitMqProducer.getQueueSize());
     }
 
-    @Operation(summary = "", description = "")
+    @Operation(summary = "헤어 합성 API", description = "헤어 합성 API - messageId = Full_hair_msg")
     @PostMapping(value = "/api/v1/HairEditTool/full-hair")
-    public ApiResponse editHairV1(@Valid @RequestBody HairEditToolRequest request) {
-        editToolWebuiService.editHairBangSend(request.getImgName(),request.getUserName(),request.getToken());
+    public ApiResponse editFullHairV1(@Valid @RequestBody HairEditToolRequest request) {
+        editToolWebuiService.editFullHairSend(request.getImgName(),request.getUserName(),request.getToken());
         return ApiResponse.success(editorRabbitMqProducer.getQueueSize());
     }
 
-    @Operation(summary = "V2 앞머리 합성 API - MQ ", description = "V2 합성 요청 후 MQ 대기인원 반환")
+    @Operation(summary = "V2 앞머리 합성 API - MQ ", description = "V2 합성 요청 후 MQ 대기인원 반환 messageId = Bang_msg")
     @PostMapping(value = "/api/v2/HairEditTool/bang")
     public ApiResponse<Long> editHairBangV2(@Valid @RequestBody HairEditToolRequest request){
         editToolWebuiService.editHairBangSend(request.getImgName(),request.getUserName(),request.getToken());
