@@ -30,6 +30,9 @@ public class EditorRabbitMqConsumer {
         validateMessage(message);
         Map<String,String> msgData = new HashMap<>();
         msgData.put("type", "editor");
+        if (message.get("message_id") != null){
+            msgData.put("key", (String) message.get("message_id"));
+        }
         msgData.put("img_url", message.get("img_url").toString());
         String token = message.get("token").toString();
 
@@ -51,7 +54,12 @@ public class EditorRabbitMqConsumer {
             }
         }
 
-        notificationService.sendNotificationWithDataMessage(token, "", title, content,msgData);
+        if (message.get("message_id") != null && message.get("message_id") != "Bald_msg"){
+            notificationService.sendMessageByToken(token, "",msgData);
+        }
+        else {
+            notificationService.sendNotificationWithDataMessage(token, "", title, content,msgData);
+        }
     }
 
     private void validateMessage(LinkedHashMap message) {
