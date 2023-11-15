@@ -132,7 +132,7 @@ public class FirebaseNotificationServiceImpl implements NotificationService {
     }
 
     @Async
-    public void sendMessageByToken(String token,String topic, String title, String body, Map<String,String> data) {
+    public void sendMessageByToken(String token,String topic, Map<String,String> data) {
         if (token.isEmpty()) {
             throw new NotFoundFcmTokenException("토큰이 존재하지 않습니다.");
         }
