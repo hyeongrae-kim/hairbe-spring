@@ -54,7 +54,7 @@ public class EditorRabbitMqConsumer {
             }
         }
 
-        if (message.get("message_id") != null && message.get("message_id") != "Bald_msg"){
+        if (message.get("message_id") != null && message.get("message_id") == "Bald_msg"){
             notificationService.sendMessageByToken(token, "",msgData);
         }
         else {
