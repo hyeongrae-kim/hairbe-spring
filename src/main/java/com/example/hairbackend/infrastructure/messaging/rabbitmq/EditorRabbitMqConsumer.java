@@ -28,9 +28,6 @@ public class EditorRabbitMqConsumer {
     @RabbitListener(queues = RabbitMqName.QUEUE_EDITOR_RESPONSE)
     public void receive(LinkedHashMap message) {
         log.info(message.toString());
-        log.info("test~~~~~~~");
-        System.out.println(message.toString());
-        System.out.println("test~~~~~~");
         validateMessage(message);
         Map<String,String> msgData = new HashMap<>();
         msgData.put("type", "editor");
@@ -59,6 +56,8 @@ public class EditorRabbitMqConsumer {
         }
 
         if (message.get("message_id") != null && message.get("message_id") == "Bald_msg"){
+            log.info("bald~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
+            log.info(message.get("img_url").toString());
             notificationService.sendMessageByToken(token, "",msgData);
         }
         else {
