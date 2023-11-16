@@ -54,6 +54,17 @@ public class EditorRabbitMqConsumer {
                 content = NotificationMessage.EDIT_COMPLETE_CONTENT_EN;
             }
         }
+        log.info(message.get("message_id").toString());
+        log.info(message.get("message_id").toString());
+        log.info(message.get("message_id").toString());
+        log.info(message.get("message_id").toString());
+        log.info(message.get("message_id").toString());
+        log.info(message.get("message_id").toString());
+        log.info(message.get("message_id").toString());
+        log.info(message.get("message_id").toString());
+        log.info(message.get("message_id").toString());
+        log.info(message.get("message_id").toString());
+        log.info(message.get("message_id").toString());
 
         if (message.get("message_id") != null && message.get("message_id") == "Bald_msg"){
             log.info("bald~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
