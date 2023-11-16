@@ -55,8 +55,8 @@ public class EditorRabbitMqConsumer {
             }
         }
 
-        if (message.get("message_id") != null && message.get("message_id").toString() == "Bald_msg"){
-            log.info("왜 안되는겨,,,,,,,,,,,,,,");
+        if (message.get("message_id") != null && message.get("message_id").toString().equals("Bald_msg")){
+            log.info("난 진짜 바보다;");
             notificationService.sendMessageByToken(token, "",msgData);
         }
         else {
