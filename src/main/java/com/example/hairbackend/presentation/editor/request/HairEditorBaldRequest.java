@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Pattern;
 
 @Getter
@@ -17,6 +18,6 @@ public class HairEditorBaldRequest {
     String userName;
     @NotBlank(message = "토큰은 필수 값입니다.")
     String token;
-    @NotBlank(message = "성별은 필수 값입니다.")
+    @NotNull(message = "성별은 필수 값입니다.")
     Gender gender;
 }
