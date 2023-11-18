@@ -7,7 +7,7 @@ import java.util.function.Function;
 public enum PartReportTitle {
     EFFECTED_BY_TEXT(
             effectedBy -> effectedBy + "(이)가 영향을 미쳤어요.",
-            effectedBy -> effectedBy + "had an effect."
+            effectedBy -> effectedBy + " had an effect."
     ),
     WRITTEN_ABOUT_TEXT(
             effectedBy -> "다양한 추천 이유 중, " + effectedBy + "의 특징을 반영해서 작성하였어요.",

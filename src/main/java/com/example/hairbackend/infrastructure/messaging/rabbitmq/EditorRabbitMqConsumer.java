@@ -3,6 +3,7 @@ package com.example.hairbackend.infrastructure.messaging.rabbitmq;
 import com.example.hairbackend.config.RabbitMqName;
 import com.example.hairbackend.domain.notification.NotificationService;
 import com.example.hairbackend.domain.user.entity.Language;
+import com.example.hairbackend.domain.user.entity.User;
 import com.example.hairbackend.domain.user.service.UserService;
 import com.example.hairbackend.infrastructure.messaging.notification.NotificationMessage;
 import lombok.RequiredArgsConstructor;
@@ -26,21 +27,40 @@ public class EditorRabbitMqConsumer {
     @RabbitHandler
     @RabbitListener(queues = RabbitMqName.QUEUE_EDITOR_RESPONSE)
     public void receive(LinkedHashMap message) {
+        log.info(message.toString());
         validateMessage(message);
         Map<String,String> msgData = new HashMap<>();
         msgData.put("type", "editor");
+        if (message.get("message_id") != null){
+            msgData.put("key", (String) message.get("message_id"));
+        }
         msgData.put("img_url", message.get("img_url").toString());
         String token = message.get("token").toString();
 
         String title = NotificationMessage.EDIT_COMPLETE_TITLE;
         String content = NotificationMessage.EDIT_COMPLETE_CONTENT;
 
-        if (message.get("language") != null && message.get("language").toString().equals(Language.KO)){
-            title = NotificationMessage.EDIT_COMPLETE_TITLE_EN;
-            content = NotificationMessage.EDIT_COMPLETE_CONTENT_EN;
+        // app 버전 올리면 수정 (예전 api 대응 코드)
+        if (message.get("language") == null){
+            User user = userService.getToken(token);
+            if (user.getLanguage() != null && user.getLanguage().equals(Language.EN)){
+                title = NotificationMessage.EDIT_COMPLETE_TITLE_EN;
+                content = NotificationMessage.EDIT_COMPLETE_CONTENT_EN;
+            }
+        }
+        else {
+            if (message.get("language").toString().equals(Language.EN)){
+                title = NotificationMessage.EDIT_COMPLETE_TITLE_EN;
+                content = NotificationMessage.EDIT_COMPLETE_CONTENT_EN;
+            }
         }
 
-        notificationService.sendNotificationWithDataMessage(token, "", title, content,msgData);
+        if (message.get("message_id") != null && message.get("message_id").toString().equals("Bald_msg")){
+            notificationService.sendMessageByToken(token, "",msgData);
+        }
+        else {
+            notificationService.sendNotificationWithDataMessage(token, "", title, content,msgData);
+        }
     }
 
     private void validateMessage(LinkedHashMap message) {
