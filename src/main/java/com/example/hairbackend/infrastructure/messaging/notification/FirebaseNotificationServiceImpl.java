@@ -3,6 +3,9 @@ package com.example.hairbackend.infrastructure.messaging.notification;
 import com.example.hairbackend.domain.common.exception.FirbaseMessageSendException;
 import com.example.hairbackend.domain.common.exception.NotFoundFcmTokenException;
 import com.example.hairbackend.domain.notification.NotificationService;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseAuthException;
+import com.google.firebase.auth.FirebaseToken;
 import com.google.firebase.messaging.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -36,6 +39,19 @@ public class FirebaseNotificationServiceImpl implements NotificationService {
                 .setBody(body)
                 .build();
 
+        for (String token : tokenList) {
+            try {
+                Message message = Message.builder()
+                        .setToken(token)
+                        .setNotification(notification)
+                        .build();
+                firebaseMessaging.send(message);
+            } catch (FirebaseMessagingException e) {
+                System.err.println("Error sending message to token " + token + ": " + e.getMessage());
+            }
+        }
+
+      /*
         int batchSize = 500;
         int totalTokens = tokenList.size();
         int startIndex = 0;
@@ -45,11 +61,21 @@ public class FirebaseNotificationServiceImpl implements NotificationService {
         stopWatch.start();
 
         try {
+            // 500개씩 배치로 보내야함
             while (startIndex < totalTokens) {
                 endIndex = Math.min(startIndex + batchSize, totalTokens);
                 List<String> batchTokens = tokenList.subList(startIndex, endIndex);
+                for (String t :batchTokens) {
+                    System.out.println(t);
+                    System.out.println(isValidToken(t));
+                }
 
-                List<Message> messages = batchTokens.stream().map(token -> Message.builder()
+                List<String> validTokens = batchTokens.stream()
+                        .filter(this::isValidToken)
+                        .collect(Collectors.toList());
+                System.out.println(validTokens.size());
+
+                List<Message> messages = validTokens.stream().map(token -> Message.builder()
                         .putData("time", String.valueOf(LocalDateTime.now()))
                         .setNotification(notification)
                         .setToken(token)
@@ -66,7 +92,8 @@ public class FirebaseNotificationServiceImpl implements NotificationService {
             throw new FirbaseMessageSendException("메세지 전송 오류가 발생했습니다." + e.getMessage());
         } finally {
             stopWatch.stop();
-        }
+        }*/
+
     }
 
     @Override
@@ -152,6 +179,18 @@ public class FirebaseNotificationServiceImpl implements NotificationService {
             firebaseMessaging.send(message);
         } catch (FirebaseMessagingException e) {
             throw new FirbaseMessageSendException("메세지 전송 오류가 발생했습니다." + e.getMessage());
+        }
+    }
+
+    private boolean isValidToken(String token) {
+        try {
+            if (token != null && !token.isBlank()){
+                FirebaseToken decodedToken = FirebaseAuth.getInstance().verifyIdToken(token, true);
+                return true;
+            }
+            return false;
+        } catch (FirebaseAuthException e) {
+            return false;
         }
     }
 }
