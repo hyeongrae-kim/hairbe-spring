@@ -1,4 +1,4 @@
-package com.example.hairbackend.application.report.dto;
+package com.example.hairbackend.application.report;
 
 import lombok.Builder;
 import lombok.Getter;

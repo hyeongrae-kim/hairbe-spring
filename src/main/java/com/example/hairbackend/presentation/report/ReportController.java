@@ -7,6 +7,7 @@ import com.example.hairbackend.domain.report.entity.FaceShapeReport;
 import com.example.hairbackend.domain.report.entity.FaceAnalysisReport;
 import com.example.hairbackend.domain.report.service.FaceAnalysisReportService;
 import com.example.hairbackend.domain.report.service.PartReportService;
+import com.example.hairbackend.domain.user.entity.Language;
 import com.example.hairbackend.presentation.common.ApiResponse;
 import com.example.hairbackend.presentation.report.request.CreateAnalysisReportRequest;
 import com.example.hairbackend.presentation.report.response.UserFaceAnalysisResultsResponse;
@@ -16,6 +17,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
@@ -28,16 +30,12 @@ public class ReportController {
     @Operation(summary = "요약보고서 조회", description = "공유용 요약보고서 조회")
     @GetMapping("/part")
     public ApiResponse getFaceShapeReport(@RequestParam(value = "faceLengthType") FaceLengthType faceLengthType,
-                                       @RequestParam(value = "faceShapeType") FaceShapeType faceShapeType){
-        FaceShapeReport faceShapeReport = partReportService.getPartReport(faceLengthType, faceShapeType);
+                                          @RequestParam(value = "faceShapeType") FaceShapeType faceShapeType,
+                                          @RequestParam(value = "language", required = false, defaultValue = "KO")Language language){
+        FaceShapeReport faceShapeReport = partReportService.getPartReport(faceLengthType, faceShapeType, language);
         return ApiResponse.success(PartReportResponse.fromEntity(faceShapeReport));
     }
 
-    /**
-     * @// TODO: 2023/07/05 DetailReport(entity)로 반환 못하고, 저장되어있는 값에 이미지 url 붙여서 반환해야하므로 dto로 감싸서 보내야함.
-     * @param request
-     * @return
-     */
     @Operation(summary = "상세보고서 생성", description = "얼굴 분석결과를 받아와 상세 보고서 작성")
     @PostMapping("/create")
     public ApiResponse createDetailReport(@RequestBody CreateAnalysisReportRequest request){

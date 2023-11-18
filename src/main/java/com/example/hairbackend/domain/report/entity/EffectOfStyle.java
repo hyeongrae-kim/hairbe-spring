@@ -3,6 +3,7 @@ package com.example.hairbackend.domain.report.entity;
 
 import com.example.hairbackend.domain.hair.entity.Enum.HairStyle;
 import com.example.hairbackend.domain.hair.entity.Enum.SentimentType;
+import com.example.hairbackend.domain.user.entity.Language;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -32,12 +33,6 @@ public class EffectOfStyle {
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "description_of_effect_id")
     private DescriptionOfEffect descriptionOfEffect;
-
-    /**
-     * TODO : 1. jpa insert 될 때 default 값을 1로 지정하는 것이 바람직해보인다.
-     *      다만 어차피 검사하는 함수 로직에서 null 이면 무시하고 넘어가는 걸로 구현하면 되는 문제이기도 하다.
-     *        2. 모든 특징에 대해서 배열을 사용하지 못하고 각각의 값으로 저장해야한다는게 아쉽다.
-      */
 
     // 얼굴형
     private Float roundFaceShape;
@@ -69,4 +64,8 @@ public class EffectOfStyle {
     private Float isPhiltrumLong;
     // 관자놀이 여백 긴지
     private Float isTempleWide;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "language")
+    private Language language;
 }

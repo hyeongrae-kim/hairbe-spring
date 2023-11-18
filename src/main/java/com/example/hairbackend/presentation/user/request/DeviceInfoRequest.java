@@ -1,7 +1,6 @@
 package com.example.hairbackend.presentation.user.request;
 
 import com.example.hairbackend.domain.user.entity.DeviceInfo;
-import com.example.hairbackend.domain.user.entity.PrivacyPolicyAgreement;
 import lombok.*;
 
 import javax.validation.constraints.NotNull;

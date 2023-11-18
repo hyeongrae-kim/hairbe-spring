@@ -12,7 +12,7 @@ public interface JpaUserRepository extends JpaRepository<User, Long> {
     boolean existsByName(String name);
     boolean existsByNameAndDeviceInfoToken(String name, String token);
     List<User> findByPrivacyPolicyAgreementAdvertisementConsent(Boolean state);
-
     @Query("SELECT u.deviceInfo.token FROM User u WHERE u.deviceInfo.token IS NOT NULL AND u.deviceInfo.token <> ''")
     List<String> findTokenAll();
+    User findByDeviceInfoToken(String token);
 }

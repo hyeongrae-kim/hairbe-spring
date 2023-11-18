@@ -4,6 +4,7 @@ import com.example.hairbackend.domain.common.exception.ReportNotFoundException;
 import com.example.hairbackend.domain.analysisFace.entity.Enum.FaceEyesSizeType;
 import com.example.hairbackend.domain.report.entity.FaceEyesReport;
 import com.example.hairbackend.domain.report.repository.FaceEyesReportRepository;
+import com.example.hairbackend.domain.user.entity.Language;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -17,7 +18,7 @@ public class FaceEyesReportRepositoryAdapter implements FaceEyesReportRepository
     }
 
     @Override
-    public FaceEyesReport findByType(FaceEyesSizeType faceEyesSizeType) {
-        return jpaFaceEyesReportRepository.findByFaceEyesSizeType(faceEyesSizeType).orElseThrow(() -> new ReportNotFoundException("눈 보고서를 찾지 못했습니다."));
+    public FaceEyesReport findByType(FaceEyesSizeType faceEyesSizeType, Language language) {
+        return jpaFaceEyesReportRepository.findByFaceEyesSizeTypeAndLanguage(faceEyesSizeType, language).orElseThrow(() -> new ReportNotFoundException("눈 보고서를 찾지 못했습니다."));
     }
 }

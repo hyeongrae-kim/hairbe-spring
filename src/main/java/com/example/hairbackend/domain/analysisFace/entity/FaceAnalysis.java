@@ -18,10 +18,6 @@ public class FaceAnalysis extends BaseEntity {
     @Column(name = "face_analysis_id")
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id")
-    private User user;
-
     @OneToOne
     @JoinColumn(name = "face_image_id")
     private FaceImage faceImage;
@@ -30,18 +26,18 @@ public class FaceAnalysis extends BaseEntity {
     @JoinColumn(name = "face_point_id")
     private FacePoint facePoint;
 
-//    @OneToOne
-//    @JoinColumn(name = "face_ratio_id")
     @Embedded
     private FaceRatio faceRatio;
 
-//    @OneToOne
-//    @JoinColumn(name = "face_feature_id")
     @Embedded
     private FaceFeature faceFeature;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user;
+
     @Builder
-    public FaceAnalysis(FaceImage faceImage, FaceRatio faceRatio, FaceFeature faceFeature, User user,FacePoint facePoint){
+    public FaceAnalysis(FaceImage faceImage, FaceRatio faceRatio, FaceFeature faceFeature, FacePoint facePoint, User user){
         this.faceImage = faceImage;
         this.faceRatio = faceRatio;
         this.facePoint = facePoint;

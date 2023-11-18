@@ -6,6 +6,7 @@ import java.util.List;
 
 public interface UserRepository{
     User findByName(String name);
+    User findByToken(String token);
     boolean existsByName(String name);
     User save(User user);
     User findById(Long id);

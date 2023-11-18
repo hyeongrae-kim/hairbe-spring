@@ -29,6 +29,11 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public User getToken(String token) {
+        return userRepository.findByToken(token);
+    }
+
+    @Override
     public User create(User user, PrivacyPolicyAgreement privacyPolicyAgreement) {
         if (privacyPolicyAgreement.getPrivacyPolicyConsent().equals(false)){
             throw new PrivacyPolicyStateException("개인정보동의가 승인되지 않았습니다.");

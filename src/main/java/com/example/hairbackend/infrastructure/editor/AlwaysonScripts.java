@@ -10,9 +10,11 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class AlwaysonScripts {
     @JsonProperty("controlnet")
-    public ControlNetScript controlnet;
+    private ControlNetScript controlnet;
 
-    public void setControlnet(ControlNetScript controlnet){
-        this.controlnet = controlnet;
+    public static AlwaysonScripts setControlnet(ControlNetScript controlnet){
+        AlwaysonScripts alwaysonScripts = new AlwaysonScripts();
+        alwaysonScripts.controlnet = controlnet;
+        return alwaysonScripts;
     }
 }
