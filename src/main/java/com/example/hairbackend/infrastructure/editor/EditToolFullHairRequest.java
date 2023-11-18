@@ -6,6 +6,8 @@ import lombok.experimental.SuperBuilder;
 @Getter
 @SuperBuilder
 public class EditToolFullHairRequest extends BaseEditToolRequest {
+
+    private final String women_prompt = "backgroud, one young asian bald woman in front of the background, young asian bald woman, firm skin, flat forehead, bright skin, smooth forehead, RAW photo, subject, 8k uhd, dslr, soft lighting, high quality, film grain, Fujifilm XT3";
     public static EditToolFullHairRequest create(String originalImg, String maskImg, String cannyImg) {
         ControlNetScript script = new ControlNetScript();
         script.addControlNetArg(ControlNetArgs.setFullHairCanny(cannyImg));

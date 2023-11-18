@@ -3,6 +3,7 @@ import com.example.hairbackend.domain.common.exception.DetectionFaceWebClientReq
 import com.example.hairbackend.domain.common.exception.IncorrectAccessException;
 import com.example.hairbackend.domain.common.exception.WebClientRequestException;
 import com.example.hairbackend.domain.common.service.FileServerService;
+import com.example.hairbackend.domain.editor.Gender;
 import com.example.hairbackend.domain.editor.HairEditPart;
 import com.example.hairbackend.domain.editor.HairStickerRepository;
 import com.example.hairbackend.domain.user.entity.User;
@@ -70,13 +71,13 @@ public class EditToolWebuiService {
                 });
     }
 
-    public String editHairBaldAsync(String originalImg) {
-        EditToolBaldRequest baldReq = EditToolBaldRequest.create(editor_bucket+"/BALD/"+originalImg+".png");
+    public String editHairBaldAsync(String originalImg, Gender gender) {
+        EditToolBaldRequest baldReq = EditToolBaldRequest.create(editor_bucket+"/BALD/"+originalImg+".png", gender);
         Map<String, String> request = exchangePostForMono("/hairbe/v1/baldapi", baldReq).block();
         return request.get("img_url").toString();
     }
 
-    public void editHairBaldSend(String imgName, String userName, String token){
+    public void editHairBaldSend(String imgName, String userName, String token, Gender gender){
         User user = userRepository.findByName(userName);
         isTokenExists(user, token);
 
@@ -84,7 +85,7 @@ public class EditToolWebuiService {
 
         fileServerService.fileExists(editor_bucket,imgUrl);
 
-        EditToolBaldRequest baldReq = EditToolBaldRequest.create(imgUrl);
+        EditToolBaldRequest baldReq = EditToolBaldRequest.create(imgUrl, gender);
 
         Map<String, String> attr = new HashMap<>();
         attr.put("bucket", editor_bucket);
