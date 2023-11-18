@@ -2,5 +2,5 @@ package com.example.hairbackend.domain.editor;
 
 public enum HairStickerPartCategory {
     BANG_FULL, BANG_SEE_THROUGH, BANG_CHOPPY, BANG_SIDE,
-    PERM
+    FULL_HAIR_OTHER, FULL_HAIR_DANDY, FULL_HAIR_DROP, FULL_HAIR_FORMAD, FULL_HAIR_GUILE, FULL_HAIR_LEAF, FULL_HAIR_LONG, FULL_HAIR_SWALLOW_PERM
 }
