@@ -6,6 +6,7 @@ import lombok.experimental.SuperBuilder;
 @Getter
 @SuperBuilder
 public class EditToolFullHairRequest extends BaseEditToolRequest {
+
     public static EditToolFullHairRequest create(String originalImg, String maskImg, String cannyImg) {
         ControlNetScript script = new ControlNetScript();
         script.addControlNetArg(ControlNetArgs.setFullHairCanny(cannyImg));
@@ -25,7 +26,7 @@ public class EditToolFullHairRequest extends BaseEditToolRequest {
                 .inpaint_full_res(0)
                 .inpaint_full_res_padding(30)
                 .sampler_index("DPM++ SDE Karras")
-                .steps(20)
+                .steps(10)
                 .width(512)
                 .height(512)
                 .batch_count(1)

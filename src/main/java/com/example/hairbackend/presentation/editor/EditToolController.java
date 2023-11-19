@@ -5,7 +5,8 @@ import com.example.hairbackend.infrastructure.editor.EditToolWebuiService;
 import com.example.hairbackend.infrastructure.editor.PresignedUrlObject;
 import com.example.hairbackend.infrastructure.messaging.rabbitmq.EditorRabbitMqProducer;
 import com.example.hairbackend.presentation.common.ApiResponse;
-import com.example.hairbackend.presentation.editor.request.HairEditToolRequest;
+import com.example.hairbackend.presentation.editor.request.HairEditorBaldRequest;
+import com.example.hairbackend.presentation.editor.request.HairEditorRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -30,31 +31,38 @@ public class EditToolController {
         Mono<String> response = editToolWebuiService.editHairBangAsync(CustomMultipartFile.getBase64(originalImg), CustomMultipartFile.getBase64(maskImg), CustomMultipartFile.getBase64(cannyImg), 0L);
         return ApiResponse.success(response.block());
     }
-    */
 
-//    @Operation(summary = "대머리 만드는 API", description = "요청 후 이미지 다운받는 S3주소 반환")
-//    @PostMapping(value = "/api/v1/HairEditTool/bald")
-//    public ApiResponse editRemoveHair(@Valid @RequestBody HairEditToolBaldRequest request) {
-//        return ApiResponse.success(editToolWebuiService.editHairBangAsync(request.getImgName()));
-//    }
-
-    @Operation(summary = "대머리 API", description = "요청 후 대기인원반환 + 이미지 S3경로 message로 반환")
+    @Operation(summary = "대머리 만드는 API", description = "요청 후 이미지 다운받는 S3주소 반환")
     @PostMapping(value = "/api/v1/HairEditTool/bald")
-    public ApiResponse editRemoveHair(@Valid @RequestBody HairEditToolRequest request) {
-        editToolWebuiService.editHairBaldSend(request.getImgName(),request.getUserName(),request.getToken());
+    public ApiResponse editRemoveHair(@Valid @RequestBody HairEditToolBaldRequest request) {
+        return ApiResponse.success(editToolWebuiService.editHairBangAsync(request.getImgName()));
+    }
+*/
+    @Operation(summary = "대머리 API", description = "요청 후 대기인원반환 + 이미지 S3경로 message로 반환 key = Bald_msg")
+    @PostMapping(value = "/api/v1/HairEditTool/bald")
+    public ApiResponse editRemoveHair(@Valid @RequestBody HairEditorBaldRequest request) {
+        editToolWebuiService.editHairBaldSend(request.getImgName(),request.getUserName(),request.getToken(),request.getGender());
         return ApiResponse.success(editorRabbitMqProducer.getQueueSize());
     }
 
-    @Operation(summary = "", description = "")
+    @Operation(summary = "헤어 합성 API", description = "헤어 합성 API - key = Full_hair_msg")
     @PostMapping(value = "/api/v1/HairEditTool/full-hair")
-    public ApiResponse editHairV1(@Valid @RequestBody HairEditToolRequest request) {
-        editToolWebuiService.editHairBangSend(request.getImgName(),request.getUserName(),request.getToken());
+    public ApiResponse editFullHairV1(@Valid @RequestBody HairEditorRequest request) {
+        editToolWebuiService.editFullHairSend(request.getImgName(),request.getUserName(),request.getToken(),HairEditPart.FULL_HAIR);
         return ApiResponse.success(editorRabbitMqProducer.getQueueSize());
     }
 
-    @Operation(summary = "V2 앞머리 합성 API - MQ ", description = "V2 합성 요청 후 MQ 대기인원 반환")
+
+    @Operation(summary = "여자 헤어 합성 API", description = "헤어 합성(혹시몰라 분리함) API - key = Full_hair_msg")
+    @PostMapping(value = "/api/v1/HairEditTool/full-hair-w")
+    public ApiResponse editFullHairWoman(@Valid @RequestBody HairEditorRequest request) {
+        editToolWebuiService.editFullHairSend(request.getImgName(),request.getUserName(),request.getToken(),HairEditPart.FULL_HAIR_W);
+        return ApiResponse.success(editorRabbitMqProducer.getQueueSize());
+    }
+
+    @Operation(summary = "V2 앞머리 합성 API - MQ ", description = "V2 합성 요청 후 MQ 대기인원 반환 key = Bang_msg")
     @PostMapping(value = "/api/v2/HairEditTool/bang")
-    public ApiResponse<Long> editHairBangV2(@Valid @RequestBody HairEditToolRequest request){
+    public ApiResponse<Long> editHairBangV2(@Valid @RequestBody HairEditorRequest request){
         editToolWebuiService.editHairBangSend(request.getImgName(),request.getUserName(),request.getToken());
         return ApiResponse.success(editorRabbitMqProducer.getQueueSize());
     }
