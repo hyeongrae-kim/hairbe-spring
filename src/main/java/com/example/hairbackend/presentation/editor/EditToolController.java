@@ -48,7 +48,15 @@ public class EditToolController {
     @Operation(summary = "헤어 합성 API", description = "헤어 합성 API - key = Full_hair_msg")
     @PostMapping(value = "/api/v1/HairEditTool/full-hair")
     public ApiResponse editFullHairV1(@Valid @RequestBody HairEditorRequest request) {
-        editToolWebuiService.editFullHairSend(request.getImgName(),request.getUserName(),request.getToken());
+        editToolWebuiService.editFullHairSend(request.getImgName(),request.getUserName(),request.getToken(),HairEditPart.FULL_HAIR);
+        return ApiResponse.success(editorRabbitMqProducer.getQueueSize());
+    }
+
+
+    @Operation(summary = "여자 헤어 합성 API", description = "헤어 합성(혹시몰라 분리함) API - key = Full_hair_msg")
+    @PostMapping(value = "/api/v1/HairEditTool/full-hair-w")
+    public ApiResponse editFullHairWoman(@Valid @RequestBody HairEditorRequest request) {
+        editToolWebuiService.editFullHairSend(request.getImgName(),request.getUserName(),request.getToken(),HairEditPart.FULL_HAIR_W);
         return ApiResponse.success(editorRabbitMqProducer.getQueueSize());
     }
 
