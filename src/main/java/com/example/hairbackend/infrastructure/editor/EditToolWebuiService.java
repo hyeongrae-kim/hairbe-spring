@@ -121,13 +121,13 @@ public class EditToolWebuiService {
         editorRabbitMqProducer.send(message);
     }
 
-    public void editFullHairSend(String imgName,String userName,String token){
+    public void editFullHairSend(String imgName,String userName,String token, HairEditPart hairEditPart){
         User user = userRepository.findByName(userName);
         isTokenExists(user, token);
 
-        String oriUrl = bucketUploadName(HairEditPart.FULL_HAIR,imgName,"ori");
-        String maskUrl = bucketUploadName(HairEditPart.FULL_HAIR,imgName,"mask");
-        String cannyUrl = bucketUploadName(HairEditPart.FULL_HAIR,imgName,"canny");
+        String oriUrl = bucketUploadName(hairEditPart,imgName,"ori");
+        String maskUrl = bucketUploadName(hairEditPart,imgName,"mask");
+        String cannyUrl = bucketUploadName(hairEditPart,imgName,"canny");
 
         fileServerService.fileExists(editor_bucket,oriUrl);
 
@@ -137,7 +137,7 @@ public class EditToolWebuiService {
 
         Map<String, String> attr = new HashMap<>();
         attr.put("bucket", editor_bucket);
-        attr.put("key", bucketResultName(HairEditPart.FULL_HAIR,imgName));
+        attr.put("key", bucketResultName(hairEditPart,imgName));
         attr.put("imgName", imgName);
         attr.put("language", user.getLanguage().name());
 
