@@ -22,7 +22,7 @@ public enum PartReportTitle {
             hairStyle -> "Why HairBe doesn't like " + hairStyle
     ),
     PREFERRED_STYLING_RECOMMENDED(
-            hairStyle -> "이렇게 하면" + hairStyle + "더 어울릴 수 있어요",
+            hairStyle -> "이렇게 하면 " + hairStyle + "(이)가 더 어울릴 수 있어요",
             hairStyle -> "If you do this, " + hairStyle + " will look better"
     ),
     PREFERRED_STYLING_NOT_RECOMMENDED(
