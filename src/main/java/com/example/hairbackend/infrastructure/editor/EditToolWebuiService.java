@@ -87,11 +87,7 @@ public class EditToolWebuiService {
 
         EditToolBaldRequest baldReq = EditToolBaldRequest.create(imgUrl, gender);
 
-        Map<String, String> attr = new HashMap<>();
-        attr.put("bucket", editor_bucket);
-        attr.put("key", bucketResultName(HairEditPart.BALD,imgName));
-        attr.put("imgName", imgName);
-        attr.put("language", user.getLanguage().name());
+        Map<String, String> attr = createAttributeMap(HairEditPart.BALD,imgName,user.getLanguage().name());
 
         Message message = new Message("Bald_msg", baldReq, userName, token, attr);
         editorRabbitMqProducer.send(message);
@@ -111,11 +107,8 @@ public class EditToolWebuiService {
             oriUrl,maskUrl,cannyUrl,0l
         );
 
-        Map<String, String> attr = new HashMap<>();
-        attr.put("bucket", editor_bucket);
-        attr.put("key", bucketResultName(HairEditPart.BANG,imgName));
-        attr.put("imgName", imgName);
-        attr.put("language", user.getLanguage().name());
+        Map<String, String> attr = createAttributeMap(HairEditPart.BANG,imgName,user.getLanguage().name());
+
 
         Message message = new Message("Bang_msg", bangReq, userName, token, attr);
         editorRabbitMqProducer.send(message);
@@ -135,11 +128,7 @@ public class EditToolWebuiService {
                 oriUrl,maskUrl,cannyUrl
         );
 
-        Map<String, String> attr = new HashMap<>();
-        attr.put("bucket", editor_bucket);
-        attr.put("key", bucketResultName(hairEditPart,imgName));
-        attr.put("imgName", imgName);
-        attr.put("language", user.getLanguage().name());
+        Map<String, String> attr = createAttributeMap(hairEditPart,imgName,user.getLanguage().name());
 
         Message message = new Message("Full_hair_msg", fullHairReq, userName, token, attr);
         editorRabbitMqProducer.send(message);
@@ -169,6 +158,15 @@ public class EditToolWebuiService {
         return fileServerService.isFileExists(editor_bucket,bucketResultName(part,imgName));
     }
 
+    private Map<String, String> createAttributeMap(HairEditPart hairEditPart, String imgName, String language) {
+        Map<String, String> attr = new HashMap<>();
+        attr.put("bucket", editor_bucket);
+        attr.put("key", bucketResultName(hairEditPart, imgName));
+        attr.put("imgName", imgName);
+        attr.put("language", language);
+        return attr;
+    }
+
     private void isTokenExists(User user, String token){
         if (!user.getDeviceInfo().getToken().equals(token)){
             throw new IncorrectAccessException("잘못된 접근입니다. - 사용자를 찾을 수 없습니다.");
@@ -180,4 +178,5 @@ public class EditToolWebuiService {
     private String bucketResultName(HairEditPart part, String imgName){
         return part+"/result/"+imgName+"_result.png";
     }
+
 }
