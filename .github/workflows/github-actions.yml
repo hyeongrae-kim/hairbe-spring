@@ -102,8 +102,7 @@ jobs:
             docker rm -f devspring
             docker pull ${{ env.DOCKER_IMAGE_DEV }}:latest
             nohup docker run \
-            -d --network dev \
-            -p 8080:8080 --name devspring \
+            -d -p 8080:8080 --name devspring \
             ${{ env.DOCKER_IMAGE_DEV }} \
             > nohup.out 2>&1 &
 
