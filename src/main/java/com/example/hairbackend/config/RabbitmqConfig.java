@@ -14,6 +14,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.retry.annotation.EnableRetry;
 
+// 가상헤어체험 AI서버와 통신하기 위한 메세지 큐 설정
+
 @EnableRetry
 @Configuration
 public class RabbitmqConfig {

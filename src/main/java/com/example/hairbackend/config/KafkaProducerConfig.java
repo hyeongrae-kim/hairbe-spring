@@ -14,6 +14,9 @@ import org.springframework.kafka.support.serializer.JsonSerializer;
 import java.util.HashMap;
 import java.util.Map;
 
+// 현재 사용하지 않는 Config
+
+
 //@EnableKafka
 @Configuration
 public class KafkaProducerConfig {

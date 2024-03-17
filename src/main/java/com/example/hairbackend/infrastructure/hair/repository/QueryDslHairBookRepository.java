@@ -6,6 +6,7 @@ import com.example.hairbackend.domain.hair.entity.QHairBook;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Component;
 
 import javax.persistence.EntityManager;
@@ -16,6 +17,8 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class QueryDslHairBookRepository {
     private final EntityManager em;
+
+    @Cacheable("hairBook")
     public List<HairBook> findByTags(HairStyle hairLength, HairStyle bang, HairStyle layered, HairStyle perm) {
         JPAQueryFactory queryFactory = new JPAQueryFactory(em);
         QHairBook hairBook = QHairBook.hairBook;

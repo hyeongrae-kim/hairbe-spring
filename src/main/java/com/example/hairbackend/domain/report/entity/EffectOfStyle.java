@@ -1,6 +1,6 @@
 package com.example.hairbackend.domain.report.entity;
 
-
+import org.springframework.cache.annotation.Cacheable;
 import com.example.hairbackend.domain.hair.entity.Enum.HairStyle;
 import com.example.hairbackend.domain.hair.entity.Enum.SentimentType;
 import com.example.hairbackend.domain.user.entity.Language;
@@ -68,4 +68,10 @@ public class EffectOfStyle {
     @Enumerated(EnumType.STRING)
     @Column(name = "language")
     private Language language;
+
+    @Cacheable("descriptionOfEffect")
+    @Transient // 데이터베이스에 저장되지 않는 가상 필드임을 나타냄
+    public DescriptionOfEffect getDescriptionOfEffect() {
+        return this.descriptionOfEffect;
+    }
 }

@@ -8,6 +8,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
@@ -18,6 +20,12 @@ public class HairBookRepositoryAdapter implements HairBookRepository {
     @Override
     public List<HairBook> findByTags(HairStyle hairLength, HairStyle bang, HairStyle layered, HairStyle perm) {
         return queryDslHairBookRepository.findByTags(hairLength, bang, layered, perm);
+//        return jpaHairBookRepository.findAll().stream()
+//                .filter(hairBook -> (Objects.isNull(hairLength) || hairBook.getLengthType().equals(hairLength)))
+//                .filter(hairBook -> (Objects.isNull(bang) || hairBook.getBangType().equals(bang)))
+//                .filter(hairBook -> (Objects.isNull(layered) || hairBook.getLayeredType().equals(layered)))
+//                .filter(hairBook -> (Objects.isNull(perm) || hairBook.getPermType().equals(perm)))
+//                .collect(Collectors.toList());
 
     }
 

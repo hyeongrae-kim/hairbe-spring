@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
@@ -15,6 +16,7 @@ public class EffectOfStyleRepositoryAdapter implements EffectOfStyleRepository {
     private final JpaEffectOfStyleRepository jpaEffectOfStyleRepository;
     private final QueryDslEffectOfStyleRepository queryDslEffectOfStyleRepository;
 
+//    사용 x
     @Override
     public EffectOfStyle findById(Long effectOfStyleId) {
         return jpaEffectOfStyleRepository.findEffectOfStyleById(effectOfStyleId);
@@ -27,12 +29,18 @@ public class EffectOfStyleRepositoryAdapter implements EffectOfStyleRepository {
 
     @Override
     public List<EffectOfStyle> findByLanguage(Language language) {
-        return jpaEffectOfStyleRepository.findByLanguage(language);
+        return jpaEffectOfStyleRepository.findAll().stream()
+                .filter(entity -> entity.getLanguage().equals(language))
+                .collect(Collectors.toList());
+//        return jpaEffectOfStyleRepository.findByLanguage(language);
     }
 
     @Override
     public List<EffectOfStyle> findAllByHairStyle(HairStyle hairStyle) {
-        return jpaEffectOfStyleRepository.findEffectOfStyleByHairStyle(hairStyle);
+        return jpaEffectOfStyleRepository.findAll().stream()
+                .filter(entity -> entity.getHairStyle().equals(hairStyle))
+                .collect(Collectors.toList());
+//        return jpaEffectOfStyleRepository.findEffectOfStyleByHairStyle(hairStyle);
     }
 
     @Override
