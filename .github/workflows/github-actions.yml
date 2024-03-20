@@ -130,8 +130,8 @@ jobs:
           port: ${{secrets.DEV_SERVER_SSH_PORT}}
           script: |
             echo "${{ secrets.GHCR_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-            docker rmi -f ${{ env.DOCKER_IMAGE_DEV }}:latest
-            docker rm -f devspring
+            docker images -q ${{ env.DOCKER_IMAGE_DEV }}:latest | grep -q . && docker rmi -f ${{ env.DOCKER_IMAGE_DEV }}:latest
+            docker ps -aq -f name=devspring | grep -q . && docker rm -f devspring
             docker pull ${{ env.DOCKER_IMAGE_DEV }}:latest
             nohup docker run \
             -d -p 8080:8080 --name devspring \
