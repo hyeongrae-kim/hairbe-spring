@@ -89,8 +89,10 @@ jobs:
 
       # GithubAction IP EC2 인바운드 규칙 등록. 우선 DEV만 이렇게 하자.
       - name: Get Github action IP
-        id: ip
-        uses: haythem/public-ip@v1.3
+        run: echo "IP=$(curl -s ifconfig.me)" >> $GITHUB_ENV
+        # node 구버전 사용 업데이트가 안되서 ip 가져오는거 방식 변경
+        # id: ip
+        # uses: haythem/public-ip@v1.3
 
       # AWS 리소스와 상호 작용할 떄 필요한 환경 변수 설정.
       # 환경 변수에 AWS_DEFAULT_REGION, AWS_SG_NAME 변수를 설정한다.
@@ -112,8 +114,9 @@ jobs:
       # Github Actions IP 인바운드 규칙에 추가
       - name: Add Github Actions IP to Security group
         if: contains(github.ref, 'dev')
+        # steps.ip.outputs.ipv4 -> env.IP
         run: |
-          aws ec2 authorize-security-group-ingress --group-name ${{ env.AWS_SG_NAME }} --protocol tcp --port 22 --cidr ${{ steps.ip.outputs.ipv4 }}/32
+          aws ec2 authorize-security-group-ingress --group-name ${{ env.AWS_SG_NAME }} --protocol tcp --port 22 --cidr ${{ env.IP }}/32
         env:
           DEV_AWS_ACCESS_KEY_ID: ${{ secrets.DEV_AWS_ACCESS_KEY_ID }}
           DEV_AWS_SECRET_ACCESS_KEY: ${{ secrets.DEV_AWS_SECRET_ACCESS_KEY }}
@@ -141,8 +144,9 @@ jobs:
       # DEV 배포 끝난 후 Github Actions IP 인바운드 규칙에서 제거
       - name: Remove Github Actions IP from security group
         if: contains(github.ref, 'dev')
+        # steps.ip.outputs.ipv4 -> env.IP
         run: |
-          aws ec2 revoke-security-group-ingress --group-name ${{ env.AWS_SG_NAME }} --protocol tcp --port 22 --cidr ${{ steps.ip.outputs.ipv4 }}/32
+          aws ec2 revoke-security-group-ingress --group-name ${{ env.AWS_SG_NAME }} --protocol tcp --port 22 --cidr ${{ env.IP }}/32
         env:
           DEV_AWS_ACCESS_KEY_ID: ${{ secrets.DEV_AWS_ACCESS_KEY_ID }}
           DEV_AWS_SECRET_ACCESS_KEY: ${{ secrets.DEV_AWS_SECRET_ACCESS_KEY }}
