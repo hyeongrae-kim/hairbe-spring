@@ -23,11 +23,15 @@ configurations {
 repositories {
 	mavenCentral()
 }
+
 sentry {
+	// Generates a JVM (Java, Kotlin, etc.) source bundle and uploads your source code to Sentry.
+	// This enables source context, allowing you to see your source
+	// code as part of your stack traces in Sentry.
 	includeSourceContext = true
-	org = "hairbe"
-	projectName = "java-spring-boot"
-	authToken ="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"
+	org = "basicfive"
+	projectName = "hairbe-log"
+	authToken = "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"
 }
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-security'
