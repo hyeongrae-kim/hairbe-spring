@@ -8,7 +8,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
-import java.util.Optional;
 
 @Component
 @RequiredArgsConstructor
@@ -17,6 +16,11 @@ public class UserRepositoryAdapter implements UserRepository {
     @Override
     public User findByName(String name) {
         return jpaUserRepository.findByName(name).orElseThrow(() -> new UserNotFoundException("사용자를 찾을 수 없습니다."));
+    }
+
+    @Override
+    public User findByToken(String token) {
+        return jpaUserRepository.findByDeviceInfoToken(token);
     }
 
     @Override
@@ -45,5 +49,10 @@ public class UserRepositoryAdapter implements UserRepository {
     @Override
     public List<User> findByPrivacyPolicyAgreementAdvertisementConsent(Boolean state) {
         return jpaUserRepository.findByPrivacyPolicyAgreementAdvertisementConsent(state);
+    }
+
+    @Override
+    public List<String> findTokenAll() {
+        return jpaUserRepository.findTokenAll();
     }
 }

@@ -3,7 +3,6 @@ package com.example.hairbackend.application.user;
 import com.example.hairbackend.domain.common.exception.DuplicateUserNameException;
 import com.example.hairbackend.domain.common.exception.IncorrectAccessException;
 import com.example.hairbackend.domain.common.exception.PrivacyPolicyStateException;
-import com.example.hairbackend.domain.common.exception.UserNotFoundException;
 import com.example.hairbackend.domain.user.entity.PrivacyPolicyAgreement;
 import com.example.hairbackend.domain.user.entity.User;
 import com.example.hairbackend.domain.user.repository.UserRepository;
@@ -12,7 +11,6 @@ import com.example.hairbackend.domain.user.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.client.HttpClientErrorException;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -28,6 +26,11 @@ public class UserServiceImpl implements UserService {
     @Transactional(readOnly = true)
     public User getUserByName(String name) {
         return userRepository.findByName(name);
+    }
+
+    @Override
+    public User getToken(String token) {
+        return userRepository.findByToken(token);
     }
 
     @Override
@@ -55,6 +58,11 @@ public class UserServiceImpl implements UserService {
          return users.stream()
                  .map(user -> user.getDeviceInfo().getToken())
                  .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<String> getTokenList() {
+        return userRepository.findTokenAll();
     }
 
     @Override

@@ -19,6 +19,15 @@ public class NotificationController {
 
     @PostMapping("/sendBulkMessage")
     public void sendBulkMessage(@RequestBody NotificationPayloadRequest payload) {
+        List<String> tokenList = userService.getTokenList();
+        String title = payload.getTitle();
+        String body = payload.getBody();
+
+        notificationService.sendByTokenList(tokenList, title, body);
+    }
+
+    @PostMapping("/sendBulkAdMessage")
+    public void sendBulkAdMessage(@RequestBody NotificationPayloadRequest payload) {
         List<String> tokenList = userService.getTokenListByAdvertisementConsent();
         String title = payload.getTitle();
         String body = payload.getBody();
