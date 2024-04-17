@@ -2,6 +2,8 @@ package com.example.hairbackend.infrastructure.messaging.rabbitmq;
 
 import com.example.hairbackend.config.RabbitMqName;
 import com.example.hairbackend.infrastructure.messaging.Message;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.AmqpException;
@@ -17,8 +19,16 @@ import org.springframework.stereotype.Component;
 public class EditorRabbitMqProducer {
     private final RabbitTemplate rabbitTemplate;
 
+    private ObjectMapper objectMapper;
+
     @Retryable(value = Exception.class, maxAttempts = 3)
     public <T> void send(Message<T> message) {
+        try{
+            String messageJson = objectMapper.writeValueAsString(message);
+            System.out.println(messageJson);
+        } catch(JsonProcessingException e){
+            log.warn("RabbitMq - ediotr 메시지 로깅 실패", message, e);
+        }
         try {
             rabbitTemplate.convertAndSend(
                     RabbitMqName.QUEUE_EDITOR_REQUEST,
