@@ -26,6 +26,7 @@ public class EditorRequest extends BaseEntity {
     private Boolean complete;
     private Boolean freeGeneration;
     private String imageName;
+    @Enumerated(EnumType.STRING)
     private Gender gender;
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "editorRequest")
