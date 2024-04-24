@@ -74,6 +74,7 @@ public class EditToolWebuiService {
                 });
     }
 
+    //
     public String editHairBaldAsync(String originalImg, Gender gender) {
         EditToolBaldRequest baldReq = EditToolBaldRequest.create(editor_bucket + "/BALD/" + originalImg + ".png", gender);
         Map<String, String> request = exchangePostForMono("/hairbe/v1/baldapi", baldReq).block();
