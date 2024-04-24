@@ -11,7 +11,7 @@ import java.util.List;
 @Builder
 public class EditorThumbnailUrlListDto {
     private String thumbnailPath;
-    private Long thumbnailId;
+    private String thumbnailName;
     private String thumbnailDisplayName;
     private String hairStyleBangsDisplayName;
     private String hairStyleLengthDisplayName;
@@ -22,7 +22,7 @@ public class EditorThumbnailUrlListDto {
     public static EditorThumbnailUrlListDto fromEntity(EditorHairThumbnail editorHairThumbnail, String thumbnailPath, Language language) {
         return EditorThumbnailUrlListDto.builder()
                 .thumbnailPath(thumbnailPath)
-                .thumbnailId(editorHairThumbnail.getId())
+                .thumbnailName(editorHairThumbnail.getName())
                 .thumbnailDisplayName(language == Language.KO ? editorHairThumbnail.getDisplayNameKo() : editorHairThumbnail.getDisplayNameEn())
                 .hairStyleBangsDisplayName(language == Language.KO ? editorHairThumbnail.getEditorHairStyleBangs().getDisplayNameKo() : editorHairThumbnail.getEditorHairStyleBangs().getDisplayNameEn())
                 .hairStyleLengthDisplayName(language == Language.KO ? editorHairThumbnail.getEditorHairStyleLength().getDisplayNameKo() : editorHairThumbnail.getEditorHairStyleLength().getDisplayNameEn())

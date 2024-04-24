@@ -1,6 +1,7 @@
 package com.example.hairbackend.domain.user.entity;
 
 import com.example.hairbackend.domain.common.BaseEntity;
+import com.example.hairbackend.domain.editor.EditorRequest;
 import com.example.hairbackend.domain.report.entity.FaceAnalysisReport;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Builder;
@@ -39,6 +40,9 @@ public class User extends BaseEntity {
 
     @OneToMany(mappedBy = "user")
     private final List<FaceAnalysisReport> faceAnalysisReportList = new ArrayList<>();
+
+    @OneToMany(mappedBy = "user")
+    private final List<EditorRequest> editorRequests = new ArrayList<>();
 
 
     @Enumerated(EnumType.STRING)

@@ -2,6 +2,7 @@ package com.example.hairbackend.infrastructure.messaging.rabbitmq;
 
 import com.example.hairbackend.config.RabbitMqName;
 import com.example.hairbackend.infrastructure.messaging.Message;
+import com.example.hairbackend.infrastructure.messaging.MqMessage;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +24,24 @@ public class EditorRabbitMqProducer {
 
     @Retryable(value = Exception.class, maxAttempts = 3)
     public <T> void send(Message<T> message) {
+        try{
+            String messageJson = objectMapper.writeValueAsString(message);
+            System.out.println(messageJson);
+        } catch(JsonProcessingException e){
+            log.warn("RabbitMq - ediotr 메시지 로깅 실패", message, e);
+        }
+        try {
+            rabbitTemplate.convertAndSend(
+                    RabbitMqName.QUEUE_EDITOR_REQUEST,
+                    message
+            );
+        } catch (AmqpException e) {
+            log.warn("RabbitMq - editor 메시지 전송 실패 : {}>", message, e);
+            throw e;
+        }
+    }
+
+    public <T> void sendMessage(MqMessage<T> message) {
         try{
             String messageJson = objectMapper.writeValueAsString(message);
             System.out.println(messageJson);

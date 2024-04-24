@@ -1,12 +1,14 @@
 package com.example.hairbackend.config;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.core.Binding;
 import org.springframework.amqp.core.BindingBuilder;
 import org.springframework.amqp.core.Queue;
 import org.springframework.amqp.core.TopicExchange;
 import org.springframework.amqp.rabbit.connection.ConnectionFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.amqp.rabbit.listener.api.RabbitListenerErrorHandler;
 import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
 import org.springframework.amqp.support.converter.MessageConverter;
 import org.springframework.beans.factory.annotation.Value;
@@ -16,6 +18,7 @@ import org.springframework.retry.annotation.EnableRetry;
 
 @EnableRetry
 @Configuration
+@Slf4j
 public class RabbitmqConfig {
 
     @Value("${spring.rabbitmq.host}")
@@ -67,6 +70,14 @@ public class RabbitmqConfig {
         ObjectMapper objectMapper = new ObjectMapper();
         objectMapper.registerModule(new JavaTimeModule());
         return new Jackson2JsonMessageConverter(objectMapper);
+    }
+
+    @Bean
+    public RabbitListenerErrorHandler errorHandler() {
+        return (amqpMessage, message, exception) -> {
+            log.error("Error handling message: " + message + " with error: " + exception.getMessage());
+            return null;
+        };
     }
 
 }

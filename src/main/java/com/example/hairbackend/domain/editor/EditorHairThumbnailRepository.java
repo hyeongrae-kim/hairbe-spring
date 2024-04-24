@@ -4,4 +4,8 @@ import java.util.List;
 
 public interface EditorHairThumbnailRepository {
     List<EditorHairThumbnail> findByGenderAndActive(Gender gender, Boolean active);
+    EditorHairThumbnail findById(Long id);
+    List<EditorHairThumbnail> findAllById(List<Long> ids);
+    List<EditorHairThumbnail> findAllByNames(List<String> names);
+    EditorHairThumbnail findByName(String name);
 }

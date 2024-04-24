@@ -1,14 +1,15 @@
 package com.example.hairbackend.infrastructure.editor;
+
 import com.example.hairbackend.domain.common.exception.DetectionFaceWebClientRequestException;
 import com.example.hairbackend.domain.common.exception.IncorrectAccessException;
 import com.example.hairbackend.domain.common.exception.WebClientRequestException;
 import com.example.hairbackend.domain.common.service.FileServerService;
-import com.example.hairbackend.domain.editor.Gender;
-import com.example.hairbackend.domain.editor.HairEditPart;
-import com.example.hairbackend.domain.editor.HairStickerRepository;
+import com.example.hairbackend.domain.editor.*;
+import com.example.hairbackend.domain.user.entity.Language;
 import com.example.hairbackend.domain.user.entity.User;
 import com.example.hairbackend.domain.user.repository.UserRepository;
 import com.example.hairbackend.infrastructure.messaging.Message;
+import com.example.hairbackend.infrastructure.messaging.MqMessage;
 import com.example.hairbackend.infrastructure.messaging.rabbitmq.EditorRabbitMqProducer;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -16,12 +17,14 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.reactive.function.client.ExchangeStrategies;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
 import reactor.core.publisher.Mono;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -32,6 +35,8 @@ public class EditToolWebuiService {
     private final FileServerService fileServerService;
     private final HairStickerRepository hairStickerRepository;
     private final UserRepository userRepository;
+    private final EditorHairThumbnailRepository editorHairThumbnailRepository;
+    private final EditorRequestRepository editorRequestRepository;
 
     @Value("${server.hair.editTool.url}")
     private String url;
@@ -42,9 +47,9 @@ public class EditToolWebuiService {
 
     private final WebClient webClient = WebClient.builder().exchangeStrategies(
             ExchangeStrategies.builder()
-            .codecs(
-                    configurer -> configurer.defaultCodecs().maxInMemorySize(3 * 1024 * 1024)
-            ).build()
+                    .codecs(
+                            configurer -> configurer.defaultCodecs().maxInMemorySize(3 * 1024 * 1024)
+                    ).build()
     ).build();
 
     private Mono<Map> exchangePostForMono(String endPoint, Object payload) throws WebClientResponseException {
@@ -56,15 +61,13 @@ public class EditToolWebuiService {
                 .exchangeToMono(response -> {
                     if (response.statusCode().is2xxSuccessful()) {
                         return response.bodyToMono(Map.class);
-                    }
-                    else if (response.statusCode().is4xxClientError()) {
+                    } else if (response.statusCode().is4xxClientError()) {
                         log.error("AI API 4xx 에러");
-                        if (response.statusCode().equals(HttpStatus.BAD_REQUEST)){
+                        if (response.statusCode().equals(HttpStatus.BAD_REQUEST)) {
                             throw new DetectionFaceWebClientRequestException("Bald API요청 중 AI 서버에서 얼굴을 감지하지 못했습니다.");
                         }
                         throw new WebClientRequestException("AI 서버 4XX에러");
-                    }
-                    else {
+                    } else {
                         log.error("AI API 5xx 에러");
                         throw new WebClientRequestException("AI 서버 5XX에러");
                     }
@@ -72,90 +75,143 @@ public class EditToolWebuiService {
     }
 
     public String editHairBaldAsync(String originalImg, Gender gender) {
-        EditToolBaldRequest baldReq = EditToolBaldRequest.create(editor_bucket+"/BALD/"+originalImg+".png", gender);
+        EditToolBaldRequest baldReq = EditToolBaldRequest.create(editor_bucket + "/BALD/" + originalImg + ".png", gender);
         Map<String, String> request = exchangePostForMono("/hairbe/v1/baldapi", baldReq).block();
         return request.get("img_url").toString();
     }
 
-    public void editHairBaldSend(String imgName, String userName, String token, Gender gender){
+    public void editHairBaldSend(String imgName, String userName, String token, Gender gender) {
         User user = userRepository.findByName(userName);
         isTokenExists(user, token);
 
-        String imgUrl = "BALD/upload/"+imgName+".png";
+        String imgUrl = "BALD/upload/" + imgName + ".png";
 
-        fileServerService.fileExists(editor_bucket,imgUrl);
+        fileServerService.fileExists(editor_bucket, imgUrl);
 
         EditToolBaldRequest baldReq = EditToolBaldRequest.create(imgUrl, gender);
 
-        Map<String, String> attr = createAttributeMap(HairEditPart.BALD,imgName,user.getLanguage().name());
+        Map<String, String> attr = createAttributeMap(HairEditPart.BALD, imgName, user.getLanguage().name());
 
         Message message = new Message("Bald_msg", baldReq, userName, token, attr);
         editorRabbitMqProducer.send(message);
     }
 
-    public void editHairBangSend(String imgName,String userName,String token){
+    public void editHairBangSend(String imgName, String userName, String token) {
         User user = userRepository.findByName(userName);
         isTokenExists(user, token);
 
-        String oriUrl = bucketUploadName(HairEditPart.BANG,imgName,"ori");
-        String maskUrl = bucketUploadName(HairEditPart.BANG,imgName,"mask");
-        String cannyUrl = bucketUploadName(HairEditPart.BANG,imgName,"canny");
+        String oriUrl = bucketUploadName(HairEditPart.BANG, imgName, "ori");
+        String maskUrl = bucketUploadName(HairEditPart.BANG, imgName, "mask");
+        String cannyUrl = bucketUploadName(HairEditPart.BANG, imgName, "canny");
 
-        fileServerService.fileExists(editor_bucket,oriUrl);
+        fileServerService.fileExists(editor_bucket, oriUrl);
 
         EditToolBangRequests bangReq = EditToolBangRequests.create(
-            oriUrl,maskUrl,cannyUrl,0l
+                oriUrl, maskUrl, cannyUrl, 0l
         );
 
-        Map<String, String> attr = createAttributeMap(HairEditPart.BANG,imgName,user.getLanguage().name());
+        Map<String, String> attr = createAttributeMap(HairEditPart.BANG, imgName, user.getLanguage().name());
 
 
         Message message = new Message("Bang_msg", bangReq, userName, token, attr);
         editorRabbitMqProducer.send(message);
     }
 
-    public void editFullHairSend(String imgName,String userName,String token, HairEditPart hairEditPart){
+    public void editFullHairSend(String imgName, String userName, String token, HairEditPart hairEditPart) {
         User user = userRepository.findByName(userName);
         isTokenExists(user, token);
 
-        String oriUrl = bucketUploadName(hairEditPart,imgName,"ori");
-        String maskUrl = bucketUploadName(hairEditPart,imgName,"mask");
-        String cannyUrl = bucketUploadName(hairEditPart,imgName,"canny");
+        String oriUrl = bucketUploadName(hairEditPart, imgName, "ori");
+        String maskUrl = bucketUploadName(hairEditPart, imgName, "mask");
+        String cannyUrl = bucketUploadName(hairEditPart, imgName, "canny");
 
-        fileServerService.fileExists(editor_bucket,oriUrl);
+        fileServerService.fileExists(editor_bucket, oriUrl);
 
         EditToolFullHairRequest fullHairReq = EditToolFullHairRequest.create(
-                oriUrl,maskUrl,cannyUrl
+                oriUrl, maskUrl, cannyUrl
         );
 
-        Map<String, String> attr = createAttributeMap(hairEditPart,imgName,user.getLanguage().name());
+        Map<String, String> attr = createAttributeMap(hairEditPart, imgName, user.getLanguage().name());
 
         Message message = new Message("Full_hair_msg", fullHairReq, userName, token, attr);
         editorRabbitMqProducer.send(message);
     }
 
+    @Transactional
+    public void editWomanHairSend(String imgName, String userName, String token, List<String> thumbnailNameList, Boolean freeGeneration) {
+        User user = userRepository.findByName(userName);
+        isTokenExists(user, token);
+        Language language = user.getLanguage();
 
-    public List<PresignedUrlObject> getPresignedUploadUrlList(String imgName, HairEditPart part){
+        String originalImgUrl = "WOMAN/upload/" + imgName + ".png";
+        fileServerService.fileExists(editor_bucket, originalImgUrl);
+
+        // Editor Request 저장
+        List<EditorHairThumbnail> editorHairThumbnails = editorHairThumbnailRepository.findAllByNames(thumbnailNameList);
+        EditorRequest editorRequest = editorRequestRepository.save(EditorRequest.builder()
+                .user(user)
+                .freeGeneration(freeGeneration)
+                .imageName(imgName)
+                .gender(Gender.WOMAN)
+                .build());
+        List<EditorRequestResult> editorRequestResults = editorHairThumbnails.stream().map(editorHairThumbnail -> EditorRequestResult.builder()
+                        .thumbnailName(editorHairThumbnail.getName())
+                        .displayName(language.equals(Language.KO) ? editorHairThumbnail.getDisplayNameKo() : editorHairThumbnail.getDisplayNameEn())
+                        .colorDisplayName(language.equals(Language.KO) ? editorHairThumbnail.getEditorHairStyleColor().getDisplayNameKo() : editorHairThumbnail.getEditorHairStyleColor().getDisplayNameEn())
+                        .lengthDisplayName(language.equals(Language.KO) ? editorHairThumbnail.getEditorHairStyleLength().getDisplayNameKo() : editorHairThumbnail.getEditorHairStyleLength().getDisplayNameEn())
+                        .bangsDisplayName(language.equals(Language.KO) ? editorHairThumbnail.getEditorHairStyleBangs().getDisplayNameKo() : editorHairThumbnail.getEditorHairStyleBangs().getDisplayNameEn())
+                        .styleDisplayName(language.equals(Language.KO) ? editorHairThumbnail.getEditorHairStyleCategory().getDisplayNameKo() : editorHairThumbnail.getEditorHairStyleCategory().getDisplayNameEn())
+                        .imgUrl(Gender.WOMAN.name()+"/result/"+imgName+"_"+editorHairThumbnail.getName()+".png")
+                        .build())
+                .collect(Collectors.toList());
+        editorRequest.setResults(editorRequestResults);
+
+        // 요청 형식 만들기
+        List<EditToolWomanHairRequest> editToolWomanHairRequests = editorRequestResults.stream()
+                .map(result -> {
+                    String thumbnailName = result.getThumbnailName();
+                    String resultImg = result.getImgUrl();
+                    EditorHairThumbnail editorHairThumbnail = editorHairThumbnailRepository.findByName(thumbnailName);
+                    return EditToolWomanHairRequest.create(editorHairThumbnail, resultImg);
+                })
+                .collect(Collectors.toList());
+        Map<String, String> attr = createV3AttributeMap(originalImgUrl, imgName);
+
+        MqMessage mqMessage = new MqMessage(attr, editToolWomanHairRequests, userName, token);
+        editorRabbitMqProducer.sendMessage(mqMessage);
+    }
+
+    public void editManHairSend() {
+
+    }
+
+
+    public List<PresignedUrlObject> getPresignedUploadUrlList(String imgName, HairEditPart part) {
         List<PresignedUrlObject> preSignedUrls = new ArrayList<>();
-        for (String state:List.of("ori","mask","canny")){
-            String presignedUrl = fileServerService.uploadPresignedUrl(editor_bucket, bucketUploadName(part,imgName,state));
+        for (String state : List.of("ori", "mask", "canny")) {
+            String presignedUrl = fileServerService.uploadPresignedUrl(editor_bucket, bucketUploadName(part, imgName, state));
             preSignedUrls.add(PresignedUrlObject.create(state, presignedUrl));
         }
         return preSignedUrls;
     }
 
-    public PresignedUrlObject getPresignedUploadUrl(String imgName, HairEditPart part){
-        String presignedUrl = fileServerService.uploadPresignedUrl(editor_bucket, "BALD/upload/"+imgName+".png");
+    public PresignedUrlObject getPresignedUploadUrl(String imgName, HairEditPart part) {
+        String presignedUrl = fileServerService.uploadPresignedUrl(editor_bucket, "BALD/upload/" + imgName + ".png");
         return PresignedUrlObject.create("BALD", presignedUrl);
     }
 
-
-    public String getPresignedDownloadUrl(HairEditPart part, String imgName){
-        return fileServerService.getPresignedUrl(editor_bucket, bucketResultName(part,imgName));
+    public PresignedUrlObject getpresignedOriginImgUploadUrl(String imgName, Gender gender) {
+        String presignedUrl = fileServerService.uploadPresignedUrl(editor_bucket, gender.name() + "/upload/" + imgName + ".png");
+        return PresignedUrlObject.create(gender.name(), presignedUrl);
     }
 
-    public boolean resultImgExist(HairEditPart part, String imgName){
-        return fileServerService.isFileExists(editor_bucket,bucketResultName(part,imgName));
+
+    public String getPresignedDownloadUrl(HairEditPart part, String imgName) {
+        return fileServerService.getPresignedUrl(editor_bucket, bucketResultName(part, imgName));
+    }
+
+    public boolean resultImgExist(HairEditPart part, String imgName) {
+        return fileServerService.isFileExists(editor_bucket, bucketResultName(part, imgName));
     }
 
     private Map<String, String> createAttributeMap(HairEditPart hairEditPart, String imgName, String language) {
@@ -167,16 +223,27 @@ public class EditToolWebuiService {
         return attr;
     }
 
-    private void isTokenExists(User user, String token){
-        if (!user.getDeviceInfo().getToken().equals(token)){
+    private Map<String, String> createV3AttributeMap(String imgPath, String imgName) {
+        Map<String, String> attr = new HashMap<>();
+        attr.put("bucket", editor_bucket);
+        attr.put("original_image_path", imgPath);
+        attr.put("image_name", imgName);
+        return attr;
+    }
+
+    private void isTokenExists(User user, String token) {
+        if (!user.getDeviceInfo().getToken().equals(token)) {
             throw new IncorrectAccessException("잘못된 접근입니다. - 사용자를 찾을 수 없습니다.");
         }
     }
-    private String bucketUploadName(HairEditPart part, String imgName, String state){
-        return part+"/upload/"+imgName+"_"+state+".png";
+
+    private String bucketUploadName(HairEditPart part, String imgName, String state) {
+        return part + "/upload/" + imgName + "_" + state + ".png";
     }
-    private String bucketResultName(HairEditPart part, String imgName){
-        return part+"/result/"+imgName+"_result.png";
+
+    private String bucketResultName(HairEditPart part, String imgName) {
+        return part + "/result/" + imgName + "_result.png";
     }
+
 
 }

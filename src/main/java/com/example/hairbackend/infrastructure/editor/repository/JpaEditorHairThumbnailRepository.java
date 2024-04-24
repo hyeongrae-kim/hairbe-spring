@@ -8,4 +8,5 @@ import java.util.List;
 
 public interface JpaEditorHairThumbnailRepository extends JpaRepository<EditorHairThumbnail, Long> {
     List<EditorHairThumbnail> findByGenderAndActive(Gender gender, Boolean active);
+    EditorHairThumbnail findByName(String name);
 }

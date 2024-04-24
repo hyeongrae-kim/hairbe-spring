@@ -25,6 +25,14 @@ public class EditorThumbnailService {
     private String thumbnail_bucket;
 
     @Transactional(readOnly = true)
+    public List<String> getHairThumbnailList(Gender gender){
+        List<EditorHairThumbnail> editorHairThumbnails = editorHairThumbnailRepository.findByGenderAndActive(gender, true);
+        return editorHairThumbnails.stream()
+                .map(EditorHairThumbnail::getName)
+                .collect(Collectors.toList());
+    }
+
+    @Transactional(readOnly = true)
     public List<EditorThumbnailUrlListDto> getHairThumbnailListUrl(Gender gender, Language language) {
         if (language == null) language = Language.KO;
         final Language finalLanguage = language;
@@ -34,9 +42,12 @@ public class EditorThumbnailService {
                         thumbnail,
                         fileServerService.getPresignedUrl(thumbnail_bucket, thumbnailImgBucketName(thumbnail.getName(), gender)),
                         finalLanguage
-                )).collect(Collectors.toList());
+                ))
+                .collect(Collectors.toList());
 
     }
+
+
 
     private String thumbnailImgBucketName(String thumbnailName, Gender gender){
        return gender.name()+"/"+thumbnailName;
