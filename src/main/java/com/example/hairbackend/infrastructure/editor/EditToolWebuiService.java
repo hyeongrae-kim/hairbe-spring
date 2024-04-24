@@ -155,6 +155,7 @@ public class EditToolWebuiService {
                 .gender(Gender.WOMAN)
                 .build());
         List<EditorRequestResult> editorRequestResults = editorHairThumbnails.stream().map(editorHairThumbnail -> EditorRequestResult.builder()
+                        .editorRequest(editorRequest)
                         .thumbnailName(editorHairThumbnail.getName())
                         .displayName(language.equals(Language.KO) ? editorHairThumbnail.getDisplayNameKo() : editorHairThumbnail.getDisplayNameEn())
                         .colorDisplayName(language.equals(Language.KO) ? editorHairThumbnail.getEditorHairStyleColor().getDisplayNameKo() : editorHairThumbnail.getEditorHairStyleColor().getDisplayNameEn())

@@ -28,7 +28,7 @@ public class EditorRequest extends BaseEntity {
     private String imageName;
     private Gender gender;
 
-    @OneToMany(fetch = FetchType.LAZY)
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "editorRequest")
     private List<EditorRequestResult> results;
 
     @Builder

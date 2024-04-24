@@ -20,6 +20,6 @@ public class EditorHairStyleCategory extends BaseEntity {
     private String displayNameKo;
     private String displayNameEn;
 
-    @OneToMany(fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "category", fetch = FetchType.LAZY)
     private List<EditorHairStyleSubCategory> editorHairStyleSubCategories;
 }

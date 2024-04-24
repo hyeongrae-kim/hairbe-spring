@@ -18,4 +18,8 @@ public class EditorHairStyleSubCategory extends BaseEntity {
     private String name;
     private String displayNameKo;
     private String displayNameEn;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "edit_hair_style_category_id")
+    private EditorHairStyleCategory category;
 }

@@ -15,8 +15,9 @@ public class EditorRequestResult extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-//    @ManyToOne(fetch = FetchType.LAZY)
-//    private EditorRequest editorRequest;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "editor_request_id")
+    private EditorRequest editorRequest;
 
     private String thumbnailName;
     private String displayName;
@@ -27,8 +28,8 @@ public class EditorRequestResult extends BaseEntity {
     private String imgUrl;
 
     @Builder
-    public EditorRequestResult(String thumbnailName, String displayName, String colorDisplayName, String lengthDisplayName, String bangsDisplayName, String styleDisplayName, String imgUrl){
-//        this.editorRequest = editorRequest;
+    public EditorRequestResult(EditorRequest editorRequest, String thumbnailName, String displayName, String colorDisplayName, String lengthDisplayName, String bangsDisplayName, String styleDisplayName, String imgUrl){
+        this.editorRequest = editorRequest;
         this.thumbnailName = thumbnailName;
         this.displayName = displayName;
         this.colorDisplayName = colorDisplayName;
