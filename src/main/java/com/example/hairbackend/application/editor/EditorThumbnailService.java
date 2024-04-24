@@ -50,6 +50,6 @@ public class EditorThumbnailService {
 
 
     private String thumbnailImgBucketName(String thumbnailName, Gender gender){
-       return gender.name()+"/"+thumbnailName+".png";
+       return gender.name().toUpperCase()+"/"+thumbnailName+".png";
     }
 }
