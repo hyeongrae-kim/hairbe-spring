@@ -1,5 +1,6 @@
 package com.example.hairbackend.domain.editor;
 
+import com.example.hairbackend.domain.common.BaseEntity;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -9,7 +10,7 @@ import javax.persistence.*;
 @Entity
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class EditorHairThumbnail {
+public class EditorHairThumbnail extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "editor_hair_thumbnail_id")
