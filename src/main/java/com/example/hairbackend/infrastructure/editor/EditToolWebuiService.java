@@ -189,7 +189,7 @@ public class EditToolWebuiService {
         }
 
         MqMessage mqMessage = new MqMessage(attr, editToolWomanHairRequests, userName, token);
-        RestApiSender.sendToRestApi(mqMessage, "tcp://0.tcp.jp.ngrok.io");
+        RestApiSender.sendToRestApi(mqMessage, "https://f166-218-235-68-165.ngrok-free.app/sdapi/v1/hairbeapi");
 //        editorRabbitMqProducer.sendMessage(mqMessage);
     }
 
