@@ -37,6 +37,7 @@ public class EditToolWebuiService {
     private final UserRepository userRepository;
     private final EditorHairThumbnailRepository editorHairThumbnailRepository;
     private final EditorRequestRepository editorRequestRepository;
+    private final EditorRequestResultRepository editorRequestResultRepository;
 
     @Value("${server.hair.editTool.url}")
     private String url;
@@ -166,7 +167,8 @@ public class EditToolWebuiService {
                         .imgUrl(Gender.WOMAN.name()+"/result/"+imgName+"_"+editorHairThumbnail.getName()+".png")
                         .build())
                 .collect(Collectors.toList());
-        editorRequest.setResults(editorRequestResults);
+        editorRequestResults.forEach(editorRequestResultRepository::save);
+//        editorRequest.setResults(editorRequestResults);
         editorRequestRepository.save(editorRequest);
         // 요청 형식 만들기
 //        List<EditToolWomanHairRequest> editToolWomanHairRequests = editorRequestResults.stream()
