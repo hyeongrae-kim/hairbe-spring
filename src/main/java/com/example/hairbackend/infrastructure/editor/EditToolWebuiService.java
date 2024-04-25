@@ -181,7 +181,7 @@ public class EditToolWebuiService {
         Map<String, String> attr = createV3AttributeMap(originalImgUrl, imgName);
 
         MqMessage mqMessage = new MqMessage(attr, editToolWomanHairRequests, userName, token);
-//        editorRabbitMqProducer.sendMessage(mqMessage);
+        editorRabbitMqProducer.sendMessage(mqMessage);
     }
 
     public void editManHairSend() {

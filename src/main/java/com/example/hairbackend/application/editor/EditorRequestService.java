@@ -72,7 +72,7 @@ public class EditorRequestService {
         String imageName = mqRespMessage.getImage_name();
 
         EditorRequest editorRequest = editorRequestRepository.findByImageName(imageName);
-        List<EditorRequestResult> editorRequestResults = editorRequest.getResults();
+        List<EditorRequestResult> editorRequestResults = editorRequestResultRepository.findByEditorRequestId(editorRequest.getId());
         for (EditorRequestResult editorRequestResult : editorRequestResults) {
             String imgResultUrl = editorRequestResult.getImgUrl();
             if (!fileServerService.fileExists(editor_bucket, imgResultUrl)) {
