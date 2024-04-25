@@ -2,12 +2,14 @@ package com.example.hairbackend.infrastructure.editor;
 
 import com.example.hairbackend.domain.editor.EditorHairThumbnail;
 import lombok.Builder;
+import lombok.Data;
 import lombok.Getter;
 
 import java.util.List;
 
 @Getter
 @Builder
+@Data
 public class EditToolWomanHairRequest {
     private int hairstyle_id;
     private String hairstyle_name;

@@ -2,6 +2,7 @@ package com.example.hairbackend.infrastructure.editor;
 
 import com.example.hairbackend.domain.editor.EditorHairThumbnail;
 import lombok.Builder;
+import lombok.Data;
 import lombok.Getter;
 
 import java.util.List;
@@ -10,6 +11,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 @Getter
+@Data
 @Builder
 public class EditToolHairRequestAttribute {
     private String name;
