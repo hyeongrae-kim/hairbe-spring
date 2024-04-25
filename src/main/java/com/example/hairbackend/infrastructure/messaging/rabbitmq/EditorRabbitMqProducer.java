@@ -42,12 +42,6 @@ public class EditorRabbitMqProducer {
     }
 
     public <T> void sendMessage(MqMessage<T> message) {
-        try{
-            String messageJson = objectMapper.writeValueAsString(message);
-            System.out.println(messageJson);
-        } catch(JsonProcessingException e){
-            log.warn("RabbitMq - ediotr 메시지 로깅 실패", message, e);
-        }
         try {
             rabbitTemplate.convertAndSend(
                     RabbitMqName.QUEUE_EDITOR_REQUEST,

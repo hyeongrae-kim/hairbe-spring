@@ -25,6 +25,8 @@ public class EditToolHairRequestAttribute {
     }
 
     public static EditToolHairRequestAttribute create(String name, String category){
+        System.out.println("name: " + name);
+        System.out.println("category: " + category);
         return EditToolHairRequestAttribute.builder()
                 .name(name)
                 .category(category)

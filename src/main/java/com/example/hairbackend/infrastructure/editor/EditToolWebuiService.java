@@ -180,10 +180,6 @@ public class EditToolWebuiService {
                 .collect(Collectors.toList());
         Map<String, String> attr = createV3AttributeMap(originalImgUrl, imgName);
 
-        System.out.println("token"+token);
-        System.out.println("username"+userName);
-        System.out.println(editToolWomanHairRequests.size());
-        System.out.println(attr);
         MqMessage mqMessage = new MqMessage(attr, editToolWomanHairRequests, userName, token);
         editorRabbitMqProducer.sendMessage(mqMessage);
     }
