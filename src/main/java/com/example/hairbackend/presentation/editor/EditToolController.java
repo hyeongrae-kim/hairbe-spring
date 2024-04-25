@@ -125,19 +125,20 @@ public class EditToolController {
     @PostMapping(value = "/api/v3/HairEditTool/woman")
     public ApiResponse<Long> editHairWoman(@Valid @RequestBody EditorImageGenerationRequest request) {
         editToolWebuiService.editWomanHairSend(request.getImgName(), request.getUserName(), request.getToken(), request.getThumbnailNameList(), request.getFreeGeneration());
-        return ApiResponse.success(editorRabbitMqProducer.getQueueSize());
+//        return ApiResponse.success(editorRabbitMqProducer.getQueueSize());
+        return ApiResponse.success(0L);
     }
 
     @Operation(summary = "[V3] 가상 헤어 스타일 합성 결과 이미지 받기", description = "헤어 저장이 안되었을시 URL이 FAILED로 지정됨, 생성이 안끝났으면 null 반환.")
-    @PostMapping(value = "/api/v3/HairEditTool/getResultImages")
+    @GetMapping(value = "/api/v3/HairEditTool/getResultImages")
     public ApiResponse<List<EditorRequestResultDto>> getEditorResult(@RequestParam String imgName) {
         List<EditorRequestResultDto> results = editorRequestService.getEditorRequestResult(imgName);
         return ApiResponse.success(results);
     }
 
     @Operation(summary = "[V3] 가상 헤어 스타일 합성 결과 이미지 리스트 받기", description = "가상 헤어 스타일 체험 기록")
-    @PostMapping(value = "/api/v3/HairEditTool/getResultImageList")
-    public ApiResponse<List<EditorRequestDto>> getEditorResultList(@RequestParam String userName){
+    @GetMapping(value = "/api/v3/HairEditTool/getRequestList")
+    public ApiResponse<List<EditorRequestDto>> getEditorRequestList(@RequestParam String userName){
         List<EditorRequestDto> resultList = editorRequestService.getEditorRequestsByUser(userName);
         return ApiResponse.success(resultList);
     }
