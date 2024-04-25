@@ -168,20 +168,19 @@ public class EditToolWebuiService {
                         .build())
                 .collect(Collectors.toList());
         editorRequestResults.forEach(editorRequestResultRepository::save);
-//        editorRequest.setResults(editorRequestResults);
         editorRequestRepository.save(editorRequest);
         // 요청 형식 만들기
-//        List<EditToolWomanHairRequest> editToolWomanHairRequests = editorRequestResults.stream()
-//                .map(result -> {
-//                    String thumbnailName = result.getThumbnailName();
-//                    String resultImg = result.getImgUrl();
-//                    EditorHairThumbnail editorHairThumbnail = editorHairThumbnailRepository.findByName(thumbnailName);
-//                    return EditToolWomanHairRequest.create(editorHairThumbnail, resultImg);
-//                })
-//                .collect(Collectors.toList());
-//        Map<String, String> attr = createV3AttributeMap(originalImgUrl, imgName);
-//
-//        MqMessage mqMessage = new MqMessage(attr, editToolWomanHairRequests, userName, token);
+        List<EditToolWomanHairRequest> editToolWomanHairRequests = editorRequestResults.stream()
+                .map(result -> {
+                    String thumbnailName = result.getThumbnailName();
+                    String resultImg = result.getImgUrl();
+                    EditorHairThumbnail editorHairThumbnail = editorHairThumbnailRepository.findByName(thumbnailName);
+                    return EditToolWomanHairRequest.create(editorHairThumbnail, resultImg);
+                })
+                .collect(Collectors.toList());
+        Map<String, String> attr = createV3AttributeMap(originalImgUrl, imgName);
+
+        MqMessage mqMessage = new MqMessage(attr, editToolWomanHairRequests, userName, token);
 //        editorRabbitMqProducer.sendMessage(mqMessage);
     }
 

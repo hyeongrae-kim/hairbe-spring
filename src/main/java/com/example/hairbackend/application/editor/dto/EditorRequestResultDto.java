@@ -1,10 +1,7 @@
 package com.example.hairbackend.application.editor.dto;
 
-import com.example.hairbackend.domain.editor.EditorHairThumbnail;
 import com.example.hairbackend.domain.editor.EditorRequest;
 import com.example.hairbackend.domain.editor.EditorRequestResult;
-import com.example.hairbackend.domain.editor.Gender;
-import com.example.hairbackend.domain.user.entity.Language;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -21,19 +18,14 @@ public class EditorRequestResultDto {
     private String styleDisplayName;
     private String imgUrl;
 
-    public static List<EditorRequestResultDto> fromEntity(EditorRequest editorRequest){
-        List<EditorRequestResult> editorRequestResults = editorRequest.getResults();
-        return editorRequestResults.stream().map(editorRequestResult -> EditorRequestResultDto.builder()
-                        .displayName(editorRequestResult.getDisplayName())
-                        .colorDisplayName(editorRequestResult.getColorDisplayName())
-                        .lengthDisplayName(editorRequestResult.getLengthDisplayName())
-                        .styleDisplayName(editorRequestResult.getStyleDisplayName())
-                        .imgUrl(editorRequestResult.getImgUrl()).build())
-                .collect(Collectors.toList());
-    }
-
-    public EditorRequestResultDto setImageUrl(String imageUrl){
-        this.imgUrl = imageUrl;
-        return this;
+    public static EditorRequestResultDto fromEntity(EditorRequestResult editorRequestResult, String presignedImageUrl){
+        return EditorRequestResultDto.builder()
+                .displayName(editorRequestResult.getDisplayName())
+                .colorDisplayName(editorRequestResult.getColorDisplayName())
+                .lengthDisplayName(editorRequestResult.getLengthDisplayName())
+                .bangsDisplayName(editorRequestResult.getBangsDisplayName())
+                .styleDisplayName(editorRequestResult.getStyleDisplayName())
+                .imgUrl(presignedImageUrl)
+                .build();
     }
 }

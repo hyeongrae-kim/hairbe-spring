@@ -5,6 +5,8 @@ import com.example.hairbackend.domain.editor.EditorRequestResultRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
 @RequiredArgsConstructor
 public class EditorRequestResultRepositoryAdapter implements EditorRequestResultRepository {
@@ -12,5 +14,10 @@ public class EditorRequestResultRepositoryAdapter implements EditorRequestResult
     @Override
     public EditorRequestResult save(EditorRequestResult editorRequestResult) {
         return jpaEditorRequestResultRepository.save(editorRequestResult);
+    }
+
+    @Override
+    public List<EditorRequestResult> findByEditorRequestId(Long editorRequestId) {
+        return jpaEditorRequestResultRepository.findByEditorRequestId(editorRequestId);
     }
 }

@@ -41,11 +41,6 @@ public class EditorRequest extends BaseEntity {
         this.imageName = imageName;
     }
 
-    public EditorRequest setResults(List<EditorRequestResult> results){
-        this.results = results;
-        return this;
-    }
-
     public EditorRequest updateComplete(){
         this.complete = true;
         return this;
