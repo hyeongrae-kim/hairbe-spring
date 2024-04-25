@@ -1,5 +1,6 @@
 package com.example.hairbackend.application.editor;
 
+import com.example.hairbackend.application.editor.dto.EditorThumbnailDto;
 import com.example.hairbackend.domain.common.service.FileServerService;
 import com.example.hairbackend.domain.editor.EditorHairThumbnail;
 import com.example.hairbackend.domain.editor.EditorHairThumbnailRepository;
@@ -25,7 +26,7 @@ public class EditorThumbnailService {
     private String thumbnail_bucket;
 
     @Transactional(readOnly = true)
-    public List<String> getHairThumbnailList(Gender gender){
+    public List<String> getActiveHairThumbnailList(Gender gender){
         List<EditorHairThumbnail> editorHairThumbnails = editorHairThumbnailRepository.findByGenderAndActive(gender, true);
         return editorHairThumbnails.stream()
                 .map(EditorHairThumbnail::getName)

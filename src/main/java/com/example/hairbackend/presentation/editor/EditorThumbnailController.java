@@ -2,7 +2,6 @@ package com.example.hairbackend.presentation.editor;
 
 import com.example.hairbackend.application.editor.EditorThumbnailService;
 import com.example.hairbackend.application.editor.EditorThumbnailUrlListDto;
-import com.example.hairbackend.domain.editor.EditorHairThumbnail;
 import com.example.hairbackend.domain.editor.Gender;
 import com.example.hairbackend.domain.user.entity.Language;
 import com.example.hairbackend.presentation.common.ApiResponse;
@@ -31,7 +30,7 @@ public class EditorThumbnailController {
     @Operation(summary = "[V3] 헤어 스타일 이미지 검증용 API ", description = "헤어 스타일 이미지 검증용 api")
     @GetMapping(value = "/api/v3/HairEditTool/getEditorThumbnailNames")
     public ApiResponse<List<String>> getHairEditorThumbnailNames(@RequestParam Gender gender){
-        List<String> names = editorThumbnailService.getHairThumbnailList(gender);
+        List<String> names = editorThumbnailService.getActiveHairThumbnailList(gender);
         return ApiResponse.success(names);
     }
 }

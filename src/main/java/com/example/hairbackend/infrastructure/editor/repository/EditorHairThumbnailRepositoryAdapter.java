@@ -21,6 +21,11 @@ public class EditorHairThumbnailRepositoryAdapter implements EditorHairThumbnail
     }
 
     @Override
+    public List<EditorHairThumbnail> findByGender(Gender gender) {
+        return jpaEditorHairThumbnailRepository.findByGender(gender);
+    }
+
+    @Override
     public EditorHairThumbnail findById(Long id) {
         return jpaEditorHairThumbnailRepository.findById(id).orElseThrow(() -> new EditorThumbnailNotFoundException("저장되지 않은 스타일입니다."));
     }
