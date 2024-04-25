@@ -17,10 +17,10 @@ public class EditToolHairRequestAttribute {
 
     public static List<EditToolHairRequestAttribute> createList(EditorHairThumbnail thumbnail){
         return Stream.of(
-                thumbnail.getEditorHairStyleColor() != null ? create(thumbnail.getEditorHairStyleColor().getName(), "color") : null,
-                thumbnail.getEditorHairStyleBangs() != null ? create(thumbnail.getEditorHairStyleBangs().getName(), "bangs") : null,
-                thumbnail.getEditorHairStyleLength() != null ? create(thumbnail.getEditorHairStyleLength().getName(), "length") : null,
-                thumbnail.getEditorHairStyleCategory() != null ? create(thumbnail.getEditorHairStyleCategory().getName(), "style") : null
+                thumbnail.getEditorHairStyleColor().getDisplayNameKo() != null ? create(thumbnail.getEditorHairStyleColor().getName(), "color") : null,
+                thumbnail.getEditorHairStyleBangs().getDisplayNameKo() != null ? create(thumbnail.getEditorHairStyleBangs().getName(), "bangs") : null,
+                thumbnail.getEditorHairStyleLength().getDisplayNameKo() != null ? create(thumbnail.getEditorHairStyleLength().getName(), "length") : null,
+                thumbnail.getEditorHairStyleCategory().getDisplayNameKo() != null ? create(thumbnail.getEditorHairStyleCategory().getName(), "style") : null
         ).filter(Objects::nonNull).collect(Collectors.toList());
     }
 
