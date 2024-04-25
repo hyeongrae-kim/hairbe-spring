@@ -24,7 +24,6 @@ public class EditorRabbitMqProducer {
 
     @Retryable(value = Exception.class, maxAttempts = 3)
     public <T> void send(Message<T> message) {
-        log.info(message.toString());
         try{
             String messageJson = objectMapper.writeValueAsString(message);
             System.out.println(messageJson);
@@ -43,6 +42,7 @@ public class EditorRabbitMqProducer {
     }
 
     public <T> void sendMessage(MqMessage<T> message) {
+        log.info(message.toString());
         try {
             rabbitTemplate.convertAndSend(
                     RabbitMqName.QUEUE_EDITOR_REQUEST,
