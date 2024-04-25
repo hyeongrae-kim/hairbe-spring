@@ -1,6 +1,5 @@
 package com.example.hairbackend.application.editor;
 
-import com.example.hairbackend.application.editor.dto.EditorThumbnailDto;
 import com.example.hairbackend.domain.common.service.FileServerService;
 import com.example.hairbackend.domain.editor.EditorHairThumbnail;
 import com.example.hairbackend.domain.editor.EditorHairThumbnailRepository;
