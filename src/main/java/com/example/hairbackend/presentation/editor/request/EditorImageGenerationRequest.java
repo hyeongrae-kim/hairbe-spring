@@ -4,6 +4,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.Pattern;
 import java.util.List;
 
@@ -17,7 +18,7 @@ public class EditorImageGenerationRequest {
     String userName;
     @NotBlank(message = "토큰은 필수 값입니다.")
     String token;
-    @NotBlank(message = "생성할 이미지 이름 리스트는 필수 값입니다.")
+    @NotEmpty(message = "생성할 이미지 이름 리스트는 필수 값입니다.")
     List<String> thumbnailNameList;
     @NotBlank(message = "무료생성여부는 필수 값입니다.")
     Boolean freeGeneration;
