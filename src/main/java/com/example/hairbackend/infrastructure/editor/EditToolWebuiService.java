@@ -149,12 +149,12 @@ public class EditToolWebuiService {
 
         // Editor Request 저장
         List<EditorHairThumbnail> editorHairThumbnails = editorHairThumbnailRepository.findAllByNames(thumbnailNameList);
-        EditorRequest editorRequest = editorRequestRepository.save(EditorRequest.builder()
+        EditorRequest editorRequest = EditorRequest.builder()
                 .user(user)
                 .freeGeneration(freeGeneration)
                 .imageName(imgName)
                 .gender(Gender.WOMAN)
-                .build());
+                .build();
         List<EditorRequestResult> editorRequestResults = editorHairThumbnails.stream().map(editorHairThumbnail -> EditorRequestResult.builder()
                         .editorRequest(editorRequest)
                         .thumbnailName(editorHairThumbnail.getName())
@@ -167,6 +167,7 @@ public class EditToolWebuiService {
                         .build())
                 .collect(Collectors.toList());
         editorRequest.setResults(editorRequestResults);
+        editorRequestRepository.save(editorRequest);
         // 요청 형식 만들기
 //        List<EditToolWomanHairRequest> editToolWomanHairRequests = editorRequestResults.stream()
 //                .map(result -> {
