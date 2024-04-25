@@ -125,8 +125,7 @@ public class EditToolController {
     @PostMapping(value = "/api/v3/HairEditTool/woman")
     public ApiResponse<Long> editHairWoman(@Valid @RequestBody EditorImageGenerationRequest request) {
         editToolWebuiService.editWomanHairSend(request.getImgName(), request.getUserName(), request.getToken(), request.getThumbnailNameList(), request.getFreeGeneration());
-//        return ApiResponse.success(editorRabbitMqProducer.getQueueSize());
-        return ApiResponse.success(0L);
+        return ApiResponse.success(editorRabbitMqProducer.getQueueSize());
     }
 
     @Operation(summary = "[V3] 가상 헤어 스타일 합성 결과 이미지 받기", description = "헤어 저장이 안되었을시 URL이 FAILED로 지정됨, 생성이 안끝났으면 null 반환.")

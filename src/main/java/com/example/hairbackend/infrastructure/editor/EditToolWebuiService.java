@@ -150,6 +150,7 @@ public class EditToolWebuiService {
 
         // Editor Request 저장
         List<EditorHairThumbnail> editorHairThumbnails = editorHairThumbnailRepository.findAllByNames(thumbnailNameList);
+        System.out.println(editorHairThumbnails);
         EditorRequest editorRequest = EditorRequest.builder()
                 .user(user)
                 .freeGeneration(freeGeneration)
