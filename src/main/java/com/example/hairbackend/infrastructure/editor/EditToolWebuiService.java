@@ -11,6 +11,7 @@ import com.example.hairbackend.domain.user.repository.UserRepository;
 import com.example.hairbackend.infrastructure.messaging.Message;
 import com.example.hairbackend.infrastructure.messaging.MqMessage;
 import com.example.hairbackend.infrastructure.messaging.rabbitmq.EditorRabbitMqProducer;
+import com.example.hairbackend.infrastructure.restapi.RestApiSender;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -188,7 +189,8 @@ public class EditToolWebuiService {
         }
 
         MqMessage mqMessage = new MqMessage(attr, editToolWomanHairRequests, userName, token);
-        editorRabbitMqProducer.sendMessage(mqMessage);
+        RestApiSender.sendToRestApi(mqMessage, "tcp://0.tcp.jp.ngrok.io");
+//        editorRabbitMqProducer.sendMessage(mqMessage);
     }
 
     public void editManHairSend() {
