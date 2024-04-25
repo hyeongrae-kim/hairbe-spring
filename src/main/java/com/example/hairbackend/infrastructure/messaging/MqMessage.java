@@ -9,12 +9,12 @@ public class MqMessage<T> {
     private T attr;
     private T requests;
     private String senderId;
-    private String receiveId;
+    private String receiverId;
 
-    public MqMessage(T attr, T requests, String senderId, String receiveId){
+    public MqMessage(T attr, T requests, String senderId, String receiverId){
         this.attr = attr;
         this.requests = requests;
         this.senderId = senderId;
-        this.receiveId = receiveId;
+        this.receiverId = receiverId;
     }
 }
