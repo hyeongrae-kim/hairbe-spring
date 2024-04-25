@@ -179,6 +179,13 @@ public class EditToolWebuiService {
                 })
                 .collect(Collectors.toList());
         Map<String, String> attr = createV3AttributeMap(originalImgUrl, imgName);
+        log.info(attr.toString());
+        for (EditToolWomanHairRequest editToolWomanHairRequest : editToolWomanHairRequests) {
+            log.info("editToolWomanHair"+editToolWomanHairRequest.toString());
+            for (EditToolHairRequestAttribute hairstyleAttribute : editToolWomanHairRequest.getHairstyle_attributes()) {
+                log.info("hairStyleAttribute" + hairstyleAttribute.toString());
+            }
+        }
 
         MqMessage mqMessage = new MqMessage(attr, editToolWomanHairRequests, userName, token);
         editorRabbitMqProducer.sendMessage(mqMessage);
