@@ -36,7 +36,7 @@ public class EditorThumbnailService {
     public List<EditorThumbnailUrlListDto> getHairThumbnailListUrl(Gender gender, Language language) {
         if (language == null) language = Language.KO;
         final Language finalLanguage = language;
-        List<EditorHairThumbnail> thumbnails = editorHairThumbnailRepository.findByGenderAndActive(gender, true);
+        List<EditorHairThumbnail> thumbnails = editorHairThumbnailRepository.findByGender(gender);
         return thumbnails.stream()
                 .map(thumbnail -> EditorThumbnailUrlListDto.fromEntity(
                         thumbnail,

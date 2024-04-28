@@ -17,6 +17,7 @@ public class EditorThumbnailUrlListDto {
     private String hairStyleLengthDisplayName;
     private String hairStyleColorDisplayName;
     private String hairStyleCategoryDisplayName;
+    private Boolean active;
     private List<String> hairStyleSubCategoryDisplayName;
 
     public static EditorThumbnailUrlListDto fromEntity(EditorHairThumbnail editorHairThumbnail, String thumbnailPath, Language language) {
@@ -28,6 +29,7 @@ public class EditorThumbnailUrlListDto {
                 .hairStyleLengthDisplayName(language == Language.KO ? editorHairThumbnail.getEditorHairStyleLength().getDisplayNameKo() : editorHairThumbnail.getEditorHairStyleLength().getDisplayNameEn())
                 .hairStyleColorDisplayName(language == Language.KO ? editorHairThumbnail.getEditorHairStyleColor().getDisplayNameKo() : editorHairThumbnail.getEditorHairStyleColor().getDisplayNameEn())
                 .hairStyleCategoryDisplayName(language == Language.KO ? editorHairThumbnail.getEditorHairStyleCategory().getDisplayNameKo() : editorHairThumbnail.getEditorHairStyleCategory().getDisplayNameEn())
+                .active(editorHairThumbnail.getActive())
                 .hairStyleSubCategoryDisplayName(null).build();
     }
 }
