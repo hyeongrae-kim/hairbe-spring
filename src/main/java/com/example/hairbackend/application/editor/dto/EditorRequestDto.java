@@ -14,14 +14,15 @@ public class EditorRequestDto {
     private Boolean freeGeneration;
     private String imageName;
     private String startTime;
+    private List<EditorRequestResultDto> editorRequestResultList;
 
-    public static List<EditorRequestDto> fromEntity(List<EditorRequest> editorRequests) {
-        return editorRequests.stream().map(editorRequest -> EditorRequestDto.builder()
-                        .complete(editorRequest.getComplete())
-                        .freeGeneration(editorRequest.getFreeGeneration())
-                        .imageName(editorRequest.getImageName())
-                        .startTime(editorRequest.getCreatedDate().toString())
-                        .build())
-                .collect(Collectors.toList());
+    public static EditorRequestDto fromEntity(EditorRequest editorRequest, List<EditorRequestResultDto> editorRequestResultDtoList) {
+        return EditorRequestDto.builder()
+                .complete(editorRequest.getComplete())
+                .freeGeneration(editorRequest.getFreeGeneration())
+                .imageName(editorRequest.getImageName())
+                .startTime(editorRequest.getCreatedDate().toString())
+                .editorRequestResultList(editorRequestResultDtoList)
+                .build();
     }
 }
