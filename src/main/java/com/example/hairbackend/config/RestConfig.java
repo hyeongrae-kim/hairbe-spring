@@ -16,7 +16,7 @@ public class RestConfig {
             jsch.addIdentity("/home/ec2-user/.ssh/restkey/id_rsa");
 
             // 세션 생성
-            Session session = jsch.getSession("hwichanjeon", "prod-hairbe-api", 14799);
+            Session session = jsch.getSession("hwichanjeon", "prod-hairbe-api", 15072);
             session.setConfig("StrictHostKeyChecking", "no");
 
             // 포워딩 설정: 로컬 포트 9090을 원격 호스트의 포트 8080으로 매핑
