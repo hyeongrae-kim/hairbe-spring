@@ -59,8 +59,23 @@ public class EditorRequestService {
      */
     public List<EditorRequestDto> getEditorRequestsByUser(String userName) {
         User user = userRepository.findByName(userName);
+
+        List<EditorRequestDto> editorRequestDtoList = new ArrayList<>();
         List<EditorRequest> editorRequests = editorRequestRepository.findByUserIdOrderByCreatedDateDesc(user.getId());
-        return EditorRequestDto.fromEntity(editorRequests);
+        for (EditorRequest editorRequest : editorRequests) {
+            List<EditorRequestResult> editorRequestResults = editorRequest.getResults();
+            List<EditorRequestResultDto> editorRequestResultDtoList = new ArrayList<>();
+            if(editorRequest.getComplete()){
+                editorRequestResultDtoList.addAll(editorRequestResults
+                        .stream()
+                        .map(editorRequestResult -> EditorRequestResultDto.fromEntity(editorRequestResult, fileServerService.getPresignedUrl(editor_bucket, editorRequestResult.getImgUrl())))
+                        .collect(Collectors.toList()));
+            }
+            EditorRequestDto editorRequestDto = EditorRequestDto.fromEntity(editorRequest, editorRequestResultDtoList);
+            editorRequestDtoList.add(editorRequestDto);
+        }
+
+        return editorRequestDtoList;
     }
 
     public Boolean checkEditorRequestCompleteByImageName(String imgName) {
@@ -76,6 +91,7 @@ public class EditorRequestService {
         for (EditorRequestResult editorRequestResult : editorRequestResults) {
             String imgResultUrl = editorRequestResult.getImgUrl();
             if (!fileServerService.fileExists(editor_bucket, imgResultUrl)) {
+                // Todo: throw file not exist error
                 return editorRequest;
             }
         }
