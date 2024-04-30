@@ -166,7 +166,7 @@ public class EditToolWebuiService {
                         .lengthDisplayName(language.equals(Language.KO) ? editorHairThumbnail.getEditorHairStyleLength().getDisplayNameKo() : editorHairThumbnail.getEditorHairStyleLength().getDisplayNameEn())
                         .bangsDisplayName(language.equals(Language.KO) ? editorHairThumbnail.getEditorHairStyleBangs().getDisplayNameKo() : editorHairThumbnail.getEditorHairStyleBangs().getDisplayNameEn())
                         .styleDisplayName(language.equals(Language.KO) ? editorHairThumbnail.getEditorHairStyleCategory().getDisplayNameKo() : editorHairThumbnail.getEditorHairStyleCategory().getDisplayNameEn())
-                        .imgUrl(Gender.WOMAN.name()+"/result/"+imgName+"_"+editorHairThumbnail.getName()+".png")
+                        .imgUrl(Gender.WOMAN.name()+"/result/"+imgName+"_"+editorHairThumbnail.getName()+".jpeg")
                         .build())
                 .collect(Collectors.toList());
         editorRequestResults.forEach(editorRequestResultRepository::save);
