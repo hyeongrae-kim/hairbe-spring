@@ -181,13 +181,6 @@ public class EditToolWebuiService {
                 })
                 .collect(Collectors.toList());
         Map<String, String> attr = createV3AttributeMap(originalImgUrl, imgName);
-        log.info(attr.toString());
-        for (EditToolWomanHairRequest editToolWomanHairRequest : editToolWomanHairRequests) {
-            log.info("editToolWomanHair"+editToolWomanHairRequest.toString());
-            for (EditToolHairRequestAttribute hairstyleAttribute : editToolWomanHairRequest.getHairstyle_attributes()) {
-                log.info("hairStyleAttribute" + hairstyleAttribute.toString());
-            }
-        }
 
         MqMessage mqMessage = new MqMessage(attr, editToolWomanHairRequests, userName, token);
         restApiSender.sendToRestApi(mqMessage, "https://7735-218-235-68-165.ngrok-free.app/sdapi/v1/hairbeapi");
@@ -214,7 +207,7 @@ public class EditToolWebuiService {
     }
 
     public PresignedUrlObject getpresignedOriginImgUploadUrl(String imgName, Gender gender) {
-        String presignedUrl = fileServerService.uploadPresignedUrl(editor_bucket, gender.name() + "/upload/" + imgName + ".png");
+        String presignedUrl = fileServerService.uploadPresignedUrl(editor_bucket, gender.name() + "/upload/" + imgName + ".jpeg");
         return PresignedUrlObject.create(gender.name(), presignedUrl);
     }
 

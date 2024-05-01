@@ -13,6 +13,7 @@ import com.example.hairbackend.presentation.common.ApiResponse;
 import com.example.hairbackend.presentation.editor.request.EditorImageGenerationRequest;
 import com.example.hairbackend.presentation.editor.request.HairEditorBaldRequest;
 import com.example.hairbackend.presentation.editor.request.HairEditorRequest;
+import com.example.hairbackend.presentation.editor.response.EditorRequestResultResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -128,17 +129,32 @@ public class EditToolController {
         return ApiResponse.success(editorRabbitMqProducer.getQueueSize());
     }
 
-    @Operation(summary = "[V3] 가상 헤어 스타일 합성 결과 이미지 받기", description = "헤어 저장이 안되었을시 URL이 FAILED로 지정됨, 생성이 안끝났으면 null 반환.")
+    @Operation(summary = "[V3] 가상 헤어 스타일 합성 결과 받기", description = "헤어 저장이 안되었을시 URL이 FAILED로 지정됨, 생성이 안끝났으면 null 반환.")
     @GetMapping(value = "/api/v3/HairEditTool/getResultImages")
-    public ApiResponse<List<EditorRequestResultDto>> getEditorResult(@RequestParam String imgName) {
+    public ApiResponse<EditorRequestResultResponse> getEditorResult(@RequestParam String imgName) {
         List<EditorRequestResultDto> results = editorRequestService.getEditorRequestResult(imgName);
-        return ApiResponse.success(results);
+        String originalImageUrl = editorRequestService.getOriginalImageUrl(imgName);
+        return ApiResponse.success(EditorRequestResultResponse.create(results, originalImageUrl));
     }
 
-    @Operation(summary = "[V3] 가상 헤어 스타일 합성 결과 이미지 리스트 받기", description = "가상 헤어 스타일 체험 기록")
+    @Operation(summary = "[V3] 가상 헤어 스타일 합성 결과 히스토리 받기", description = "가상 헤어 스타일 체험 기록")
     @GetMapping(value = "/api/v3/HairEditTool/getRequestList")
     public ApiResponse<List<EditorRequestDto>> getEditorRequestList(@RequestParam String userName){
         List<EditorRequestDto> resultList = editorRequestService.getEditorRequestsByUser(userName);
         return ApiResponse.success(resultList);
+    }
+
+    @Operation(summary = "[V3] 가상 헤어 스타일 체험 결과 이미지 삭제", description = "생성된 이미지 삭제 요청")
+    @DeleteMapping("/api/v3/HairEditTool/deleteRequest/{imageName}")
+    public ApiResponse<Boolean> deleteEditorRequest(@PathVariable String imageName){
+        Boolean result = editorRequestService.deleteEditorRequest(imageName);
+        return ApiResponse.success(result);
+    }
+
+    @Operation(summary = "[V3] 가상 헤어 스타일 체험 결과 비활성화", description = "생성된 이미지 soft delete")
+    @PostMapping(value = "/api/v3/HairEditTool/inActiveRequestResult")
+    public ApiResponse<Boolean> inActiveEditorRequest(@RequestParam String imageName){
+        Boolean result = editorRequestService.inactiveEditorRequest(imageName);
+        return ApiResponse.success(result);
     }
 }

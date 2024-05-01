@@ -11,6 +11,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class EditorRequestResultRepositoryAdapter implements EditorRequestResultRepository {
     private final JpaEditorRequestResultRepository jpaEditorRequestResultRepository;
+
     @Override
     public EditorRequestResult save(EditorRequestResult editorRequestResult) {
         return jpaEditorRequestResultRepository.save(editorRequestResult);
@@ -19,5 +20,10 @@ public class EditorRequestResultRepositoryAdapter implements EditorRequestResult
     @Override
     public List<EditorRequestResult> findByEditorRequestId(Long editorRequestId) {
         return jpaEditorRequestResultRepository.findByEditorRequestId(editorRequestId);
+    }
+
+    @Override
+    public void deleteById(Long id) {
+        jpaEditorRequestResultRepository.deleteById(id);
     }
 }

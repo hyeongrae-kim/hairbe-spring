@@ -33,9 +33,6 @@ public class EditorRequestService {
 
     /**
      * 생성된 결과 확인
-     *
-     * @param imgName: original, result image에 사용되는 이름.
-     * @return
      */
     public List<EditorRequestResultDto> getEditorRequestResult(String imgName) {
         EditorRequest editorRequest = editorRequestRepository.findByImageName(imgName);
@@ -53,9 +50,6 @@ public class EditorRequestService {
 
     /**
      * 요청한 결과 목록 전달
-     *
-     * @param userName
-     * @return 요청한 결과 목록
      */
     public List<EditorRequestDto> getEditorRequestsByUser(String userName) {
         User user = userRepository.findByName(userName);
@@ -65,22 +59,18 @@ public class EditorRequestService {
         for (EditorRequest editorRequest : editorRequests) {
             List<EditorRequestResult> editorRequestResults = editorRequest.getResults();
             List<EditorRequestResultDto> editorRequestResultDtoList = new ArrayList<>();
-            if(editorRequest.getComplete()){
+            if (editorRequest.getComplete()) {
                 editorRequestResultDtoList.addAll(editorRequestResults
                         .stream()
                         .map(editorRequestResult -> EditorRequestResultDto.fromEntity(editorRequestResult, fileServerService.getPresignedUrl(editor_bucket, editorRequestResult.getImgUrl())))
                         .collect(Collectors.toList()));
             }
-            EditorRequestDto editorRequestDto = EditorRequestDto.fromEntity(editorRequest, editorRequestResultDtoList);
+            String originalImageUrl = fileServerService.getPresignedUrl(editor_bucket, editorRequest.getUploadImgUrl());
+            EditorRequestDto editorRequestDto = EditorRequestDto.fromEntity(editorRequest, editorRequestResultDtoList, originalImageUrl);
             editorRequestDtoList.add(editorRequestDto);
         }
 
         return editorRequestDtoList;
-    }
-
-    public Boolean checkEditorRequestCompleteByImageName(String imgName) {
-        EditorRequest editorRequest = editorRequestRepository.findByImageName(imgName);
-        return editorRequest.getComplete();
     }
 
     public EditorRequest updateCompleteByMqRespMsg(MqRespMessage mqRespMessage) {
@@ -98,8 +88,26 @@ public class EditorRequestService {
         return editorRequest.updateComplete();
     }
 
-    private String editorResultImgBucketName(Gender gender, String imageName, int index) {
-        return gender.name() + "/result/" + imageName + index;
+    public Boolean deleteEditorRequest(String imageName) {
+        EditorRequest editorRequest = editorRequestRepository.findByImageName(imageName);
+        List<EditorRequestResult> editorRequestResults = editorRequest.getResults();
+        for (EditorRequestResult editorRequestResult : editorRequestResults) {
+            Long id = editorRequestResult.getId();
+            editorRequestResultRepository.deleteById(id);
+        }
+        editorRequestRepository.deleteById(editorRequest.getId());
+        return true;
+    }
+
+    public Boolean inactiveEditorRequest(String imageName){
+        EditorRequest editorRequest = editorRequestRepository.findByImageName(imageName);
+        editorRequest.inactiveEditorRequest();
+        return true;
+    }
+
+    public String getOriginalImageUrl(String imageName){
+        EditorRequest editorRequest = editorRequestRepository.findByImageName(imageName);
+        return fileServerService.getPresignedUrl(editor_bucket, editorRequest.getUploadImgUrl());
     }
 
 }

@@ -8,6 +8,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Getter
@@ -18,6 +19,7 @@ public class EditorRequest extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "editor_request_id")
     private Long id;
+    private Boolean isActive;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
@@ -26,6 +28,7 @@ public class EditorRequest extends BaseEntity {
     private Boolean complete;
     private Boolean freeGeneration;
     private String imageName;
+    private String uploadImgUrl;
     @Enumerated(EnumType.STRING)
     private Gender gender;
 
@@ -35,14 +38,21 @@ public class EditorRequest extends BaseEntity {
     @Builder
     public EditorRequest(User user, String imageName, Boolean freeGeneration, Gender gender){
         this.user = user;
+        this.isActive = true;
         this.complete = false;
         this.freeGeneration = freeGeneration;
         this.gender = gender;
         this.imageName = imageName;
+        this.uploadImgUrl = gender.name()+"/upload/"+imageName+".jpeg";
     }
 
     public EditorRequest updateComplete(){
         this.complete = true;
+        return this;
+    }
+
+    public EditorRequest inactiveEditorRequest(){
+        this.isActive = false;
         return this;
     }
 }

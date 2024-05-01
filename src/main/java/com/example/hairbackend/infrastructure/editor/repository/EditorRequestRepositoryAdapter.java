@@ -26,4 +26,9 @@ public class EditorRequestRepositoryAdapter implements EditorRequestRepository {
     public List<EditorRequest> findByUserIdOrderByCreatedDateDesc(Long userId) {
         return jpaEditorRequestRepository.findByUserIdOrderByCreatedDateDesc(userId);
     }
+
+    @Override
+    public void deleteById(Long id) {
+        jpaEditorRequestRepository.deleteById(id);
+    }
 }
