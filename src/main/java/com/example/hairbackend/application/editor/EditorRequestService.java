@@ -2,6 +2,7 @@ package com.example.hairbackend.application.editor;
 
 import com.example.hairbackend.application.editor.dto.EditorRequestDto;
 import com.example.hairbackend.application.editor.dto.EditorRequestResultDto;
+import com.example.hairbackend.domain.common.exception.EditorRequestIncompleteException;
 import com.example.hairbackend.domain.common.service.FileServerService;
 import com.example.hairbackend.domain.editor.*;
 import com.example.hairbackend.domain.user.entity.Language;
@@ -9,6 +10,7 @@ import com.example.hairbackend.domain.user.entity.User;
 import com.example.hairbackend.domain.user.repository.UserRepository;
 import com.example.hairbackend.infrastructure.messaging.rabbitmq.MqRespMessage;
 import com.example.hairbackend.infrastructure.messaging.rabbitmq.MqRespMessageResultImage;
+import com.example.hairbackend.presentation.editor.response.EditorRequestResultResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -34,17 +36,28 @@ public class EditorRequestService {
     /**
      * 생성된 결과 확인
      */
-    public List<EditorRequestResultDto> getEditorRequestResult(String imgName) {
+    public EditorRequestResultResponse getEditorRequestResult(String imgName) {
         EditorRequest editorRequest = editorRequestRepository.findByImageName(imgName);
         List<EditorRequestResult> editorRequestResults = editorRequestResultRepository.findByEditorRequestId(editorRequest.getId());
         if (editorRequest.getComplete()) {
-            return editorRequestResults
+            String originalImageUrl = fileServerService.getPresignedUrl(editor_bucket, editorRequest.getUploadImgUrl());
+            int imageWidth = editorRequest.getImageWidth();
+            int imageHeight = editorRequest.getImageHeight();
+            Boolean freeGeneration = editorRequest.getFreeGeneration();
+            List<EditorRequestResultDto> results = editorRequestResults
                     .stream()
                     .map(editorRequestResult -> EditorRequestResultDto.fromEntity(editorRequestResult, fileServerService.getPresignedUrl(editor_bucket, editorRequestResult.getImgUrl())))
                     .collect(Collectors.toList());
+
+            return EditorRequestResultResponse.builder()
+                    .originImageUrl(originalImageUrl)
+                    .imageWidth(imageWidth)
+                    .imageHeight(imageHeight)
+                    .freeGeneration(freeGeneration)
+                    .editorRequestResultDtoList(results)
+                    .build();
         } else {
-            /// TODO: 에러처리 하기
-            return null;
+            throw new EditorRequestIncompleteException("에디터 요청이 완료되지 않았습니다.");
         }
     }
 
@@ -104,10 +117,4 @@ public class EditorRequestService {
         editorRequest.inactiveEditorRequest();
         return true;
     }
-
-    public String getOriginalImageUrl(String imageName){
-        EditorRequest editorRequest = editorRequestRepository.findByImageName(imageName);
-        return fileServerService.getPresignedUrl(editor_bucket, editorRequest.getUploadImgUrl());
-    }
-
 }

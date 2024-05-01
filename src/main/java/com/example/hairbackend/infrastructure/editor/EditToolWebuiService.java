@@ -142,7 +142,7 @@ public class EditToolWebuiService {
     }
 
     @Transactional
-    public void editWomanHairSend(String imgName, String userName, String token, List<String> thumbnailNameList, Boolean freeGeneration) {
+    public void editWomanHairSend(String imgName, String userName, String token, List<String> thumbnailNameList, Boolean freeGeneration, int imageWidth, int imageHeight) {
         User user = userRepository.findByName(userName);
         isTokenExists(user, token);
         Language language = user.getLanguage();
@@ -156,6 +156,8 @@ public class EditToolWebuiService {
                 .user(user)
                 .freeGeneration(freeGeneration)
                 .imageName(imgName)
+                .imageWidth(imageWidth)
+                .imageHeight(imageHeight)
                 .gender(Gender.WOMAN)
                 .build();
         List<EditorRequestResult> editorRequestResults = editorHairThumbnails.stream().map(editorHairThumbnail -> EditorRequestResult.builder()

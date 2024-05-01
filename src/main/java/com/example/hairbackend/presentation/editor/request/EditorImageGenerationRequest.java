@@ -21,4 +21,6 @@ public class EditorImageGenerationRequest {
     @NotEmpty(message = "생성할 이미지 이름 리스트는 필수 값입니다.")
     List<String> thumbnailNameList;
     Boolean freeGeneration;
+    int imageWidth;
+    int imageHeight;
 }

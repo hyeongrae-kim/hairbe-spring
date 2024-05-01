@@ -125,16 +125,14 @@ public class EditToolController {
     @Operation(summary = "[V3] 가상 헤어 여자 스타일 합성 API ", description = "가상헤어 여자 스타일 합성 요청 key = editor_woman_msg")
     @PostMapping(value = "/api/v3/HairEditTool/woman")
     public ApiResponse<Long> editHairWoman(@Valid @RequestBody EditorImageGenerationRequest request) {
-        editToolWebuiService.editWomanHairSend(request.getImgName(), request.getUserName(), request.getToken(), request.getThumbnailNameList(), request.getFreeGeneration());
+        editToolWebuiService.editWomanHairSend(request.getImgName(), request.getUserName(), request.getToken(), request.getThumbnailNameList(), request.getFreeGeneration(), request.getImageWidth(), request.getImageHeight());
         return ApiResponse.success(editorRabbitMqProducer.getQueueSize());
     }
 
-    @Operation(summary = "[V3] 가상 헤어 스타일 합성 결과 받기", description = "헤어 저장이 안되었을시 URL이 FAILED로 지정됨, 생성이 안끝났으면 null 반환.")
+    @Operation(summary = "[V3] 가상 헤어 스타일 합성 결과 받기", description = "S3에 이미지가 저장되어있지 않거나, EditorRequest의 완료값이 false이면 Exception")
     @GetMapping(value = "/api/v3/HairEditTool/getResultImages")
     public ApiResponse<EditorRequestResultResponse> getEditorResult(@RequestParam String imgName) {
-        List<EditorRequestResultDto> results = editorRequestService.getEditorRequestResult(imgName);
-        String originalImageUrl = editorRequestService.getOriginalImageUrl(imgName);
-        return ApiResponse.success(EditorRequestResultResponse.create(results, originalImageUrl));
+        return ApiResponse.success(editorRequestService.getEditorRequestResult(imgName));
     }
 
     @Operation(summary = "[V3] 가상 헤어 스타일 합성 결과 히스토리 받기", description = "가상 헤어 스타일 체험 기록")

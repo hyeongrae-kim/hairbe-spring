@@ -13,6 +13,8 @@ public class EditorRequestDto {
     private Boolean complete;
     private Boolean freeGeneration;
     private String imageName;
+    private int imageWidth;
+    private int imageHeight;
     private String originalImageUrl;
     private String startTime;
     private List<EditorRequestResultDto> editorRequestResultList;
@@ -22,6 +24,8 @@ public class EditorRequestDto {
                 .complete(editorRequest.getComplete())
                 .freeGeneration(editorRequest.getFreeGeneration())
                 .imageName(editorRequest.getImageName())
+                .imageWidth(editorRequest.getImageWidth())
+                .imageHeight(editorRequest.getImageHeight())
                 .originalImageUrl(originalImageUrl)
                 .startTime(editorRequest.getCreatedDate().toString())
                 .editorRequestResultList(editorRequestResultDtoList)

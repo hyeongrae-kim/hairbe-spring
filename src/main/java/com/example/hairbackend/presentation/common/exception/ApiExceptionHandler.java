@@ -72,4 +72,11 @@ public class ApiExceptionHandler {
         Sentry.captureException(e);
         return ApiResponse.fail("B001", fieldError.getDefaultMessage());
     }
+
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    @ExceptionHandler(EditorRequestIncompleteException.class)
+    public ApiResponse<Object> handler(EditorRequestIncompleteException e){
+        Sentry.captureException(e);
+        return ApiResponse.fail("E1001", e.getMessage());
+    }
 }

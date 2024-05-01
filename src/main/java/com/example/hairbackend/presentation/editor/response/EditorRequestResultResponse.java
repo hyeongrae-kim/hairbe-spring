@@ -10,11 +10,17 @@ import java.util.List;
 @Builder
 public class EditorRequestResultResponse {
     private String originImageUrl;
+    private int imageWidth;
+    private int imageHeight;
+    private Boolean freeGeneration;
     private List<EditorRequestResultDto> editorRequestResultDtoList;
 
-    public static EditorRequestResultResponse create(List<EditorRequestResultDto> editorRequestResultDtoList, String originImageUrl){
+    public static EditorRequestResultResponse create(String originImageUrl, int imageWidth, int imageHeight, Boolean freeGeneration, List<EditorRequestResultDto> editorRequestResultDtoList){
         return EditorRequestResultResponse.builder()
                 .originImageUrl(originImageUrl)
+                .imageWidth(imageWidth)
+                .imageHeight(imageHeight)
+                .freeGeneration(freeGeneration)
                 .editorRequestResultDtoList(editorRequestResultDtoList)
                 .build();
     }

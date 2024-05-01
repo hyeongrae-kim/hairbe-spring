@@ -29,6 +29,8 @@ public class EditorRequest extends BaseEntity {
     private Boolean freeGeneration;
     private String imageName;
     private String uploadImgUrl;
+    private int imageWidth;
+    private int imageHeight;
     @Enumerated(EnumType.STRING)
     private Gender gender;
 
@@ -36,11 +38,13 @@ public class EditorRequest extends BaseEntity {
     private List<EditorRequestResult> results;
 
     @Builder
-    public EditorRequest(User user, String imageName, Boolean freeGeneration, Gender gender){
+    public EditorRequest(User user, String imageName, Boolean freeGeneration, int imageWidth, int imageHeight, Gender gender){
         this.user = user;
         this.isActive = true;
         this.complete = false;
         this.freeGeneration = freeGeneration;
+        this.imageWidth = imageWidth;
+        this.imageHeight = imageHeight;
         this.gender = gender;
         this.imageName = imageName;
         this.uploadImgUrl = gender.name()+"/upload/"+imageName+".jpeg";
