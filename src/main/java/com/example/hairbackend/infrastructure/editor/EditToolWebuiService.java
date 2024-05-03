@@ -147,7 +147,7 @@ public class EditToolWebuiService {
         isTokenExists(user, token);
         Language language = user.getLanguage();
 
-        String originalImgUrl = "WOMAN/upload/" + imgName + ".png";
+        String originalImgUrl = "WOMAN/upload/" + imgName + ".jpeg";
         fileServerService.fileExists(editor_bucket, originalImgUrl);
 
         // Editor Request 저장
