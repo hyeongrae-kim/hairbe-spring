@@ -147,7 +147,7 @@ public class EditToolWebuiService {
         isTokenExists(user, token);
         Language language = user.getLanguage();
 
-        String originalImgUrl = "WOMAN/upload/" + imgName + ".jpeg";
+        String originalImgUrl = "WOMAN/upload/" + imgName + ".png";
         fileServerService.fileExists(editor_bucket, originalImgUrl);
 
         // Editor Request 저장
@@ -209,7 +209,7 @@ public class EditToolWebuiService {
     }
 
     public PresignedUrlObject getpresignedOriginImgUploadUrl(String imgName, Gender gender) {
-        String presignedUrl = fileServerService.uploadPresignedUrl(editor_bucket, gender.name() + "/upload/" + imgName + ".jpeg");
+        String presignedUrl = fileServerService.uploadPresignedUrl(editor_bucket, gender.name() + "/upload/" + imgName + ".png");
         return PresignedUrlObject.create(gender.name(), presignedUrl);
     }
 

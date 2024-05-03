@@ -47,7 +47,7 @@ public class EditorRequest extends BaseEntity {
         this.imageHeight = imageHeight;
         this.gender = gender;
         this.imageName = imageName;
-        this.uploadImgUrl = gender.name()+"/upload/"+imageName+".jpeg";
+        this.uploadImgUrl = gender.name()+"/upload/"+imageName+".png";
     }
 
     public EditorRequest updateComplete(){
