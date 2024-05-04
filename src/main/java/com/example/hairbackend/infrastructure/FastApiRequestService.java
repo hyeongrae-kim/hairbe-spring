@@ -1,6 +1,7 @@
 package com.example.hairbackend.infrastructure;
 
 import com.example.hairbackend.application.analysisFace.dto.FaceImageAnalysisApiRequest;
+import com.example.hairbackend.application.editor.dto.EditorImageValidateApiRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
@@ -35,7 +36,7 @@ public class FastApiRequestService {
         HttpEntity<MultiValueMap<String, Object>> requestEntity = new HttpEntity<>(body, httpHeaders);
 
         RestTemplate restTemplate = new RestTemplate();
-        ResponseEntity<FaceImageAnalysisApiRequest> response = restTemplate.exchange(url+"/face/analyze", HttpMethod.POST, requestEntity, FaceImageAnalysisApiRequest.class);
+        ResponseEntity<FaceImageAnalysisApiRequest> response = restTemplate.exchange(url + "/face/analyze", HttpMethod.POST, requestEntity, FaceImageAnalysisApiRequest.class);
         FaceImageAnalysisApiRequest faceImageAnalysisApiRequest = response.getBody();
         return faceImageAnalysisApiRequest;
     }
@@ -57,10 +58,19 @@ public class FastApiRequestService {
 
             HttpEntity<MultiValueMap<String, Object>> requestEntity = new HttpEntity<>(body, httpHeaders);
             RestTemplate restTemplate = new RestTemplate();
-            ResponseEntity<String> response = restTemplate.exchange(url+"/image/validate", HttpMethod.POST, requestEntity, String.class);
-            return response.getBody();
-        } catch (Exception e){
-            log.warn("FastApi Ai Server - editor iamge 검증 실패 : {}>", e);
+            ResponseEntity<EditorImageValidateApiRequest> response = restTemplate.exchange(url + "/image/validate", HttpMethod.POST, requestEntity, EditorImageValidateApiRequest.class);
+            EditorImageValidateApiRequest editorImageValidateApiRequest = response.getBody();
+            if (editorImageValidateApiRequest != null) {
+                if (editorImageValidateApiRequest.getError() != null) {
+                    log.warn("FastApi Ai Server - 이미지 검증 실패 : ", editorImageValidateApiRequest.getError());
+                    return editorImageValidateApiRequest.getError();
+                } else if (editorImageValidateApiRequest.getStatus() != null) {
+                    return editorImageValidateApiRequest.getStatus();
+                }
+            }
+            return "failed";
+        } catch (Exception e) {
+            log.warn("FastApi Ai Server - 이미지 검증 실패 : ", e);
             return "failed";
         }
     }
