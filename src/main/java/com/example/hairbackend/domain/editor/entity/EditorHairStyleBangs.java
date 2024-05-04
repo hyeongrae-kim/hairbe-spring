@@ -1,4 +1,4 @@
-package com.example.hairbackend.domain.editor;
+package com.example.hairbackend.domain.editor.entity;
 
 import com.example.hairbackend.domain.common.BaseEntity;
 import lombok.AccessLevel;

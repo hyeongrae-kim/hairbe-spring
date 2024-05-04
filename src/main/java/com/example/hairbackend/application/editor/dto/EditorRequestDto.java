@@ -1,11 +1,10 @@
 package com.example.hairbackend.application.editor.dto;
 
-import com.example.hairbackend.domain.editor.EditorRequest;
+import com.example.hairbackend.domain.editor.entity.EditorRequest;
 import lombok.Builder;
 import lombok.Getter;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Getter
 @Builder

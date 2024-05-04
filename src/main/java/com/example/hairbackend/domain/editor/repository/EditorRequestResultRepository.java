@@ -1,4 +1,6 @@
-package com.example.hairbackend.domain.editor;
+package com.example.hairbackend.domain.editor.repository;
+
+import com.example.hairbackend.domain.editor.entity.EditorRequestResult;
 
 import java.util.List;
 

@@ -1,7 +1,7 @@
 package com.example.hairbackend.infrastructure.editor.repository;
 
-import com.example.hairbackend.domain.editor.EditorRequest;
-import com.example.hairbackend.domain.editor.EditorRequestRepository;
+import com.example.hairbackend.domain.editor.entity.EditorRequest;
+import com.example.hairbackend.domain.editor.repository.EditorRequestRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

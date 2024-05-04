@@ -10,8 +10,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import com.example.hairbackend.application.editor.EditorRequestService;
-import com.example.hairbackend.domain.common.service.FileServerService;
-import com.example.hairbackend.domain.editor.EditorRequest;
+import com.example.hairbackend.domain.editor.entity.EditorRequest;
 import com.example.hairbackend.domain.notification.NotificationService;
 import com.example.hairbackend.domain.user.entity.Language;
 import com.example.hairbackend.domain.user.entity.User;

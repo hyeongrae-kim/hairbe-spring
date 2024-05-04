@@ -1,6 +1,6 @@
 package com.example.hairbackend.infrastructure.editor;
 
-import com.example.hairbackend.domain.editor.EditorHairThumbnail;
+import com.example.hairbackend.domain.editor.entity.EditorHairThumbnail;
 import lombok.Builder;
 import lombok.Data;
 import lombok.Getter;

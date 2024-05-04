@@ -3,7 +3,7 @@ package com.example.hairbackend.infrastructure.messaging.rabbitmq;
 import com.example.hairbackend.application.editor.EditorRequestService;
 import com.example.hairbackend.config.RabbitMqName;
 import com.example.hairbackend.domain.common.service.FileServerService;
-import com.example.hairbackend.domain.editor.*;
+import com.example.hairbackend.domain.editor.entity.EditorRequest;
 import com.example.hairbackend.domain.notification.NotificationService;
 import com.example.hairbackend.domain.user.entity.Language;
 import com.example.hairbackend.domain.user.entity.User;
@@ -17,7 +17,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 
 @Slf4j

@@ -1,7 +1,7 @@
 package com.example.hairbackend.domain.user.entity;
 
 import com.example.hairbackend.domain.common.BaseEntity;
-import com.example.hairbackend.domain.editor.EditorRequest;
+import com.example.hairbackend.domain.editor.entity.EditorRequest;
 import com.example.hairbackend.domain.report.entity.FaceAnalysisReport;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Builder;

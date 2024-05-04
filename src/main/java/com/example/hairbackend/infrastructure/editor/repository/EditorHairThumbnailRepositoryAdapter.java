@@ -1,8 +1,8 @@
 package com.example.hairbackend.infrastructure.editor.repository;
 
 import com.example.hairbackend.domain.common.exception.EditorThumbnailNotFoundException;
-import com.example.hairbackend.domain.editor.EditorHairThumbnail;
-import com.example.hairbackend.domain.editor.EditorHairThumbnailRepository;
+import com.example.hairbackend.domain.editor.entity.EditorHairThumbnail;
+import com.example.hairbackend.domain.editor.repository.EditorHairThumbnailRepository;
 import com.example.hairbackend.domain.editor.Gender;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

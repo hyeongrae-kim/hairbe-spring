@@ -1,8 +1,8 @@
 package com.example.hairbackend.application.editor;
 
 import com.example.hairbackend.domain.common.service.FileServerService;
-import com.example.hairbackend.domain.editor.EditorHairThumbnail;
-import com.example.hairbackend.domain.editor.EditorHairThumbnailRepository;
+import com.example.hairbackend.domain.editor.entity.EditorHairThumbnail;
+import com.example.hairbackend.domain.editor.repository.EditorHairThumbnailRepository;
 import com.example.hairbackend.domain.editor.Gender;
 import com.example.hairbackend.domain.user.entity.Language;
 import lombok.RequiredArgsConstructor;

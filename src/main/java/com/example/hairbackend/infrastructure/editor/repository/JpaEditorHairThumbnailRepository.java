@@ -1,6 +1,6 @@
 package com.example.hairbackend.infrastructure.editor.repository;
 
-import com.example.hairbackend.domain.editor.EditorHairThumbnail;
+import com.example.hairbackend.domain.editor.entity.EditorHairThumbnail;
 import com.example.hairbackend.domain.editor.Gender;
 import org.springframework.data.jpa.repository.JpaRepository;
 

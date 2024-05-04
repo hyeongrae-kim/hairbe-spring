@@ -2,10 +2,9 @@ package com.example.hairbackend.presentation.editor;
 
 import com.example.hairbackend.application.editor.EditorRequestService;
 import com.example.hairbackend.application.editor.dto.EditorRequestDto;
-import com.example.hairbackend.application.editor.dto.EditorRequestResultDto;
-import com.example.hairbackend.domain.editor.EditorRequest;
 import com.example.hairbackend.domain.editor.Gender;
 import com.example.hairbackend.domain.editor.HairEditPart;
+import com.example.hairbackend.domain.editor.service.EditorImageValidateService;
 import com.example.hairbackend.infrastructure.editor.EditToolWebuiService;
 import com.example.hairbackend.infrastructure.editor.PresignedUrlObject;
 import com.example.hairbackend.infrastructure.messaging.rabbitmq.EditorRabbitMqProducer;
@@ -18,6 +17,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.Valid;
 import java.util.List;
@@ -29,6 +29,7 @@ public class EditToolController {
     private final EditToolWebuiService editToolWebuiService;
     private final EditorRabbitMqProducer editorRabbitMqProducer;
     private final EditorRequestService editorRequestService;
+    private final EditorImageValidateService editorImageValidateService;
 
     /*
         @Operation(summary = "사용 X ---- 앞머리 합성 API", description = "앞머리 체험")
@@ -153,6 +154,13 @@ public class EditToolController {
     @PostMapping(value = "/api/v3/HairEditTool/inActiveRequestResult")
     public ApiResponse<Boolean> inActiveEditorRequest(@RequestParam String imageName){
         Boolean result = editorRequestService.inactiveEditorRequest(imageName);
+        return ApiResponse.success(result);
+    }
+
+    @Operation(summary = "[V3] 에디터 이미지 유효 확인", description = "fastApi로 이미지 유효한지 확인 후 결과 반환")
+    @PostMapping(value = "/api/v3/HairEditTool/validateImage")
+    public ApiResponse<String> validateEditorImage(@RequestParam(value = "file") MultipartFile image){
+        String result = editorImageValidateService.validateImage(image);
         return ApiResponse.success(result);
     }
 }
