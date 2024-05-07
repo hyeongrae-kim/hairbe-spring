@@ -10,7 +10,6 @@ import com.example.hairbackend.domain.editor.repository.EditorRequestRepository;
 import com.example.hairbackend.domain.editor.repository.EditorRequestResultRepository;
 import com.example.hairbackend.domain.user.entity.User;
 import com.example.hairbackend.domain.user.repository.UserRepository;
-import com.example.hairbackend.infrastructure.messaging.rabbitmq.MqRespMessage;
 import com.example.hairbackend.presentation.editor.response.EditorRequestResultResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -87,9 +86,7 @@ public class EditorRequestService {
         return editorRequestDtoList;
     }
 
-    public EditorRequest updateCompleteByMqRespMsg(MqRespMessage mqRespMessage) {
-        String imageName = mqRespMessage.getImage_name();
-
+    public EditorRequest updateCompleteByImageName(String imageName) {
         EditorRequest editorRequest = editorRequestRepository.findByImageName(imageName);
         List<EditorRequestResult> editorRequestResults = editorRequestResultRepository.findByEditorRequestId(editorRequest.getId());
         for (EditorRequestResult editorRequestResult : editorRequestResults) {
@@ -100,6 +97,11 @@ public class EditorRequestService {
             }
         }
         return editorRequest.updateComplete();
+    }
+
+    public EditorRequest updateHasErrorByImageName(String imageName){
+        EditorRequest editorRequest = editorRequestRepository.findByImageName(imageName);
+        return editorRequest.updateHasError();
     }
 
     public Boolean deleteEditorRequest(String imageName) {

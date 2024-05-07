@@ -29,7 +29,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User getToken(String token) {
+    public User getUserByToken(String token) {
         return userRepository.findByToken(token);
     }
 

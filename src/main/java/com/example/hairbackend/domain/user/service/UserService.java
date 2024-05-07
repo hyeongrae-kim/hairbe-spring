@@ -8,7 +8,7 @@ import java.util.List;
 public interface UserService {
     User create(User user, PrivacyPolicyAgreement privacyPolicyAgreement);
     User getUserByName(String name);
-    User getToken(String token);
+    User getUserByToken(String token);
     boolean existsUserByName(String name);
     void duplicatedName(String name);
     List<String> getTokenListByAdvertisementConsent();

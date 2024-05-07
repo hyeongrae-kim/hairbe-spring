@@ -27,6 +27,7 @@ public class EditorRequest extends BaseEntity {
 
     private Boolean complete;
     private Boolean freeGeneration;
+    private Boolean hasError;
     private String imageName;
     private String uploadImgUrl;
     private int imageWidth;
@@ -42,6 +43,7 @@ public class EditorRequest extends BaseEntity {
         this.user = user;
         this.isActive = true;
         this.complete = false;
+        this.hasError = false;
         this.freeGeneration = freeGeneration;
         this.imageWidth = imageWidth;
         this.imageHeight = imageHeight;
@@ -52,6 +54,11 @@ public class EditorRequest extends BaseEntity {
 
     public EditorRequest updateComplete(){
         this.complete = true;
+        return this;
+    }
+
+    public EditorRequest updateHasError(){
+        this.hasError = true;
         return this;
     }
 

@@ -26,37 +26,37 @@ public class EditorRabbitMqConsumer {
     private final NotificationService notificationService;
     private final UserService userService;
     private final EditorRequestService editorRequestService;
-    private final FileServerService fileServerService;
-
-    @Value("${cloud.aws.s3.sticker.bucket}")
-    private String editor_bucket;
 
     @RabbitHandler
     @RabbitListener(queues = RabbitMqName.QUEUE_EDITOR_RESPONSE)
-    public void receive(MqRespMessage mqRespMessage) {
-        log.info(mqRespMessage.toString());
-        if (mqRespMessage.getImage_name() == null) {
-            log.warn("RabbitMq - editor 메시지가 존재하지 않습니다");
-            throw new IllegalArgumentException("message cannot be empty");
+    public void receive(LinkedHashMap<String, Object> message) {
+        log.info(message.toString());
+        validateMessage(message);
+
+        String status = (String) message.get("status");
+        String token = (String) message.get("token");
+        String imageName = (String) message.get("image_name");
+
+        if (status.equals("Error")) {
+            log.warn("RabbitMQ - 요청값이 에러로 반환되었습니다. image_name: "+imageName);
+            editorRequestService.updateHasErrorByImageName(imageName);
+            return;
         }
 
-        String token = mqRespMessage.getToken();
-        String imageName = mqRespMessage.getImage_name();
-
-        User user = userService.getToken(token);
+        User user = userService.getUserByToken(token);
         Language language = user.getLanguage();
 
-        EditorRequest editorRequest = editorRequestService.updateCompleteByMqRespMsg(mqRespMessage);
+        EditorRequest editorRequest = editorRequestService.updateCompleteByImageName(imageName);
 
         Map<String, String> msgData = new HashMap<>();
-        if(editorRequest.getComplete()){
+        if (editorRequest.getComplete()) {
             msgData.put("type", "editor");
             msgData.put("status", "success");
             msgData.put("imgName", imageName);
-        } else{
-            msgData.put("type", "editor");
-            msgData.put("status", "false");
-            msgData.put("imgName", imageName);
+        } else {
+            editorRequestService.updateHasErrorByImageName(imageName);
+            log.warn("RabbitMQ - 요청 결과 이미지의 일부 혹은 전체가 저장되지 않았습니다. image_name: "+imageName);
+            return;
         }
 
         String title = NotificationMessage.EDIT_COMPLETE_TITLE;
@@ -69,7 +69,7 @@ public class EditorRabbitMqConsumer {
         notificationService.sendNotificationWithDataMessage(token, "", title, content, msgData);
     }
 
-    private void validateMessage(LinkedHashMap message) {
+    private void validateMessage(LinkedHashMap<String, Object> message) {
         if (message.isEmpty()) {
             log.warn("RabbitMq - editor 메시지가 존재하지 않습니다");
             throw new IllegalArgumentException("message cannot be empty");
