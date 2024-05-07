@@ -35,7 +35,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User create(User user, PrivacyPolicyAgreement privacyPolicyAgreement) {
-        if (privacyPolicyAgreement.getPrivacyPolicyConsent().equals(false)){
+        if (privacyPolicyAgreement.getPrivacyPolicyConsent().equals(false)) {
             throw new PrivacyPolicyStateException("개인정보동의가 승인되지 않았습니다.");
         }
         duplicatedName(user.getName());
@@ -47,17 +47,17 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void duplicatedName(String name) {
-        if(existsUserByName(name)) {
+        if (existsUserByName(name)) {
             throw new DuplicateUserNameException("이미 존재하는 아이디입니다.");
         }
     }
 
     @Override
     public List<String> getTokenListByAdvertisementConsent() {
-         List<User> users = userRepository.findByPrivacyPolicyAgreementAdvertisementConsent(true);
-         return users.stream()
-                 .map(user -> user.getDeviceInfo().getToken())
-                 .collect(Collectors.toList());
+        List<User> users = userRepository.findByPrivacyPolicyAgreementAdvertisementConsent(true);
+        return users.stream()
+                .map(user -> user.getDeviceInfo().getToken())
+                .collect(Collectors.toList());
     }
 
     @Override
@@ -66,7 +66,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User updatePhoneNumber(String phoneNumber,String username) {
+    public User updatePhoneNumber(String phoneNumber, String username) {
         User user = userRepository.findByName(username);
         user.updatePhoneNumber(phoneNumber);
         return user;
@@ -75,10 +75,17 @@ public class UserServiceImpl implements UserService {
     @Override
     public User updateToken(String username, String newToken, String beforeToken) {
         User user = userRepository.findByName(username);
-        if (!user.getDeviceInfo().getToken().equals(beforeToken) && !beforeToken.isEmpty()){
+        if (!user.getDeviceInfo().getToken().equals(beforeToken) && !beforeToken.isEmpty()) {
             throw new IncorrectAccessException("잘못된 접근입니다. - 토큰정보가 일치하지 않습니다.");
         }
         user.updateToken(newToken);
+        return user;
+    }
+
+    @Override
+    public User updatePaymentId(String paymentId, String username) {
+        User user = userRepository.findByName(username);
+        user.updatePaymentId(paymentId);
         return user;
     }
 

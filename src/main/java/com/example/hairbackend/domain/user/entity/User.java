@@ -22,6 +22,7 @@ public class User extends BaseEntity {
     @Column(name = "user_id")
     private Long id;
     private String name;
+    private String paymentId;
     @JsonIgnore
     private String password;
 
@@ -50,8 +51,9 @@ public class User extends BaseEntity {
     private Language language;
 
     @Builder
-    public User(String name, String password, Role authorities, DeviceInfo deviceInfo, Language language) {
+    public User(String name, String paymentId, String password, Role authorities, DeviceInfo deviceInfo, Language language) {
         this.name = name;
+        this.paymentId = paymentId;
         this.password = password;
         this.authorities = authorities;
         this.deviceInfo = deviceInfo;
@@ -90,11 +92,17 @@ public class User extends BaseEntity {
         return this;
     }
 
+    public User updatePaymentId(String paymentId){
+        this.paymentId = paymentId;
+        return this;
+    }
 
-    public static User anonymousUser(DeviceInfo deviceInfo,Language language){
+
+    public static User anonymousUser(DeviceInfo deviceInfo,Language language, String paymentId){
         String name = String.valueOf(UUID.randomUUID());
         return User.builder()
                 .name(name)
+                .paymentId(paymentId)
                 .authorities(Role.ANONYMOUS)
                 .deviceInfo(deviceInfo)
                 .language(language)

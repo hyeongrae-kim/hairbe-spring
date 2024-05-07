@@ -15,4 +15,5 @@ public interface UserService {
     List<String> getTokenList();
     User updatePhoneNumber(String phoneNumber,String username);
     User updateToken(String username, String newToken, String beforeToken);
+    User updatePaymentId(String paymentId, String username);
 }
