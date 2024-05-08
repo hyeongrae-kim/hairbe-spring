@@ -32,7 +32,8 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
             
-      - name: Decode Keystore File
+      - name: Decode Keystore File for Dev Server
+        if: contains(github.ref, 'dev')
         run: |
           cd ./src/main/resources
           echo "${{ secrets.KEYSTORE_DEV }}" | base64 --decode > ./keystore.p12
@@ -142,7 +143,7 @@ jobs:
             docker ps -aq -f name=devspring | grep -q . && docker rm -f devspring
             docker pull ${{ env.DOCKER_IMAGE_DEV }}:latest
             nohup docker run \
-            -d -p 8080:8080 --name devspring \
+            -d -p 443:443 --name devspring \
             ${{ env.DOCKER_IMAGE_DEV }} \
             > nohup.out 2>&1 &
 
@@ -172,6 +173,6 @@ jobs:
             docker rm -f spring
             docker pull ${{ env.DOCKER_IMAGE_PROD }}
             nohup docker run \
-            -p 443:443 --name spring \
+            -p 8080:8080 --name spring \
             ${{ env.DOCKER_IMAGE_PROD }} \
             > nohup.out 2>&1 &
