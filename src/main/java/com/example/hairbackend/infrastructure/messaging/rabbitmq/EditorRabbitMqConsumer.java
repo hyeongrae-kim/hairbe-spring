@@ -2,7 +2,6 @@ package com.example.hairbackend.infrastructure.messaging.rabbitmq;
 
 import com.example.hairbackend.application.editor.EditorRequestService;
 import com.example.hairbackend.config.RabbitMqName;
-import com.example.hairbackend.domain.common.service.FileServerService;
 import com.example.hairbackend.domain.editor.entity.EditorRequest;
 import com.example.hairbackend.domain.notification.NotificationService;
 import com.example.hairbackend.domain.user.entity.Language;
@@ -13,7 +12,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.rabbit.annotation.RabbitHandler;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.*;

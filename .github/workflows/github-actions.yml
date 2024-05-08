@@ -172,6 +172,6 @@ jobs:
             docker rm -f spring
             docker pull ${{ env.DOCKER_IMAGE_PROD }}
             nohup docker run \
-            -p 8080:8080 --name spring \
+            -p 443:443 --name spring \
             ${{ env.DOCKER_IMAGE_PROD }} \
             > nohup.out 2>&1 &
