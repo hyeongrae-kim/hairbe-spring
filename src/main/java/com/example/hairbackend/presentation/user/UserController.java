@@ -44,7 +44,7 @@ public class UserController {
     }
 
     @Operation(summary = "결제 ID 업데이트", description = "결제 ID 업데이트")
-    @GetMapping("/paymentId")
+    @PostMapping("/paymentId")
     public ApiResponse<Boolean> updatePaymentId(@Valid @RequestBody UserPaymentIdRequest request) {
         userService.updatePaymentId(request.getPaymentId(), request.getUsername());
         return ApiResponse.success(true);
