@@ -17,7 +17,6 @@ import com.example.hairbackend.domain.user.repository.UserRepository;
 import com.example.hairbackend.infrastructure.messaging.Message;
 import com.example.hairbackend.infrastructure.messaging.MqMessage;
 import com.example.hairbackend.infrastructure.messaging.rabbitmq.EditorRabbitMqProducer;
-import com.example.hairbackend.infrastructure.restapi.RestApiSender;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -45,7 +44,6 @@ public class EditToolWebuiService {
     private final EditorHairThumbnailRepository editorHairThumbnailRepository;
     private final EditorRequestRepository editorRequestRepository;
     private final EditorRequestResultRepository editorRequestResultRepository;
-    private final RestApiSender restApiSender;
 
     @Value("${server.hair.editTool.url}")
     private String url;
