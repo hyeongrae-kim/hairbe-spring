@@ -18,6 +18,8 @@ public class HttpRedirectionFilter implements Filter {
         HttpServletResponse response = (HttpServletResponse) res;
         String originalUrl = request.getRequestURL().toString();
         log.info("before redirect: "+originalUrl);
+        log.info("before redirect port: " + request.getServerPort());
+        log.info("before redirect isSecure: " + request.isSecure());
 
         if (!request.isSecure()) {  // HTTP 요청인 경우에만 리다이렉트
             String redirectUrl = "https://dev.hairbe.co.kr" + request.getRequestURI();
