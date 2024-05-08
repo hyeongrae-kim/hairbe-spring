@@ -36,7 +36,6 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .anyRequest().hasRole("ANONYMOUS")
                 .and()
                 .addFilterBefore(new HttpRedirectionFilter(), ChannelProcessingFilter.class);
-                ;
     }
 
     @Override

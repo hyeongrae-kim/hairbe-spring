@@ -18,8 +18,13 @@ public class HttpRedirectionFilter implements Filter {
         HttpServletResponse response = (HttpServletResponse) res;
         String originalUrl = request.getRequestURL().toString();
         log.info("before redirect: "+originalUrl);
-        String redirectUrl = "https://dev.hairbe.co.kr" + request.getRequestURI();
-        log.info("after redirect: "+redirectUrl);
-        response.sendRedirect(redirectUrl);
+
+        if (!request.isSecure()) {  // HTTP 요청인 경우에만 리다이렉트
+            String redirectUrl = "https://dev.hairbe.co.kr" + request.getRequestURI();
+            log.info("after redirect: "+redirectUrl);
+            response.sendRedirect(redirectUrl);
+        } else {
+            chain.doFilter(req, res);  // HTTPS 요청은 체인을 계속 진행
+        }
     }
 }
