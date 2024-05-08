@@ -33,9 +33,9 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .and()
                 .authorizeRequests()
                 .antMatchers("/*/register", "/*/login").permitAll()
-                .anyRequest().hasRole("ANONYMOUS")
-                .and()
-                .addFilterBefore(new HttpRedirectionFilter(), ChannelProcessingFilter.class);
+                .anyRequest().hasRole("ANONYMOUS");
+//                .and()
+//                .addFilterBefore(new HttpRedirectionFilter(), ChannelProcessingFilter.class);
     }
 
     @Override
