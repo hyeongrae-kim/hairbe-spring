@@ -43,7 +43,6 @@ public class TomcatConfig {
         connector.setScheme("http");
         connector.setPort(8080);
         connector.setSecure(false);
-        connector.setDomain(specificRedirectionIp);
 //        connector.setRedirectPort(443);
         return connector;
     }
