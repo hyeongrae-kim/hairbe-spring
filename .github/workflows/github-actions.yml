@@ -31,6 +31,10 @@ jobs:
           key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: |
             ${{ runner.os }}-gradle-
+            
+      - name: Decode Keystore File
+        run: |
+          echo "${{ secrets.KEYSTORE_DEV }}" | base64 --decode > ./src/main/resources/ssl/keystore.p12
 
       - name: Create application-dev.properties
         if: contains(github.ref, 'dev')
