@@ -24,10 +24,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     @Override
     protected void configure(HttpSecurity http) throws Exception {
         http
-//                .httpBasic().disable()
+                .httpBasic().disable()
                 .csrf().disable()
-                .httpBasic() // p
-                .and() // p
                 .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 .and()
 //                .requiresChannel()
