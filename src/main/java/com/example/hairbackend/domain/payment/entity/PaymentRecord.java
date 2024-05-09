@@ -19,15 +19,17 @@ public class PaymentRecord extends BaseEntity {
     private String type;
     private String productId;
     private String eventId;
+    private String paymentId;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
     private User user;
 
     @Builder
-    public PaymentRecord(String type, String productId, String eventId, User user) {
+    public PaymentRecord(String type, String productId, String eventId, String paymentId, User user) {
         this.type = type;
         this.productId = productId;
         this.eventId = eventId;
+        this.paymentId = paymentId;
         this.user = user;
     }
 }
