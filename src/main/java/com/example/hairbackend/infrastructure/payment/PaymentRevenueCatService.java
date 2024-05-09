@@ -25,8 +25,13 @@ public class PaymentRevenueCatService implements PaymentService {
 
     @Async
     @Override
-    public void receiveEvent(LinkedHashMap<String, Object> event) {
+    public void receiveEvent(LinkedHashMap<String, Object> body) {
         try {
+            LinkedHashMap<String, Object> event = safelyGetMap(body, "event");
+            if(event==null){
+                log.warn("Payment webhook send null event");
+                return;
+            }
             String type = safelyGetString(event, "type");
             String productId = safelyGetString(event, "product_id");
             String eventId = safelyGetString(event, "id");
