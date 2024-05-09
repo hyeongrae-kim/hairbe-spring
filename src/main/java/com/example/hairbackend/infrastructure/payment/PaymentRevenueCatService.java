@@ -26,31 +26,39 @@ public class PaymentRevenueCatService implements PaymentService {
     @Async
     @Override
     public void receiveEvent(LinkedHashMap<String, Object> event) {
-        try{
+        try {
             String type = safelyGetString(event, "type");
             String productId = safelyGetString(event, "product_id");
             String eventId = safelyGetString(event, "id");
             String userName = null;
 
             LinkedHashMap<String, Object> attr = safelyGetMap(event, "subscriber_attributes");
-            if(attr!=null){
+            if (attr != null) {
                 LinkedHashMap<String, Object> userAttr = safelyGetMap(event, "$user_name");
-                userName = userAttr!=null ? safelyGetString(userAttr, "value") : null;
+                userName = userAttr != null ? safelyGetString(userAttr, "value") : null;
             }
 
             boolean duplicated = paymentRecordRepositoryAdapter.existsByEventId(eventId);
-            if(duplicated) return;
+            if (duplicated) return;
 
-            User user = userName!=null ? null : userService.getUserByName(userName);
-            PaymentRecord paymentRecord = PaymentRecord.builder()
-                    .type(type)
-                    .productId(productId)
-                    .eventId(eventId)
-                    .user(user).build();
-            paymentRecordRepositoryAdapter.save(paymentRecord);
-        } catch (ClassCastException | NullPointerException e){
+            if (userName == null) {
+                PaymentRecord paymentRecord = PaymentRecord.builder()
+                        .type(type)
+                        .productId(productId)
+                        .eventId(eventId)
+                        .build();
+                paymentRecordRepositoryAdapter.save(paymentRecord);
+            } else{
+                PaymentRecord paymentRecord = PaymentRecord.builder()
+                        .type(type)
+                        .productId(productId)
+                        .eventId(eventId)
+                        .user(userService.getUserByName(userName)).build();
+                paymentRecordRepositoryAdapter.save(paymentRecord);
+            }
+        } catch (RuntimeException e) {
             // Todo: Sentry logging
-            log.warn("Fail to save payment event: "+ e);
+            log.warn("Fail to save payment event: " + e);
         }
     }
 
