@@ -40,7 +40,7 @@ public class PaymentRevenueCatService implements PaymentService {
 
             LinkedHashMap<String, Object> attr = safelyGetMap(event, "subscriber_attributes");
             if (attr != null) {
-                LinkedHashMap<String, Object> userAttr = safelyGetMap(event, "user_name");
+                LinkedHashMap<String, Object> userAttr = safelyGetMap(attr, "user_name");
                 userName = userAttr != null ? safelyGetString(userAttr, "value") : null;
             }
 
