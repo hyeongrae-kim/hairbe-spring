@@ -11,6 +11,7 @@ import java.util.List;
 public class EditorRequestDto {
     private Boolean complete;
     private Boolean freeGeneration;
+    private Boolean hasError;
     private String imageName;
     private int imageWidth;
     private int imageHeight;
@@ -22,6 +23,7 @@ public class EditorRequestDto {
         return EditorRequestDto.builder()
                 .complete(editorRequest.getComplete())
                 .freeGeneration(editorRequest.getFreeGeneration())
+                .hasError(editorRequest.getHasError())
                 .imageName(editorRequest.getImageName())
                 .imageWidth(editorRequest.getImageWidth())
                 .imageHeight(editorRequest.getImageHeight())
