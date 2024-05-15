@@ -17,6 +17,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 import org.springframework.retry.annotation.EnableRetry;
 
 @EnableRetry
@@ -43,6 +44,7 @@ public class RabbitmqConfig {
     private String updateVirtualHost;
 
     @Bean(name = "defaultConnectionFactory")
+    @Primary
     public CachingConnectionFactory defaultConnectionFactory() {
         CachingConnectionFactory connectionFactory = new CachingConnectionFactory();
         connectionFactory.setHost(host);
