@@ -9,7 +9,6 @@ import org.springframework.amqp.core.Queue;
 import org.springframework.amqp.core.TopicExchange;
 import org.springframework.amqp.rabbit.config.SimpleRabbitListenerContainerFactory;
 import org.springframework.amqp.rabbit.connection.CachingConnectionFactory;
-import org.springframework.amqp.rabbit.connection.ConnectionFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.amqp.rabbit.listener.api.RabbitListenerErrorHandler;
 import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
@@ -66,26 +65,26 @@ public class RabbitmqConfig {
     }
 
     @Bean(name = "defaultRabbitTemplate")
-    public RabbitTemplate defaultRabbitTemplate(@Qualifier("defaultConnectionFactory") CachingConnectionFactory connectionFactory) {
-        return new RabbitTemplate(connectionFactory);
+    public RabbitTemplate defaultRabbitTemplate(@Qualifier("defaultConnectionFactory") CachingConnectionFactory defaultConnectionFactory) {
+        return new RabbitTemplate(defaultConnectionFactory);
     }
 
     @Bean(name = "updateRabbitTemplate")
-    public RabbitTemplate updateRabbitTemplate(@Qualifier("updateConnectionFactory") CachingConnectionFactory connectionFactory) {
-        return new RabbitTemplate(connectionFactory);
+    public RabbitTemplate updateRabbitTemplate(@Qualifier("updateConnectionFactory") CachingConnectionFactory updateConnectionFactory) {
+        return new RabbitTemplate(updateConnectionFactory);
     }
 
     @Bean(name = "defaultRabbitListenerContainerFactory")
-    public SimpleRabbitListenerContainerFactory defaultRabbitListenerContainerFactory(@Qualifier("defaultConnectionFactory") CachingConnectionFactory connectionFactory) {
+    public SimpleRabbitListenerContainerFactory defaultRabbitListenerContainerFactory(@Qualifier("defaultConnectionFactory") CachingConnectionFactory defaultConnectionFactory) {
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
-        factory.setConnectionFactory(connectionFactory);
+        factory.setConnectionFactory(defaultConnectionFactory);
         return factory;
     }
 
     @Bean(name = "updateRabbitListenerContainerFactory")
-    public SimpleRabbitListenerContainerFactory updateRabbitListenerContainerFactory(@Qualifier("updateConnectionFactory") CachingConnectionFactory connectionFactory) {
+    public SimpleRabbitListenerContainerFactory updateRabbitListenerContainerFactory(@Qualifier("updateConnectionFactory") CachingConnectionFactory updateConnectionFactory) {
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
-        factory.setConnectionFactory(connectionFactory);
+        factory.setConnectionFactory(updateConnectionFactory);
         return factory;
     }
 

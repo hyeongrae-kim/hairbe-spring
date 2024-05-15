@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.AmqpException;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.retry.annotation.Recover;
 import org.springframework.retry.annotation.Retryable;
 import org.springframework.retry.support.RetrySynchronizationManager;
@@ -16,21 +17,26 @@ import org.springframework.stereotype.Component;
 
 @Slf4j
 @Component
-@RequiredArgsConstructor
+//@RequiredArgsConstructor
 public class EditorRabbitMqProducer {
     private final RabbitTemplate defaultRabbitTemplate;
     private final RabbitTemplate updateRabbitTemplate;
 
-    private ObjectMapper objectMapper;
+    public EditorRabbitMqProducer(@Qualifier("defaultRabbitTemplate") RabbitTemplate defaultRabbitTemplate,
+                           @Qualifier("updateRabbitTemplate") RabbitTemplate updateRabbitTemplate) {
+        this.defaultRabbitTemplate = defaultRabbitTemplate;
+        this.updateRabbitTemplate = updateRabbitTemplate;
+    }
+//    private ObjectMapper objectMapper;
 
     @Retryable(value = Exception.class, maxAttempts = 3)
     public <T> void sendDefaultMq(Message<T> message) {
-        try{
-            String messageJson = objectMapper.writeValueAsString(message);
-            System.out.println(messageJson);
-        } catch(JsonProcessingException e){
-            log.warn("RabbitMq - ediotr 메시지 로깅 실패", message, e);
-        }
+//        try{
+//            String messageJson = objectMapper.writeValueAsString(message);
+//            System.out.println(messageJson);
+//        } catch(JsonProcessingException e){
+//            log.warn("RabbitMq - ediotr 메시지 로깅 실패", message, e);
+//        }
         try {
             defaultRabbitTemplate.convertAndSend(
                     RabbitMqName.QUEUE_EDITOR_REQUEST,
