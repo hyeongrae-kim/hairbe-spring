@@ -24,8 +24,8 @@ public class EditorRabbitMqProducer {
 
     @Resource(name = "defaultRabbitTemplate")
     private final RabbitTemplate defaultRabbitTemplate;
-//    @Resource(name = "updateRabbitTemplate")
-//    private final RabbitTemplate updateRabbitTemplate;
+    @Resource(name = "updateRabbitTemplate")
+    private final RabbitTemplate updateRabbitTemplate;
     private ObjectMapper objectMapper;
 
     @Retryable(value = Exception.class, maxAttempts = 3)
@@ -47,19 +47,19 @@ public class EditorRabbitMqProducer {
         }
     }
 
-//    @Retryable(value = Exception.class, maxAttempts = 3)
-//    public <T> void sendUpdateMq(MqMessage<T> message) {
-//        log.info(message.toString());
-//        try {
-//            updateRabbitTemplate.convertAndSend(
-//                    RabbitMqName.QUEUE_EDITOR_REQUEST,
-//                    message
-//            );
-//        } catch (AmqpException e) {
-//            log.warn("RabbitMq - editor 메시지 전송 실패 : {}>", message, e);
-//            throw e;
-//        }
-//    }
+    @Retryable(value = Exception.class, maxAttempts = 3)
+    public <T> void sendUpdateMq(MqMessage<T> message) {
+        log.info(message.toString());
+        try {
+            updateRabbitTemplate.convertAndSend(
+                    RabbitMqName.QUEUE_EDITOR_REQUEST,
+                    message
+            );
+        } catch (AmqpException e) {
+            log.warn("RabbitMq - editor 메시지 전송 실패 : {}>", message, e);
+            throw e;
+        }
+    }
 
     public Long getDefaultMqQueueSize(){
         return defaultRabbitTemplate.execute(channel -> {
@@ -68,12 +68,12 @@ public class EditorRabbitMqProducer {
         });
     }
 
-//    public Long getUpdateMqQueueSize(){
-//        return updateRabbitTemplate.execute(channel -> {
-//            channel.queueDeclarePassive(RabbitMqName.QUEUE_EDITOR_REQUEST);
-//            return channel.messageCount(RabbitMqName.QUEUE_EDITOR_REQUEST);
-//        });
-//    }
+    public Long getUpdateMqQueueSize(){
+        return updateRabbitTemplate.execute(channel -> {
+            channel.queueDeclarePassive(RabbitMqName.QUEUE_EDITOR_REQUEST);
+            return channel.messageCount(RabbitMqName.QUEUE_EDITOR_REQUEST);
+        });
+    }
 
     @Recover
     private <T> void onError(RuntimeException exception, Message<T> message) {
