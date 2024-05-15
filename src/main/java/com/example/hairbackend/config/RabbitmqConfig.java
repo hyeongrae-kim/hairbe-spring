@@ -55,16 +55,16 @@ public class RabbitmqConfig {
         return connectionFactory;
     }
 
-    @Bean(name = "updateConnectionFactory")
-    public CachingConnectionFactory updateConnectionFactory() {
-        CachingConnectionFactory connectionFactory = new CachingConnectionFactory();
-        connectionFactory.setHost(host);
-        connectionFactory.setPort(port);
-        connectionFactory.setUsername(username);
-        connectionFactory.setPassword(password);
-        connectionFactory.setVirtualHost(updateVirtualHost);
-        return connectionFactory;
-    }
+//    @Bean(name = "updateConnectionFactory")
+//    public CachingConnectionFactory updateConnectionFactory() {
+//        CachingConnectionFactory connectionFactory = new CachingConnectionFactory();
+//        connectionFactory.setHost(host);
+//        connectionFactory.setPort(port);
+//        connectionFactory.setUsername(username);
+//        connectionFactory.setPassword(password);
+//        connectionFactory.setVirtualHost(updateVirtualHost);
+//        return connectionFactory;
+//    }
 
     @Primary
     @Bean(name = "defaultRabbitTemplate")
@@ -72,10 +72,10 @@ public class RabbitmqConfig {
         return new RabbitTemplate(defaultConnectionFactory);
     }
 
-    @Bean(name = "updateRabbitTemplate")
-    public RabbitTemplate updateRabbitTemplate(@Qualifier("updateConnectionFactory") CachingConnectionFactory updateConnectionFactory) {
-        return new RabbitTemplate(updateConnectionFactory);
-    }
+//    @Bean(name = "updateRabbitTemplate")
+//    public RabbitTemplate updateRabbitTemplate(@Qualifier("updateConnectionFactory") CachingConnectionFactory updateConnectionFactory) {
+//        return new RabbitTemplate(updateConnectionFactory);
+//    }
 
     @Primary
     @Bean(name = "defaultRabbitListenerContainerFactory")
@@ -85,12 +85,12 @@ public class RabbitmqConfig {
         return factory;
     }
 
-    @Bean(name = "updateRabbitListenerContainerFactory")
-    public SimpleRabbitListenerContainerFactory updateRabbitListenerContainerFactory(@Qualifier("updateConnectionFactory") CachingConnectionFactory updateConnectionFactory) {
-        SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
-        factory.setConnectionFactory(updateConnectionFactory);
-        return factory;
-    }
+//    @Bean(name = "updateRabbitListenerContainerFactory")
+//    public SimpleRabbitListenerContainerFactory updateRabbitListenerContainerFactory(@Qualifier("updateConnectionFactory") CachingConnectionFactory updateConnectionFactory) {
+//        SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
+//        factory.setConnectionFactory(updateConnectionFactory);
+//        return factory;
+//    }
 
     // Default vhost configuration
     @Bean(name = "defaultEditorRequestQueue")
@@ -121,32 +121,32 @@ public class RabbitmqConfig {
     }
 
     // Update vhost configuration
-    @Bean(name = "updateEditorRequestQueue")
-    public Queue updateEditorRequestQueue() {
-        return new Queue(RabbitMqName.QUEUE_EDITOR_REQUEST, true);
-    }
-
-    @Bean(name = "updateEditorResponseQueue")
-    public Queue updateEditorResponseQueue() {
-        return new Queue(RabbitMqName.QUEUE_EDITOR_RESPONSE, true);
-    }
-
-    @Bean(name = "updateEditorExchange")
-    public TopicExchange updateEditorExchange() {
-        return new TopicExchange("EDITOR_EXCHANGE");
-    }
-
-    @Bean
-    public Binding bindingUpdateRequestQueueToExchange(@Qualifier("updateEditorRequestQueue") Queue queue,
-                                                       @Qualifier("updateEditorExchange") TopicExchange exchange) {
-        return BindingBuilder.bind(queue).to(exchange).with("request.*");
-    }
-
-    @Bean
-    public Binding bindingUpdateResponseQueueToExchange(@Qualifier("updateEditorResponseQueue") Queue queue,
-                                                        @Qualifier("updateEditorExchange") TopicExchange exchange) {
-        return BindingBuilder.bind(queue).to(exchange).with("response.*");
-    }
+//    @Bean(name = "updateEditorRequestQueue")
+//    public Queue updateEditorRequestQueue() {
+//        return new Queue(RabbitMqName.QUEUE_EDITOR_REQUEST, true);
+//    }
+//
+//    @Bean(name = "updateEditorResponseQueue")
+//    public Queue updateEditorResponseQueue() {
+//        return new Queue(RabbitMqName.QUEUE_EDITOR_RESPONSE, true);
+//    }
+//
+//    @Bean(name = "updateEditorExchange")
+//    public TopicExchange updateEditorExchange() {
+//        return new TopicExchange("EDITOR_EXCHANGE");
+//    }
+//
+//    @Bean
+//    public Binding bindingUpdateRequestQueueToExchange(@Qualifier("updateEditorRequestQueue") Queue queue,
+//                                                       @Qualifier("updateEditorExchange") TopicExchange exchange) {
+//        return BindingBuilder.bind(queue).to(exchange).with("request.*");
+//    }
+//
+//    @Bean
+//    public Binding bindingUpdateResponseQueueToExchange(@Qualifier("updateEditorResponseQueue") Queue queue,
+//                                                        @Qualifier("updateEditorExchange") TopicExchange exchange) {
+//        return BindingBuilder.bind(queue).to(exchange).with("response.*");
+//    }
 
 //    @Bean
 //    public Queue editReqQueue() {
