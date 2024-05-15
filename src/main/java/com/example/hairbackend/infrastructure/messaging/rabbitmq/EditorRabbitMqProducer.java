@@ -18,12 +18,13 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class EditorRabbitMqProducer {
-    private final RabbitTemplate rabbitTemplate;
+    private final RabbitTemplate defaultRabbitTemplate;
+    private final RabbitTemplate updateRabbitTemplate;
 
     private ObjectMapper objectMapper;
 
     @Retryable(value = Exception.class, maxAttempts = 3)
-    public <T> void send(Message<T> message) {
+    public <T> void sendDefaultMq(Message<T> message) {
         try{
             String messageJson = objectMapper.writeValueAsString(message);
             System.out.println(messageJson);
@@ -31,7 +32,7 @@ public class EditorRabbitMqProducer {
             log.warn("RabbitMq - ediotr 메시지 로깅 실패", message, e);
         }
         try {
-            rabbitTemplate.convertAndSend(
+            defaultRabbitTemplate.convertAndSend(
                     RabbitMqName.QUEUE_EDITOR_REQUEST,
                     message
             );
@@ -41,10 +42,11 @@ public class EditorRabbitMqProducer {
         }
     }
 
-    public <T> void sendMessage(MqMessage<T> message) {
+    @Retryable(value = Exception.class, maxAttempts = 3)
+    public <T> void sendUpdateMq(MqMessage<T> message) {
         log.info(message.toString());
         try {
-            rabbitTemplate.convertAndSend(
+            updateRabbitTemplate.convertAndSend(
                     RabbitMqName.QUEUE_EDITOR_REQUEST,
                     message
             );
@@ -54,8 +56,15 @@ public class EditorRabbitMqProducer {
         }
     }
 
-    public Long getQueueSize(){
-        return rabbitTemplate.execute(channel -> {
+    public Long getDefaultMqQueueSize(){
+        return defaultRabbitTemplate.execute(channel -> {
+            channel.queueDeclarePassive(RabbitMqName.QUEUE_EDITOR_REQUEST);
+            return channel.messageCount(RabbitMqName.QUEUE_EDITOR_REQUEST);
+        });
+    }
+
+    public Long getUpdateMqQueueSize(){
+        return updateRabbitTemplate.execute(channel -> {
             channel.queueDeclarePassive(RabbitMqName.QUEUE_EDITOR_REQUEST);
             return channel.messageCount(RabbitMqName.QUEUE_EDITOR_REQUEST);
         });

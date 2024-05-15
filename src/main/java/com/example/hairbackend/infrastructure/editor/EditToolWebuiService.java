@@ -101,7 +101,7 @@ public class EditToolWebuiService {
         Map<String, String> attr = createAttributeMap(HairEditPart.BALD, imgName, user.getLanguage().name());
 
         Message message = new Message("Bald_msg", baldReq, userName, token, attr);
-        editorRabbitMqProducer.send(message);
+        editorRabbitMqProducer.sendDefaultMq(message);
     }
 
     public void editHairBangSend(String imgName, String userName, String token) {
@@ -122,7 +122,7 @@ public class EditToolWebuiService {
 
 
         Message message = new Message("Bang_msg", bangReq, userName, token, attr);
-        editorRabbitMqProducer.send(message);
+        editorRabbitMqProducer.sendDefaultMq(message);
     }
 
     public void editFullHairSend(String imgName, String userName, String token, HairEditPart hairEditPart) {
@@ -142,7 +142,7 @@ public class EditToolWebuiService {
         Map<String, String> attr = createAttributeMap(hairEditPart, imgName, user.getLanguage().name());
 
         Message message = new Message("Full_hair_msg", fullHairReq, userName, token, attr);
-        editorRabbitMqProducer.send(message);
+        editorRabbitMqProducer.sendDefaultMq(message);
     }
 
     @Transactional
@@ -189,7 +189,7 @@ public class EditToolWebuiService {
         Map<String, String> attr = createV3AttributeMap(originalImgUrl, imgName);
 
         MqMessage mqMessage = new MqMessage(attr, editToolWomanHairRequests, userName, token);
-        editorRabbitMqProducer.sendMessage(mqMessage);
+        editorRabbitMqProducer.sendUpdateMq(mqMessage);
     }
 
     public void editManHairSend() {
