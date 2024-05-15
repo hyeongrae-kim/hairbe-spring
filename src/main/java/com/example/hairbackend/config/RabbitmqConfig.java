@@ -43,8 +43,8 @@ public class RabbitmqConfig {
     @Value("${spring.rabbitmq.vhost.update}")
     private String updateVirtualHost;
 
-    @Bean(name = "defaultConnectionFactory")
     @Primary
+    @Bean(name = "defaultConnectionFactory")
     public CachingConnectionFactory defaultConnectionFactory() {
         CachingConnectionFactory connectionFactory = new CachingConnectionFactory();
         connectionFactory.setHost(host);
@@ -66,6 +66,7 @@ public class RabbitmqConfig {
         return connectionFactory;
     }
 
+    @Primary
     @Bean(name = "defaultRabbitTemplate")
     public RabbitTemplate defaultRabbitTemplate(@Qualifier("defaultConnectionFactory") CachingConnectionFactory defaultConnectionFactory) {
         return new RabbitTemplate(defaultConnectionFactory);
@@ -76,6 +77,7 @@ public class RabbitmqConfig {
         return new RabbitTemplate(updateConnectionFactory);
     }
 
+    @Primary
     @Bean(name = "defaultRabbitListenerContainerFactory")
     public SimpleRabbitListenerContainerFactory defaultRabbitListenerContainerFactory(@Qualifier("defaultConnectionFactory") CachingConnectionFactory defaultConnectionFactory) {
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();

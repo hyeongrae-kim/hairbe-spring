@@ -15,28 +15,27 @@ import org.springframework.retry.annotation.Retryable;
 import org.springframework.retry.support.RetrySynchronizationManager;
 import org.springframework.stereotype.Component;
 
+import javax.annotation.Resource;
+
 @Slf4j
 @Component
-//@RequiredArgsConstructor
+@RequiredArgsConstructor
 public class EditorRabbitMqProducer {
-    private final RabbitTemplate defaultRabbitTemplate;
-    private final RabbitTemplate updateRabbitTemplate;
 
-    public EditorRabbitMqProducer(@Qualifier("defaultRabbitTemplate") RabbitTemplate defaultRabbitTemplate,
-                           @Qualifier("updateRabbitTemplate") RabbitTemplate updateRabbitTemplate) {
-        this.defaultRabbitTemplate = defaultRabbitTemplate;
-        this.updateRabbitTemplate = updateRabbitTemplate;
-    }
-//    private ObjectMapper objectMapper;
+    @Resource(name = "defaultRabbitTemplate")
+    private final RabbitTemplate defaultRabbitTemplate;
+    @Resource(name = "updateRabbitTemplate")
+    private final RabbitTemplate updateRabbitTemplate;
+    private ObjectMapper objectMapper;
 
     @Retryable(value = Exception.class, maxAttempts = 3)
     public <T> void sendDefaultMq(Message<T> message) {
-//        try{
-//            String messageJson = objectMapper.writeValueAsString(message);
-//            System.out.println(messageJson);
-//        } catch(JsonProcessingException e){
-//            log.warn("RabbitMq - ediotr 메시지 로깅 실패", message, e);
-//        }
+        try{
+            String messageJson = objectMapper.writeValueAsString(message);
+            System.out.println(messageJson);
+        } catch(JsonProcessingException e){
+            log.warn("RabbitMq - ediotr 메시지 로깅 실패", message, e);
+        }
         try {
             defaultRabbitTemplate.convertAndSend(
                     RabbitMqName.QUEUE_EDITOR_REQUEST,
