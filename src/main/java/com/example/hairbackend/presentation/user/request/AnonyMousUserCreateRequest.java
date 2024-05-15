@@ -9,5 +9,5 @@ public class AnonyMousUserCreateRequest {
     private DeviceInfoRequest deviceInfoRequest;
     private PrivacyPolicyAgreementRequest privacyPolicyAgreementRequest;
     private Language language = Language.KO;
-    private String paymentId;
+    private String paymentId = "";
 }

@@ -189,7 +189,6 @@ public class EditToolWebuiService {
         Map<String, String> attr = createV3AttributeMap(originalImgUrl, imgName);
 
         MqMessage mqMessage = new MqMessage(attr, editToolWomanHairRequests, userName, token);
-//        restApiSender.sendToRestApi(mqMessage, "https://60da-218-235-68-165.ngrok-free.app/sdapi/v1/hairbeapi");
         editorRabbitMqProducer.sendMessage(mqMessage);
     }
 
