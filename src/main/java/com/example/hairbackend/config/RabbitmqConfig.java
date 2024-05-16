@@ -22,6 +22,9 @@ import org.springframework.retry.annotation.EnableRetry;
 import org.springframework.retry.backoff.FixedBackOffPolicy;
 import org.springframework.retry.support.RetryTemplate;
 
+import java.security.KeyManagementException;
+import java.security.NoSuchAlgorithmException;
+
 @EnableRetry
 @Configuration
 @Slf4j
@@ -45,13 +48,14 @@ public class RabbitmqConfig {
     private String updateVirtualHost;
 
     @Bean(name = "defaultConnectionFactory")
-    public ConnectionFactory defaultConnectionFactory() {
+    public ConnectionFactory defaultConnectionFactory() throws NoSuchAlgorithmException, KeyManagementException {
         CachingConnectionFactory connectionFactory = new CachingConnectionFactory();
         connectionFactory.setHost(host);
         connectionFactory.setPort(port);
         connectionFactory.setUsername(username);
         connectionFactory.setPassword(password);
         connectionFactory.setVirtualHost(defaultVirtualHost);
+        connectionFactory.getRabbitConnectionFactory().useSslProtocol();
         return connectionFactory;
     }
 
@@ -67,7 +71,7 @@ public class RabbitmqConfig {
 //    }
 
     @Bean(name = "defaultRabbitTemplate")
-    public RabbitTemplate defaultRabbitTemplate(MessageConverter messageConverter) {
+    public RabbitTemplate defaultRabbitTemplate(MessageConverter messageConverter) throws NoSuchAlgorithmException, KeyManagementException {
         RabbitTemplate rabbitTemplate = new RabbitTemplate(defaultConnectionFactory());
         rabbitTemplate.setMessageConverter(messageConverter);
         return rabbitTemplate;
@@ -81,7 +85,7 @@ public class RabbitmqConfig {
 //    }
 
     @Bean(name = "defaultRabbitListenerContainerFactory")
-    public SimpleRabbitListenerContainerFactory defaultRabbitListenerContainerFactory(SimpleRabbitListenerContainerFactoryConfigurer configurer) {
+    public SimpleRabbitListenerContainerFactory defaultRabbitListenerContainerFactory(SimpleRabbitListenerContainerFactoryConfigurer configurer) throws NoSuchAlgorithmException, KeyManagementException {
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
         configurer.configure(factory, defaultConnectionFactory());
         factory.setMessageConverter(messageConverter());
