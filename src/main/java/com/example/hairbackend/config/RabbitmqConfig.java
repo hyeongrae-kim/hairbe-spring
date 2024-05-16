@@ -43,7 +43,8 @@ public class RabbitmqConfig {
     @Value("${spring.rabbitmq.vhost.update}")
     private String updateVirtualHost;
 
-    @Bean(name = "defaultConnectionFactory")
+    @Bean()
+    @Qualifier("defaultConnectionFactory")
     public ConnectionFactory defaultConnectionFactory() {
         try{
             CachingConnectionFactory connectionFactory = new CachingConnectionFactory();
@@ -59,7 +60,8 @@ public class RabbitmqConfig {
         }
     }
 
-    @Bean(name = "updateConnectionFactory")
+    @Bean()
+    @Qualifier("updateConnectionFactory")
     public ConnectionFactory updateConnectionFactory() {
         try{
             CachingConnectionFactory connectionFactory = new CachingConnectionFactory();
@@ -75,21 +77,24 @@ public class RabbitmqConfig {
         }
     }
 
-    @Bean(name = "defaultRabbitTemplate")
+    @Bean()
+    @Qualifier("defaultRabbitTemplate")
     public RabbitTemplate defaultRabbitTemplate(@Qualifier("defaultConnectionFactory") ConnectionFactory defaultConnectionFactory, MessageConverter messageConverter) {
         RabbitTemplate rabbitTemplate = new RabbitTemplate(defaultConnectionFactory);
         rabbitTemplate.setMessageConverter(messageConverter);
         return rabbitTemplate;
     }
 
-    @Bean(name = "updateRabbitTemplate")
+    @Bean()
+    @Qualifier("updateRabbitTemplate")
     public RabbitTemplate updateRabbitTemplate(@Qualifier("updateConnectionFactory") ConnectionFactory updateConnectionFactory, MessageConverter messageConverter) {
         RabbitTemplate rabbitTemplate = new RabbitTemplate(updateConnectionFactory);
         rabbitTemplate.setMessageConverter(messageConverter);
         return rabbitTemplate;
     }
 
-    @Bean(name = "defaultRabbitListenerContainerFactory")
+    @Bean()
+    @Qualifier("defaultRabbitListenerContainerFactory")
     public SimpleRabbitListenerContainerFactory defaultRabbitListenerContainerFactory(@Qualifier("defaultConnectionFactory") ConnectionFactory defaultConnectionFactory, SimpleRabbitListenerContainerFactoryConfigurer configurer) {
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
         configurer.configure(factory, defaultConnectionFactory);
@@ -97,7 +102,8 @@ public class RabbitmqConfig {
         return factory;
     }
 
-    @Bean(name = "updateRabbitListenerContainerFactory")
+    @Bean()
+    @Qualifier("updateRabbitListenerContainerFactory")
     public SimpleRabbitListenerContainerFactory updateRabbitListenerContainerFactory(@Qualifier("updateConnectionFactory") ConnectionFactory updateConnectionFactory, SimpleRabbitListenerContainerFactoryConfigurer configurer) {
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
         configurer.configure(factory, updateConnectionFactory);
