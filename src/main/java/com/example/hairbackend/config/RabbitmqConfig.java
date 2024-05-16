@@ -132,21 +132,14 @@ public class RabbitmqConfig {
         return new Queue(RabbitMqName.QUEUE_EDITOR_RESPONSE, true);
     }
 
-    @Bean(name = "updateEditorExchange")
-    public DirectExchange updateEditorExchange() {
-        return new DirectExchange("");
+    @Bean
+    public Binding bindingUpdateRequestQueueToExchange(@Qualifier("updateEditorRequestQueue") Queue queue) {
+        return BindingBuilder.bind(queue).to(new DirectExchange("")).with(RabbitMqName.QUEUE_EDITOR_REQUEST);
     }
 
     @Bean
-    public Binding bindingUpdateRequestQueueToExchange(@Qualifier("updateEditorRequestQueue") Queue queue,
-                                                       @Qualifier("updateEditorExchange") DirectExchange exchange) {
-        return BindingBuilder.bind(queue).to(exchange).with(RabbitMqName.QUEUE_EDITOR_REQUEST);
-    }
-
-    @Bean
-    public Binding bindingUpdateResponseQueueToExchange(@Qualifier("updateEditorResponseQueue") Queue queue,
-                                                        @Qualifier("updateEditorExchange") DirectExchange exchange) {
-        return BindingBuilder.bind(queue).to(exchange).with(RabbitMqName.QUEUE_EDITOR_RESPONSE);
+    public Binding bindingUpdateResponseQueueToExchange(@Qualifier("updateEditorResponseQueue") Queue queue) {
+        return BindingBuilder.bind(queue).to(new DirectExchange("")).with(RabbitMqName.QUEUE_EDITOR_RESPONSE);
     }
 
     @Bean
