@@ -81,6 +81,7 @@ public class RabbitmqConfig {
     public SimpleRabbitListenerContainerFactory defaultRabbitListenerContainerFactory(SimpleRabbitListenerContainerFactoryConfigurer configurer) {
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
         factory.setMessageConverter(messageConverter());
+        factory.setAcknowledgeMode(AcknowledgeMode.AUTO);
         configurer.configure(factory, defaultConnectionFactory());
         return factory;
     }
