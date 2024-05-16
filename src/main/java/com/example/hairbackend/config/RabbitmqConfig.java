@@ -108,13 +108,13 @@ public class RabbitmqConfig {
     @Bean
     public Binding bindingDefaultRequestQueueToExchange(@Qualifier("defaultEditorRequestQueue") Queue queue,
                                                         @Qualifier("defaultEditorExchange") DirectExchange exchange) {
-        return BindingBuilder.bind(queue).to(exchange).with("request.*");
+        return BindingBuilder.bind(queue).to(exchange).with(RabbitMqName.QUEUE_EDITOR_REQUEST);
     }
 
     @Bean
     public Binding bindingDefaultResponseQueueToExchange(@Qualifier("defaultEditorResponseQueue") Queue queue,
                                                          @Qualifier("defaultEditorExchange") DirectExchange exchange) {
-        return BindingBuilder.bind(queue).to(exchange).with("response.*");
+        return BindingBuilder.bind(queue).to(exchange).with(RabbitMqName.QUEUE_EDITOR_RESPONSE);
     }
 
     // Update vhost configuration
@@ -136,13 +136,13 @@ public class RabbitmqConfig {
     @Bean
     public Binding bindingUpdateRequestQueueToExchange(@Qualifier("updateEditorRequestQueue") Queue queue,
                                                        @Qualifier("updateEditorExchange") DirectExchange exchange) {
-        return BindingBuilder.bind(queue).to(exchange).with("request.*");
+        return BindingBuilder.bind(queue).to(exchange).with(RabbitMqName.QUEUE_EDITOR_RESPONSE);
     }
 
     @Bean
     public Binding bindingUpdateResponseQueueToExchange(@Qualifier("updateEditorResponseQueue") Queue queue,
                                                         @Qualifier("updateEditorExchange") DirectExchange exchange) {
-        return BindingBuilder.bind(queue).to(exchange).with("response.*");
+        return BindingBuilder.bind(queue).to(exchange).with(RabbitMqName.QUEUE_EDITOR_RESPONSE);
     }
 
 //    @Bean
