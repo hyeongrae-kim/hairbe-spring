@@ -65,13 +65,17 @@ public class RabbitmqConfig {
 
     @Primary
     @Bean(name = "defaultRabbitTemplate")
-    public RabbitTemplate defaultRabbitTemplate(@Qualifier("defaultConnectionFactory") ConnectionFactory defaultConnectionFactory) {
-        return new RabbitTemplate(defaultConnectionFactory);
+    public RabbitTemplate defaultRabbitTemplate(@Qualifier("defaultConnectionFactory") ConnectionFactory defaultConnectionFactory, MessageConverter messageConverter) {
+        RabbitTemplate rabbitTemplate = new RabbitTemplate(defaultConnectionFactory);
+        rabbitTemplate.setMessageConverter(messageConverter);
+        return rabbitTemplate;
     }
 
     @Bean(name = "updateRabbitTemplate")
-    public RabbitTemplate updateRabbitTemplate(@Qualifier("updateConnectionFactory") ConnectionFactory updateConnectionFactory) {
-        return new RabbitTemplate(updateConnectionFactory);
+    public RabbitTemplate updateRabbitTemplate(@Qualifier("updateConnectionFactory") ConnectionFactory updateConnectionFactory, MessageConverter messageConverter) {
+        RabbitTemplate rabbitTemplate = new RabbitTemplate(updateConnectionFactory);
+        rabbitTemplate.setMessageConverter(messageConverter);
+        return rabbitTemplate;
     }
 
     @Primary
@@ -101,20 +105,20 @@ public class RabbitmqConfig {
     }
 
     @Bean(name = "defaultEditorExchange")
-    public DirectExchange defaultEditorExchange() {
-        return new DirectExchange("");
+    public TopicExchange defaultEditorExchange() {
+        return new TopicExchange(RabbitMqName.EXCHANGE_EDITOR);
     }
 
     @Bean
     public Binding bindingDefaultRequestQueueToExchange(@Qualifier("defaultEditorRequestQueue") Queue queue,
-                                                        @Qualifier("defaultEditorExchange") DirectExchange exchange) {
-        return BindingBuilder.bind(queue).to(exchange).with(RabbitMqName.QUEUE_EDITOR_REQUEST);
+                                                        @Qualifier("defaultEditorExchange") TopicExchange exchange) {
+        return BindingBuilder.bind(queue).to(exchange).with("request.*");
     }
 
     @Bean
     public Binding bindingDefaultResponseQueueToExchange(@Qualifier("defaultEditorResponseQueue") Queue queue,
-                                                         @Qualifier("defaultEditorExchange") DirectExchange exchange) {
-        return BindingBuilder.bind(queue).to(exchange).with(RabbitMqName.QUEUE_EDITOR_RESPONSE);
+                                                         @Qualifier("defaultEditorExchange") TopicExchange exchange) {
+        return BindingBuilder.bind(queue).to(exchange).with("response.*");
     }
 
     // Update vhost configuration
