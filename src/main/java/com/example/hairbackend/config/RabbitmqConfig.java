@@ -77,7 +77,6 @@ public class RabbitmqConfig {
 //        return rabbitTemplate;
 //    }
 
-    @Primary
     @Bean(name = "defaultRabbitListenerContainerFactory")
     public SimpleRabbitListenerContainerFactory defaultRabbitListenerContainerFactory(SimpleRabbitListenerContainerFactoryConfigurer configurer) {
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
