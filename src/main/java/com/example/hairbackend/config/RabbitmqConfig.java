@@ -141,19 +141,19 @@ public class RabbitmqConfig {
 //        return BindingBuilder.bind(queue).to(new DirectExchange("")).with(RabbitMqName.QUEUE_EDITOR_RESPONSE);
 //    }
 //
-//    @Bean
-//    public MessageConverter messageConverter() {
-//        ObjectMapper objectMapper = new ObjectMapper();
-//        objectMapper.registerModule(new JavaTimeModule());
-//        return new Jackson2JsonMessageConverter(objectMapper);
-//    }
-//
-//    @Bean
-//    public RabbitListenerErrorHandler errorHandler() {
-//        return (amqpMessage, message, exception) -> {
-//            log.error("Error handling message: " + message + " with error: " + exception.getMessage());
-//            return null;
-//        };
-//    }
+    @Bean
+    public MessageConverter messageConverter() {
+        ObjectMapper objectMapper = new ObjectMapper();
+        objectMapper.registerModule(new JavaTimeModule());
+        return new Jackson2JsonMessageConverter(objectMapper);
+    }
+
+    @Bean
+    public RabbitListenerErrorHandler errorHandler() {
+        return (amqpMessage, message, exception) -> {
+            log.error("Error handling message: " + message + " with error: " + exception.getMessage());
+            return null;
+        };
+    }
 
 }
