@@ -1,5 +1,6 @@
 package com.example.hairbackend.config;
 
+import com.amazonaws.retry.v2.SimpleRetryPolicy;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import lombok.extern.slf4j.Slf4j;
@@ -18,6 +19,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
 import org.springframework.retry.annotation.EnableRetry;
+import org.springframework.retry.backoff.FixedBackOffPolicy;
+import org.springframework.retry.support.RetryTemplate;
 
 @EnableRetry
 @Configuration
@@ -80,9 +83,8 @@ public class RabbitmqConfig {
     @Bean(name = "defaultRabbitListenerContainerFactory")
     public SimpleRabbitListenerContainerFactory defaultRabbitListenerContainerFactory(SimpleRabbitListenerContainerFactoryConfigurer configurer) {
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
-        factory.setMessageConverter(messageConverter());
-        factory.setAcknowledgeMode(AcknowledgeMode.AUTO);
         configurer.configure(factory, defaultConnectionFactory());
+        factory.setMessageConverter(messageConverter());
         return factory;
     }
 
