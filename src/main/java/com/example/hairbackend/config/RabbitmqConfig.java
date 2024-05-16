@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.amqp.SimpleRabbitListenerContainerFactoryConfigurer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 import org.springframework.retry.annotation.EnableRetry;
 
 import java.security.KeyManagementException;
@@ -44,6 +45,7 @@ public class RabbitmqConfig {
     private String updateVirtualHost;
 
     @Bean()
+    @Primary
     @Qualifier("defaultConnectionFactory")
     public ConnectionFactory defaultConnectionFactory() {
         try{
