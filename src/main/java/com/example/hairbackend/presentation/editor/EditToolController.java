@@ -117,18 +117,18 @@ public class EditToolController {
         return ApiResponse.success(editToolWebuiService.getpresignedOriginImgUploadUrl(imgName, gender));
     }
 
-//    @Operation(summary = "[V3] 가상 헤어 남자 스타일 합성 API ", description = "가상헤어 남자 스타일 합성 요청 key = editor_man_msg")
-//    @PostMapping(value = "/api/v3/HairEditTool/man")
-//    public ApiResponse<Long> editHairMan() {
-//        return ApiResponse.success(editorRabbitMqProducer.getUpdateMqQueueSize());
-//    }
-//
-//    @Operation(summary = "[V3] 가상 헤어 여자 스타일 합성 API ", description = "가상헤어 여자 스타일 합성 요청 key = editor_woman_msg")
-//    @PostMapping(value = "/api/v3/HairEditTool/woman")
-//    public ApiResponse<Long> editHairWoman(@Valid @RequestBody EditorImageGenerationRequest request) {
-//        editToolWebuiService.editWomanHairSend(request.getImgName(), request.getUserName(), request.getToken(), request.getThumbnailNameList(), request.getFreeGeneration(), request.getImageWidth(), request.getImageHeight());
-//        return ApiResponse.success(editorRabbitMqProducer.getUpdateMqQueueSize());
-//    }
+    @Operation(summary = "[V3] 가상 헤어 남자 스타일 합성 API ", description = "가상헤어 남자 스타일 합성 요청 key = editor_man_msg")
+    @PostMapping(value = "/api/v3/HairEditTool/man")
+    public ApiResponse<Long> editHairMan() {
+        return ApiResponse.success(editorRabbitMqProducer.getUpdateMqQueueSize());
+    }
+
+    @Operation(summary = "[V3] 가상 헤어 여자 스타일 합성 API ", description = "가상헤어 여자 스타일 합성 요청 key = editor_woman_msg")
+    @PostMapping(value = "/api/v3/HairEditTool/woman")
+    public ApiResponse<Long> editHairWoman(@Valid @RequestBody EditorImageGenerationRequest request) {
+        editToolWebuiService.editWomanHairSend(request.getImgName(), request.getUserName(), request.getToken(), request.getThumbnailNameList(), request.getFreeGeneration(), request.getImageWidth(), request.getImageHeight());
+        return ApiResponse.success(editorRabbitMqProducer.getUpdateMqQueueSize());
+    }
 
     @Operation(summary = "[V3] 가상 헤어 스타일 합성 결과 받기", description = "S3에 이미지가 저장되어있지 않거나, EditorRequest의 완료값이 false이면 Exception")
     @GetMapping(value = "/api/v3/HairEditTool/getResultImages")
