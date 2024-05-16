@@ -13,7 +13,6 @@ import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
 import org.springframework.amqp.support.converter.MessageConverter;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
@@ -41,7 +40,6 @@ public class RabbitmqConfig {
     @Value("${spring.rabbitmq.vhost.update}")
     private String updateVirtualHost;
 
-    @Primary
     @Bean(name = "defaultConnectionFactory")
     public ConnectionFactory defaultConnectionFactory() {
         CachingConnectionFactory connectionFactory = new CachingConnectionFactory();
@@ -53,16 +51,16 @@ public class RabbitmqConfig {
         return connectionFactory;
     }
 
-    @Bean(name = "updateConnectionFactory")
-    public ConnectionFactory updateConnectionFactory() {
-        CachingConnectionFactory connectionFactory = new CachingConnectionFactory();
-        connectionFactory.setHost(host);
-        connectionFactory.setPort(port);
-        connectionFactory.setUsername(username);
-        connectionFactory.setPassword(password);
-        connectionFactory.setVirtualHost(updateVirtualHost);
-        return connectionFactory;
-    }
+//    @Bean(name = "updateConnectionFactory")
+//    public ConnectionFactory updateConnectionFactory() {
+//        CachingConnectionFactory connectionFactory = new CachingConnectionFactory();
+//        connectionFactory.setHost(host);
+//        connectionFactory.setPort(port);
+//        connectionFactory.setUsername(username);
+//        connectionFactory.setPassword(password);
+//        connectionFactory.setVirtualHost(updateVirtualHost);
+//        return connectionFactory;
+//    }
 
     @Primary
     @Bean(name = "defaultRabbitTemplate")
@@ -72,12 +70,12 @@ public class RabbitmqConfig {
         return rabbitTemplate;
     }
 
-    @Bean(name = "updateRabbitTemplate")
-    public RabbitTemplate updateRabbitTemplate(@Qualifier("updateConnectionFactory") ConnectionFactory updateConnectionFactory, MessageConverter messageConverter) {
-        RabbitTemplate rabbitTemplate = new RabbitTemplate(updateConnectionFactory);
-        rabbitTemplate.setMessageConverter(messageConverter);
-        return rabbitTemplate;
-    }
+//    @Bean(name = "updateRabbitTemplate")
+//    public RabbitTemplate updateRabbitTemplate(@Qualifier("updateConnectionFactory") ConnectionFactory updateConnectionFactory, MessageConverter messageConverter) {
+//        RabbitTemplate rabbitTemplate = new RabbitTemplate(updateConnectionFactory);
+//        rabbitTemplate.setMessageConverter(messageConverter);
+//        return rabbitTemplate;
+//    }
 
     @Primary
     @Bean(name = "defaultRabbitListenerContainerFactory")
@@ -87,13 +85,12 @@ public class RabbitmqConfig {
         return factory;
     }
 
-    @Bean(name = "updateRabbitListenerContainerFactory")
-    @ConditionalOnMissingBean(name = "updateRabbitListenerContainerFactory")
-    public SimpleRabbitListenerContainerFactory updateRabbitListenerContainerFactory(@Qualifier("updateConnectionFactory") ConnectionFactory updateConnectionFactory) {
-        SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
-        factory.setConnectionFactory(updateConnectionFactory);
-        return factory;
-    }
+//    @Bean(name = "updateRabbitListenerContainerFactory")
+//    public SimpleRabbitListenerContainerFactory updateRabbitListenerContainerFactory(@Qualifier("updateConnectionFactory") ConnectionFactory updateConnectionFactory) {
+//        SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
+//        factory.setConnectionFactory(updateConnectionFactory);
+//        return factory;
+//    }
 
     // Default vhost configuration
     @Bean(name = "defaultEditorRequestQueue")
@@ -124,39 +121,39 @@ public class RabbitmqConfig {
     }
 
     // Update vhost configuration
-    @Bean(name = "updateEditorRequestQueue")
-    public Queue updateEditorRequestQueue() {
-        return new Queue(RabbitMqName.QUEUE_EDITOR_REQUEST, true);
-    }
-
-    @Bean(name = "updateEditorResponseQueue")
-    public Queue updateEditorResponseQueue() {
-        return new Queue(RabbitMqName.QUEUE_EDITOR_RESPONSE, true);
-    }
-
-    @Bean
-    public Binding bindingUpdateRequestQueueToExchange(@Qualifier("updateEditorRequestQueue") Queue queue) {
-        return BindingBuilder.bind(queue).to(new DirectExchange("")).with(RabbitMqName.QUEUE_EDITOR_REQUEST);
-    }
-
-    @Bean
-    public Binding bindingUpdateResponseQueueToExchange(@Qualifier("updateEditorResponseQueue") Queue queue) {
-        return BindingBuilder.bind(queue).to(new DirectExchange("")).with(RabbitMqName.QUEUE_EDITOR_RESPONSE);
-    }
-
-    @Bean
-    public MessageConverter messageConverter() {
-        ObjectMapper objectMapper = new ObjectMapper();
-        objectMapper.registerModule(new JavaTimeModule());
-        return new Jackson2JsonMessageConverter(objectMapper);
-    }
-
-    @Bean
-    public RabbitListenerErrorHandler errorHandler() {
-        return (amqpMessage, message, exception) -> {
-            log.error("Error handling message: " + message + " with error: " + exception.getMessage());
-            return null;
-        };
-    }
+//    @Bean(name = "updateEditorRequestQueue")
+//    public Queue updateEditorRequestQueue() {
+//        return new Queue(RabbitMqName.QUEUE_EDITOR_REQUEST, true);
+//    }
+//
+//    @Bean(name = "updateEditorResponseQueue")
+//    public Queue updateEditorResponseQueue() {
+//        return new Queue(RabbitMqName.QUEUE_EDITOR_RESPONSE, true);
+//    }
+//
+//    @Bean
+//    public Binding bindingUpdateRequestQueueToExchange(@Qualifier("updateEditorRequestQueue") Queue queue) {
+//        return BindingBuilder.bind(queue).to(new DirectExchange("")).with(RabbitMqName.QUEUE_EDITOR_REQUEST);
+//    }
+//
+//    @Bean
+//    public Binding bindingUpdateResponseQueueToExchange(@Qualifier("updateEditorResponseQueue") Queue queue) {
+//        return BindingBuilder.bind(queue).to(new DirectExchange("")).with(RabbitMqName.QUEUE_EDITOR_RESPONSE);
+//    }
+//
+//    @Bean
+//    public MessageConverter messageConverter() {
+//        ObjectMapper objectMapper = new ObjectMapper();
+//        objectMapper.registerModule(new JavaTimeModule());
+//        return new Jackson2JsonMessageConverter(objectMapper);
+//    }
+//
+//    @Bean
+//    public RabbitListenerErrorHandler errorHandler() {
+//        return (amqpMessage, message, exception) -> {
+//            log.error("Error handling message: " + message + " with error: " + exception.getMessage());
+//            return null;
+//        };
+//    }
 
 }
