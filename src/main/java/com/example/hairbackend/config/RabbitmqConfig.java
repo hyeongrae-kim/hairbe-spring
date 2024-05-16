@@ -91,17 +91,17 @@ public class RabbitmqConfig {
     }
 
     @Bean("defaultRabbitListenerContainerFactory")
-    public SimpleRabbitListenerContainerFactory defaultRabbitListenerContainerFactory(SimpleRabbitListenerContainerFactoryConfigurer configurer) {
+    public SimpleRabbitListenerContainerFactory defaultRabbitListenerContainerFactory(@Qualifier("defaultConnectionFactory") ConnectionFactory defaultConnectionFactory, SimpleRabbitListenerContainerFactoryConfigurer configurer) {
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
-        configurer.configure(factory, defaultConnectionFactory());
+        configurer.configure(factory, defaultConnectionFactory);
         factory.setMessageConverter(messageConverter());
         return factory;
     }
 
     @Bean("updateRabbitListenerContainerFactory")
-    public SimpleRabbitListenerContainerFactory updateRabbitListenerContainerFactory(SimpleRabbitListenerContainerFactoryConfigurer configurer) {
+    public SimpleRabbitListenerContainerFactory updateRabbitListenerContainerFactory(@Qualifier("updateConnectionFactory") ConnectionFactory updateConnectionFactory ,SimpleRabbitListenerContainerFactoryConfigurer configurer) {
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
-        configurer.configure(factory, updateConnectionFactory());
+        configurer.configure(factory, updateConnectionFactory);
         factory.setMessageConverter(messageConverter());
         return factory;
     }
