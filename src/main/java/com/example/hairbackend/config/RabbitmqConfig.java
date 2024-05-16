@@ -136,7 +136,7 @@ public class RabbitmqConfig {
     @Bean
     public Binding bindingUpdateRequestQueueToExchange(@Qualifier("updateEditorRequestQueue") Queue queue,
                                                        @Qualifier("updateEditorExchange") DirectExchange exchange) {
-        return BindingBuilder.bind(queue).to(exchange).with(RabbitMqName.QUEUE_EDITOR_RESPONSE);
+        return BindingBuilder.bind(queue).to(exchange).with(RabbitMqName.QUEUE_EDITOR_REQUEST);
     }
 
     @Bean
@@ -144,38 +144,6 @@ public class RabbitmqConfig {
                                                         @Qualifier("updateEditorExchange") DirectExchange exchange) {
         return BindingBuilder.bind(queue).to(exchange).with(RabbitMqName.QUEUE_EDITOR_RESPONSE);
     }
-
-//    @Bean
-//    public Queue editReqQueue() {
-//        return new Queue(RabbitMqName.QUEUE_EDITOR_REQUEST, true);
-//    }
-//
-//    @Bean
-//    public Queue editResQueue() {
-//        return new Queue(RabbitMqName.QUEUE_EDITOR_RESPONSE, true);
-//    }
-
-//    @Bean
-//    public TopicExchange editExchange() {
-//        return new TopicExchange(RabbitMqName.EXCHANGE_EDITOR);
-//    }
-
-//    @Bean
-//    public Binding bindingRequestQueueToExchange(TopicExchange exchange) {
-//        return BindingBuilder.bind(editReqQueue()).to(exchange).with("request.*");
-//    }
-//
-//    @Bean
-//    public Binding bindingResponseQueueToExchange(TopicExchange topicExchange) {
-//        return BindingBuilder.bind(editResQueue()).to(topicExchange).with("response.*");
-//    }
-
-//    @Bean
-//    public RabbitTemplate rabbitTemplate(ConnectionFactory connectionFactory, MessageConverter messageConverter) {
-//        RabbitTemplate rabbitTemplate = new RabbitTemplate(connectionFactory);
-//        rabbitTemplate.setMessageConverter(messageConverter);
-//        return rabbitTemplate;
-//    }
 
     @Bean
     public MessageConverter messageConverter() {
