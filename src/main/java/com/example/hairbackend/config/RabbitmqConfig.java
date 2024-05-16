@@ -81,7 +81,6 @@ public class RabbitmqConfig {
     public SimpleRabbitListenerContainerFactory defaultRabbitListenerContainerFactory(SimpleRabbitListenerContainerFactoryConfigurer configurer) {
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
         configurer.configure(factory, defaultConnectionFactory());
-//        factory.setConnectionFactory(defaultConnectionFactory());
         return factory;
     }
 
@@ -93,30 +92,31 @@ public class RabbitmqConfig {
 //    }
 
     // Default vhost configuration
-    @Bean(name = "defaultEditorRequestQueue")
-    public Queue defaultEditorRequestQueue() {
+    @Bean
+    public Queue editReqQueue() {
         return new Queue(RabbitMqName.QUEUE_EDITOR_REQUEST, true);
     }
 
-    @Bean(name = "defaultEditorResponseQueue")
-    public Queue defaultEditorResponseQueue() {
+    @Bean
+    public Queue editResQueue() {
         return new Queue(RabbitMqName.QUEUE_EDITOR_RESPONSE, true);
     }
 
-    @Bean(name = "defaultEditorExchange")
-    public TopicExchange defaultEditorExchange() {
+    @Bean
+    public TopicExchange editExchange() {
         return new TopicExchange(RabbitMqName.EXCHANGE_EDITOR);
     }
 
     @Bean
-    public Binding bindingDefaultRequestQueueToExchange() {
-        return BindingBuilder.bind(defaultEditorRequestQueue()).to(defaultEditorExchange()).with("request.*");
+    public Binding bindingRequestQueueToExchange(TopicExchange exchange) {
+        return BindingBuilder.bind(editReqQueue()).to(exchange).with("request.*");
     }
 
     @Bean
-    public Binding bindingDefaultResponseQueueToExchange() {
-        return BindingBuilder.bind(defaultEditorResponseQueue()).to(defaultEditorExchange()).with("response.*");
+    public Binding bindingResponseQueueToExchange(TopicExchange topicExchange) {
+        return BindingBuilder.bind(editResQueue()).to(topicExchange).with("response.*");
     }
+
 
     // Update vhost configuration
 //    @Bean(name = "updateEditorRequestQueue")
