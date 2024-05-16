@@ -1,6 +1,5 @@
 package com.example.hairbackend.config;
 
-import com.amazonaws.retry.v2.SimpleRetryPolicy;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import lombok.extern.slf4j.Slf4j;
@@ -17,10 +16,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.amqp.SimpleRabbitListenerContainerFactoryConfigurer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Primary;
 import org.springframework.retry.annotation.EnableRetry;
-import org.springframework.retry.backoff.FixedBackOffPolicy;
-import org.springframework.retry.support.RetryTemplate;
 
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
@@ -48,15 +44,19 @@ public class RabbitmqConfig {
     private String updateVirtualHost;
 
     @Bean(name = "defaultConnectionFactory")
-    public ConnectionFactory defaultConnectionFactory() throws NoSuchAlgorithmException, KeyManagementException {
-        CachingConnectionFactory connectionFactory = new CachingConnectionFactory();
-        connectionFactory.setHost(host);
-        connectionFactory.setPort(port);
-        connectionFactory.setUsername(username);
-        connectionFactory.setPassword(password);
-        connectionFactory.setVirtualHost(defaultVirtualHost);
-        connectionFactory.getRabbitConnectionFactory().useSslProtocol();
-        return connectionFactory;
+    public ConnectionFactory defaultConnectionFactory() {
+        try{
+            CachingConnectionFactory connectionFactory = new CachingConnectionFactory();
+            connectionFactory.setHost(host);
+            connectionFactory.setPort(port);
+            connectionFactory.setUsername(username);
+            connectionFactory.setPassword(password);
+            connectionFactory.setVirtualHost(defaultVirtualHost);
+            connectionFactory.getRabbitConnectionFactory().useSslProtocol("TLSv1.2");
+            return connectionFactory;
+        } catch(NoSuchAlgorithmException | KeyManagementException e){
+            throw new RuntimeException("Connection Factory 초기화에 실패하였습니다.: " + e.getMessage());
+        }
     }
 
 //    @Bean(name = "updateConnectionFactory")
@@ -71,7 +71,7 @@ public class RabbitmqConfig {
 //    }
 
     @Bean(name = "defaultRabbitTemplate")
-    public RabbitTemplate defaultRabbitTemplate(MessageConverter messageConverter) throws NoSuchAlgorithmException, KeyManagementException {
+    public RabbitTemplate defaultRabbitTemplate(MessageConverter messageConverter) {
         RabbitTemplate rabbitTemplate = new RabbitTemplate(defaultConnectionFactory());
         rabbitTemplate.setMessageConverter(messageConverter);
         return rabbitTemplate;
@@ -85,7 +85,7 @@ public class RabbitmqConfig {
 //    }
 
     @Bean(name = "defaultRabbitListenerContainerFactory")
-    public SimpleRabbitListenerContainerFactory defaultRabbitListenerContainerFactory(SimpleRabbitListenerContainerFactoryConfigurer configurer) throws NoSuchAlgorithmException, KeyManagementException {
+    public SimpleRabbitListenerContainerFactory defaultRabbitListenerContainerFactory(SimpleRabbitListenerContainerFactoryConfigurer configurer) {
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
         configurer.configure(factory, defaultConnectionFactory());
         factory.setMessageConverter(messageConverter());
