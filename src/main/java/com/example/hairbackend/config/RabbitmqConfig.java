@@ -80,6 +80,7 @@ public class RabbitmqConfig {
     @Bean(name = "defaultRabbitListenerContainerFactory")
     public SimpleRabbitListenerContainerFactory defaultRabbitListenerContainerFactory(SimpleRabbitListenerContainerFactoryConfigurer configurer) {
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
+        factory.setMessageConverter(messageConverter());
         configurer.configure(factory, defaultConnectionFactory());
         return factory;
     }
