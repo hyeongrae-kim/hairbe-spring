@@ -13,6 +13,7 @@ import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
 import org.springframework.amqp.support.converter.MessageConverter;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.amqp.SimpleRabbitListenerContainerFactoryConfigurer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
@@ -78,9 +79,10 @@ public class RabbitmqConfig {
 
     @Primary
     @Bean(name = "defaultRabbitListenerContainerFactory")
-    public SimpleRabbitListenerContainerFactory defaultRabbitListenerContainerFactory() {
+    public SimpleRabbitListenerContainerFactory defaultRabbitListenerContainerFactory(SimpleRabbitListenerContainerFactoryConfigurer configurer) {
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
-        factory.setConnectionFactory(defaultConnectionFactory());
+        configurer.configure(factory, defaultConnectionFactory());
+//        factory.setConnectionFactory(defaultConnectionFactory());
         return factory;
     }
 
