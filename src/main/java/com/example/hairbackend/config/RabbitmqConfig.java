@@ -44,9 +44,7 @@ public class RabbitmqConfig {
     @Value("${spring.rabbitmq.vhost.update}")
     private String updateVirtualHost;
 
-    @Bean()
-    @Primary
-    @Qualifier("defaultConnectionFactory")
+    @Bean("defaultConnectionFactory")
     public ConnectionFactory defaultConnectionFactory() {
         try{
             CachingConnectionFactory connectionFactory = new CachingConnectionFactory();
@@ -62,8 +60,7 @@ public class RabbitmqConfig {
         }
     }
 
-    @Bean()
-    @Qualifier("updateConnectionFactory")
+    @Bean("updateConnectionFactory")
     public ConnectionFactory updateConnectionFactory() {
         try{
             CachingConnectionFactory connectionFactory = new CachingConnectionFactory();
@@ -79,36 +76,32 @@ public class RabbitmqConfig {
         }
     }
 
-    @Bean()
-    @Qualifier("defaultRabbitTemplate")
-    public RabbitTemplate defaultRabbitTemplate(@Qualifier("defaultConnectionFactory") ConnectionFactory defaultConnectionFactory, MessageConverter messageConverter) {
-        RabbitTemplate rabbitTemplate = new RabbitTemplate(defaultConnectionFactory);
+    @Bean("defaultRabbitTemplate")
+    public RabbitTemplate defaultRabbitTemplate(MessageConverter messageConverter) {
+        RabbitTemplate rabbitTemplate = new RabbitTemplate(defaultConnectionFactory());
         rabbitTemplate.setMessageConverter(messageConverter);
         return rabbitTemplate;
     }
 
-    @Bean()
-    @Qualifier("updateRabbitTemplate")
-    public RabbitTemplate updateRabbitTemplate(@Qualifier("updateConnectionFactory") ConnectionFactory updateConnectionFactory, MessageConverter messageConverter) {
-        RabbitTemplate rabbitTemplate = new RabbitTemplate(updateConnectionFactory);
+    @Bean("updateRabbitTemplate")
+    public RabbitTemplate updateRabbitTemplate(MessageConverter messageConverter) {
+        RabbitTemplate rabbitTemplate = new RabbitTemplate(updateConnectionFactory());
         rabbitTemplate.setMessageConverter(messageConverter);
         return rabbitTemplate;
     }
 
-    @Bean()
-    @Qualifier("defaultRabbitListenerContainerFactory")
-    public SimpleRabbitListenerContainerFactory defaultRabbitListenerContainerFactory(@Qualifier("defaultConnectionFactory") ConnectionFactory defaultConnectionFactory, SimpleRabbitListenerContainerFactoryConfigurer configurer) {
+    @Bean("defaultRabbitListenerContainerFactory")
+    public SimpleRabbitListenerContainerFactory defaultRabbitListenerContainerFactory(SimpleRabbitListenerContainerFactoryConfigurer configurer) {
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
-        configurer.configure(factory, defaultConnectionFactory);
+        configurer.configure(factory, defaultConnectionFactory());
         factory.setMessageConverter(messageConverter());
         return factory;
     }
 
-    @Bean()
-    @Qualifier("updateRabbitListenerContainerFactory")
-    public SimpleRabbitListenerContainerFactory updateRabbitListenerContainerFactory(@Qualifier("updateConnectionFactory") ConnectionFactory updateConnectionFactory, SimpleRabbitListenerContainerFactoryConfigurer configurer) {
+    @Bean("updateRabbitListenerContainerFactory")
+    public SimpleRabbitListenerContainerFactory updateRabbitListenerContainerFactory(SimpleRabbitListenerContainerFactoryConfigurer configurer) {
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
-        configurer.configure(factory, updateConnectionFactory);
+        configurer.configure(factory, updateConnectionFactory());
         factory.setMessageConverter(messageConverter());
         return factory;
     }
