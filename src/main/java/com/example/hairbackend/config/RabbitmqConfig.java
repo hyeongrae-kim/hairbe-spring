@@ -44,7 +44,6 @@ public class RabbitmqConfig {
     @Value("${spring.rabbitmq.vhost.update}")
     private String updateVirtualHost;
 
-    @Primary
     @Bean(name = "defaultConnectionFactory")
     @Qualifier("defaultConnectionFactory")
     public ConnectionFactory defaultConnectionFactory() {
@@ -79,7 +78,6 @@ public class RabbitmqConfig {
         }
     }
 
-    @Primary
     @Bean(name = "defaultRabbitTemplate")
     public RabbitTemplate defaultRabbitTemplate(MessageConverter messageConverter) {
         RabbitTemplate rabbitTemplate = new RabbitTemplate(defaultConnectionFactory());
@@ -94,9 +92,8 @@ public class RabbitmqConfig {
         return rabbitTemplate;
     }
 
-    @Primary
-    @Bean(name = "defaultRabbitListenerContainerFactory")
-    public SimpleRabbitListenerContainerFactory defaultRabbitListenerContainerFactory(@Qualifier("defaultConnectionFactory") ConnectionFactory defaultConnectionFactory, SimpleRabbitListenerContainerFactoryConfigurer configurer) {
+    @Bean(name = "rabbitListenerContainerFactory")
+    public SimpleRabbitListenerContainerFactory rabbitListenerContainerFactory(@Qualifier("defaultConnectionFactory") ConnectionFactory defaultConnectionFactory, SimpleRabbitListenerContainerFactoryConfigurer configurer) {
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
         configurer.configure(factory, defaultConnectionFactory);
         factory.setMessageConverter(messageConverter());

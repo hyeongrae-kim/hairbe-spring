@@ -26,7 +26,7 @@ public class EditorRabbitMqConsumer {
     private final EditorRequestService editorRequestService;
 
     @RabbitHandler
-    @RabbitListener(queues = RabbitMqName.QUEUE_EDITOR_RESPONSE, containerFactory = "defaultRabbitListenerContainerFactory")
+    @RabbitListener(queues = RabbitMqName.QUEUE_EDITOR_RESPONSE, containerFactory = "rabbitListenerContainerFactory")
     public void receiveDefaultHost(LinkedHashMap<String, Object> message) {
         log.info(message.toString());
         validateMessage(message);
