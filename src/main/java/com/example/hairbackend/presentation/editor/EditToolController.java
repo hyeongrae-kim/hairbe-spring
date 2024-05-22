@@ -12,6 +12,7 @@ import com.example.hairbackend.presentation.common.ApiResponse;
 import com.example.hairbackend.presentation.editor.request.EditorImageGenerationRequest;
 import com.example.hairbackend.presentation.editor.request.HairEditorBaldRequest;
 import com.example.hairbackend.presentation.editor.request.HairEditorRequest;
+import com.example.hairbackend.presentation.editor.request.HairEditorWomanRequest;
 import com.example.hairbackend.presentation.editor.response.EditorRequestResultResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
@@ -127,6 +128,13 @@ public class EditToolController {
     @PostMapping(value = "/api/v3/HairEditTool/woman")
     public ApiResponse<Long> editHairWoman(@Valid @RequestBody EditorImageGenerationRequest request) {
         editToolWebuiService.editWomanHairSend(request.getImgName(), request.getUserName(), request.getToken(), request.getThumbnailNameList(), request.getFreeGeneration(), request.getImageWidth(), request.getImageHeight());
+        return ApiResponse.success(editorRabbitMqProducer.getUpdateMqQueueSize());
+    }
+
+    @Operation(summary = "[V3] 가상 헤어 여자 스타일 단일 합성 API ", description = "가상헤어 여자 스타일 합성 요청 key = editor_woman_msg")
+    @PostMapping(value = "/api/v3/HairEditTool/singleWoman")
+    public ApiResponse<Long> editHairWomanSingle(@Valid @RequestBody HairEditorWomanRequest request) {
+        editToolWebuiService.editSingleWomanHairSend(request.getImgName(), request.getUserName(), request.getToken(), request.getThumbnailName());
         return ApiResponse.success(editorRabbitMqProducer.getUpdateMqQueueSize());
     }
 

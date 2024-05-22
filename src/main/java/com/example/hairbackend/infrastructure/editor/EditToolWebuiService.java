@@ -192,8 +192,24 @@ public class EditToolWebuiService {
         editorRabbitMqProducer.sendUpdateMq(mqMessage);
     }
 
-    public void editManHairSend() {
+    public void editSingleWomanHairSend(String imgName, String userName, String token, String thumbnailName){
+        User user = userRepository.findByName(userName);
+        isTokenExists(user, token);
+        Language language = user.getLanguage();
 
+        EditorHairThumbnail editorHairThumbnail = editorHairThumbnailRepository.findByName(thumbnailName);
+        String originalImgPath = "WOMAN/upload/" + imgName + ".jpeg";
+        String resultImgPath = Gender.WOMAN.name()+"/result/"+imgName+"_"+editorHairThumbnail.getName()+".jpeg";
+
+        fileServerService.fileExists(editor_bucket, originalImgPath);
+
+        EditToolWomanHairRequest editToolWomanHairRequest = EditToolWomanHairRequest.create(editorHairThumbnail, resultImgPath);
+        Map<String, String> attr = createV3AttributeMap(originalImgPath, imgName);
+        MqMessage mqMessage = new MqMessage(attr, editToolWomanHairRequest, userName, token);
+        editorRabbitMqProducer.sendUpdateMq(mqMessage);
+    }
+
+    public void editManHairSend() {
     }
 
 
