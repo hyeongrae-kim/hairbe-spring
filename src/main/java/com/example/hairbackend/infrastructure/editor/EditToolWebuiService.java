@@ -172,7 +172,7 @@ public class EditToolWebuiService {
                         .lengthDisplayName(language.equals(Language.KO) ? editorHairThumbnail.getEditorHairStyleLength().getDisplayNameKo() : editorHairThumbnail.getEditorHairStyleLength().getDisplayNameEn())
                         .bangsDisplayName(language.equals(Language.KO) ? editorHairThumbnail.getEditorHairStyleBangs().getDisplayNameKo() : editorHairThumbnail.getEditorHairStyleBangs().getDisplayNameEn())
                         .styleDisplayName(language.equals(Language.KO) ? editorHairThumbnail.getEditorHairStyleCategory().getDisplayNameKo() : editorHairThumbnail.getEditorHairStyleCategory().getDisplayNameEn())
-                        .imgUrl(Gender.WOMAN.name()+"/result/"+imgName+"_"+editorHairThumbnail.getName()+".jpeg")
+                        .imgUrl(Gender.WOMAN.name() + "/result/" + imgName + "_" + editorHairThumbnail.getName() + ".jpeg")
                         .build())
                 .collect(Collectors.toList());
         editorRequestResults.forEach(editorRequestResultRepository::save);
@@ -192,14 +192,14 @@ public class EditToolWebuiService {
         editorRabbitMqProducer.sendUpdateMq(mqMessage);
     }
 
-    public void editSingleWomanHairSend(String imgName, String userName, String token, String thumbnailName){
+    public void editSingleWomanHairSend(String imgName, String userName, String token, String thumbnailName) {
         User user = userRepository.findByName(userName);
         isTokenExists(user, token);
         Language language = user.getLanguage();
 
         EditorHairThumbnail editorHairThumbnail = editorHairThumbnailRepository.findByName(thumbnailName);
-        String originalImgPath = "WOMAN/upload/" + imgName + ".jpeg";
-        String resultImgPath = Gender.WOMAN.name()+"/result/"+imgName+"_"+editorHairThumbnail.getName()+".jpeg";
+        String originalImgPath = Gender.WOMAN.name() + "/upload/" + imgName + ".png";
+        String resultImgPath = Gender.WOMAN.name() + "/result/" + imgName + ".png";
 
         fileServerService.fileExists(editor_bucket, originalImgPath);
 
