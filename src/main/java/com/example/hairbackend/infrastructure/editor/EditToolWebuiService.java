@@ -204,8 +204,10 @@ public class EditToolWebuiService {
         fileServerService.fileExists(editor_bucket, originalImgPath);
 
         EditToolWomanHairRequest editToolWomanHairRequest = EditToolWomanHairRequest.create(editorHairThumbnail, resultImgPath);
+        List<EditToolWomanHairRequest> editToolWomanHairRequests = new ArrayList<>();
+        editToolWomanHairRequests.add(editToolWomanHairRequest);
         Map<String, String> attr = createV3AttributeMap(originalImgPath, imgName);
-        MqMessage mqMessage = new MqMessage(attr, editToolWomanHairRequest, userName, token);
+        MqMessage mqMessage = new MqMessage(attr, editToolWomanHairRequests, userName, token);
         editorRabbitMqProducer.sendUpdateMq(mqMessage);
     }
 
