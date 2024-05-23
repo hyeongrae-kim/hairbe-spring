@@ -199,7 +199,7 @@ public class EditToolWebuiService {
 
         EditorHairThumbnail editorHairThumbnail = editorHairThumbnailRepository.findByName(thumbnailName);
         String originalImgPath = Gender.WOMAN.name() + "/upload/" + imgName + ".png";
-        String resultImgPath = Gender.WOMAN.name() + "/result/" + imgName + ".png";
+        String resultImgPath = Gender.WOMAN.name() + "/result/" + imgName + "_result.png";
 
         fileServerService.fileExists(editor_bucket, originalImgPath);
 
