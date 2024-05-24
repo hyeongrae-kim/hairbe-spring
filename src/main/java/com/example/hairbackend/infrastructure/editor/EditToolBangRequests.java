@@ -3,12 +3,14 @@ package com.example.hairbackend.infrastructure.editor;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 import lombok.experimental.SuperBuilder;
 
 // BaseEditToolRequest
 
 @Getter
 @SuperBuilder
+@ToString
 public class EditToolBangRequests extends BaseEditToolRequest{
     public static EditToolBangRequests create(String originalImg, String maskImg, String cannyImg, Long imgSize) {
         ControlNetScript script = new ControlNetScript();
