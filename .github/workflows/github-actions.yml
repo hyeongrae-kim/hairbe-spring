@@ -38,12 +38,26 @@ jobs:
           cd ./src/main/resources
           echo "${{ secrets.KEYSTORE_DEV }}" | base64 --decode > ./keystore.p12
 
+      - name: Decode Keystore File for Prod Server
+        if: contains(github.ref, 'main')
+        run: |
+          cd ./src/main/resources
+          echo "${{ secrets.KEYSTORE_PROD }}" | base64 --decode > ./keystore.p12
+
       - name: Create application-dev.properties
         if: contains(github.ref, 'dev')
         run: |
           cd ./src/main/resources
           touch ./application-dev.properties
           echo "${{ secrets.APPLICATION_PROPERTIES_DEV }}" > ./application-dev.properties
+        shell: bash
+
+      - name: Create application-prod.properties
+        if: contains(github.ref, 'main')
+        run: |
+          cd ./src/main/resources
+          touch ./application-prod.properties
+          echo "${{ secrets.APPLICATION_PROPERTIES_PROD }}" > ./application-prod.properties
         shell: bash
 
       - name: Create FCM.json
@@ -62,13 +76,6 @@ jobs:
           echo '${{ secrets.NOTIFICATION_FCM_PROD }}' > ./adminSdk.json
         shell: bash
 
-      - name: Create application-prod.properties
-        if: contains(github.ref, 'main')
-        run: |
-          cd ./src/main/resources
-          touch ./application-prod.properties
-          echo "${{ secrets.APPLICATION_PROPERTIES_PROD }}" > ./application-prod.properties
-        shell: bash
 
       - name: Build with Gradle
         run: ./gradlew clean build
@@ -93,12 +100,8 @@ jobs:
           .
           docker push ${{ env.DOCKER_IMAGE_PROD }}      
 
-      # GithubAction IP EC2 인바운드 규칙 등록. 우선 DEV만 이렇게 하자.
       - name: Get Github action IP
         run: echo "IP=$(curl -s ifconfig.me)" >> $GITHUB_ENV
-        # node 구버전 사용 업데이트가 안되서 ip 가져오는거 방식 변경
-        # id: ip
-        # uses: haythem/public-ip@v1.3
 
       # AWS 리소스와 상호 작용할 떄 필요한 환경 변수 설정.
       # 환경 변수에 AWS_DEFAULT_REGION, AWS_SG_NAME 변수를 설정한다.
@@ -173,6 +176,6 @@ jobs:
             docker rm -f spring
             docker pull ${{ env.DOCKER_IMAGE_PROD }}
             nohup docker run \
-            -p 8080:8080 --name spring \
+            -d -p 443:443 -p 8080:8080 --name spring \
             ${{ env.DOCKER_IMAGE_PROD }} \
             > nohup.out 2>&1 &
