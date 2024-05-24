@@ -172,9 +172,9 @@ jobs:
           port: ${{secrets.PROD_SERVER_SSH_PORT}}
           script: |
             echo "${{ secrets.GHCR_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-            docker rmi -f ${{ env.DOCKER_IMAGE_PROD }}
-            docker rm -f spring
-            docker pull ${{ env.DOCKER_IMAGE_PROD }}
+            docker images -q ${{ env.DOCKER_IMAGE_PROD }}:latest | grep -q . && docker rmi -f ${{ env.DOCKER_IMAGE_PROD }}:latest
+            docker ps -aq -f name=spring | grep -q . && docker rm -f spring
+            docker pull ${{ env.DOCKER_IMAGE_PROD }}:latest
             nohup docker run \
             -d -p 443:443 -p 8080:8080 --name spring \
             ${{ env.DOCKER_IMAGE_PROD }} \
