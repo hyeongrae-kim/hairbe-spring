@@ -29,9 +29,12 @@ sentry {
 	// This enables source context, allowing you to see your source
 	// code as part of your stack traces in Sentry.
 	includeSourceContext = true
-	org = "basicfive"
-	projectName = "hairbe-log"
-	authToken = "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"
+	org = "basicfive-e2"
+	projectName = "hairbe-b2c-app"
+	authToken = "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"
+//	org = "basicfive"
+//	projectName = "hairbe-log"
+//	authToken = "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"
 }
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-security'
