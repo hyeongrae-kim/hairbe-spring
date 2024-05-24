@@ -30,13 +30,8 @@ public class EditorRabbitMqProducer {
 
     @Retryable(value = Exception.class, maxAttempts = 3)
     public <T> void sendDefaultMq(Message<T> message) {
-//        try{
-//            String messageJson = objectMapper.writeValueAsString(message);
-//            System.out.println(messageJson);
-//        } catch(JsonProcessingException e){
-//            log.warn("RabbitMq - ediotr 메시지 로깅 실패", message, e);
-//        }
         log.info(message.toString());
+        log.info(message.getObject().toString());
         try {
             defaultRabbitTemplate.convertAndSend(
                     RabbitMqName.QUEUE_EDITOR_REQUEST,
