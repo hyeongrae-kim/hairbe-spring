@@ -111,8 +111,13 @@ public class EditToolWebuiService {
         String oriUrl = bucketUploadName(HairEditPart.BANG, imgName, "ori");
         String maskUrl = bucketUploadName(HairEditPart.BANG, imgName, "mask");
         String cannyUrl = bucketUploadName(HairEditPart.BANG, imgName, "canny");
+        log.info("oriUrl: " + oriUrl);
+        log.info("maskUrl: " + maskUrl);
+        log.info("cannyUrl: " + cannyUrl);
 
         fileServerService.fileExists(editor_bucket, oriUrl);
+        fileServerService.fileExists(editor_bucket, maskUrl);
+        fileServerService.fileExists(editor_bucket, cannyUrl);
 
         EditToolBangRequests bangReq = EditToolBangRequests.create(
                 oriUrl, maskUrl, cannyUrl, 0l
@@ -132,13 +137,8 @@ public class EditToolWebuiService {
         String oriUrl = bucketUploadName(hairEditPart, imgName, "ori");
         String maskUrl = bucketUploadName(hairEditPart, imgName, "mask");
         String cannyUrl = bucketUploadName(hairEditPart, imgName, "canny");
-        log.info("oriUrl: " + oriUrl);
-        log.info("maskUrl: " + maskUrl);
-        log.info("cannyUrl: " + cannyUrl);
 
         fileServerService.fileExists(editor_bucket, oriUrl);
-        fileServerService.fileExists(editor_bucket, maskUrl);
-        fileServerService.fileExists(editor_bucket, cannyUrl);
 
         EditToolFullHairRequest fullHairReq = EditToolFullHairRequest.create(
                 oriUrl, maskUrl, cannyUrl
