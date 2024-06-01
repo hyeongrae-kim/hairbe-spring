@@ -150,16 +150,16 @@ jobs:
             ${{ env.DOCKER_IMAGE_DEV }} \
             > nohup.out 2>&1 &
 
-      # DEV 배포 끝난 후 Github Actions IP 인바운드 규칙에서 제거
-      - name: Remove Github Actions IP from security group
-        if: contains(github.ref, 'dev')
-        # steps.ip.outputs.ipv4 -> env.IP
-        run: |
-          aws ec2 revoke-security-group-ingress --group-name ${{ env.AWS_SG_NAME }} --protocol tcp --port 22 --cidr ${{ env.IP }}/32
-        env:
-          DEV_AWS_ACCESS_KEY_ID: ${{ secrets.DEV_AWS_ACCESS_KEY_ID }}
-          DEV_AWS_SECRET_ACCESS_KEY: ${{ secrets.DEV_AWS_SECRET_ACCESS_KEY }}
-          AWS_DEFAULT_REGION: ap-northeast-2
+#      # DEV 배포 끝난 후 Github Actions IP 인바운드 규칙에서 제거
+#      - name: Remove Github Actions IP from security group
+#        if: contains(github.ref, 'dev')
+#        # steps.ip.outputs.ipv4 -> env.IP
+#        run: |
+#          aws ec2 revoke-security-group-ingress --group-name ${{ env.AWS_SG_NAME }} --protocol tcp --port 22 --cidr ${{ env.IP }}/32
+#        env:
+#          DEV_AWS_ACCESS_KEY_ID: ${{ secrets.DEV_AWS_ACCESS_KEY_ID }}
+#          DEV_AWS_SECRET_ACCESS_KEY: ${{ secrets.DEV_AWS_SECRET_ACCESS_KEY }}
+#          AWS_DEFAULT_REGION: ap-northeast-2
 
       - name: Deploy to Prod Server
         uses: appleboy/ssh-action@master
