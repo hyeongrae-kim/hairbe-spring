@@ -3,6 +3,7 @@ package com.example.hairbackend.application.user;
 import com.example.hairbackend.domain.common.exception.DuplicateUserNameException;
 import com.example.hairbackend.domain.common.exception.IncorrectAccessException;
 import com.example.hairbackend.domain.common.exception.PrivacyPolicyStateException;
+import com.example.hairbackend.domain.common.exception.UserNotFoundException;
 import com.example.hairbackend.domain.user.entity.PrivacyPolicyAgreement;
 import com.example.hairbackend.domain.user.entity.User;
 import com.example.hairbackend.domain.user.repository.UserRepository;
@@ -30,7 +31,12 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User getUserByToken(String token) {
-        return userRepository.findByToken(token);
+        List<User> users = userRepository.findAllByToken(token);
+        if(users.isEmpty()){
+            throw new UserNotFoundException("해당 토큰의 유저는 존재하지 않습니다.");
+        }
+        return users.get(0); // 가장 최근의 User 반환
+//        return userRepository.findByToken(token);
     }
 
     @Override

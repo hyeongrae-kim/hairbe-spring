@@ -15,4 +15,5 @@ public interface UserRepository{
 
     List<String> findTokenAll();
 
+    List<User> findAllByToken(String token);
 }

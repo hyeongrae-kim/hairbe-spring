@@ -55,4 +55,9 @@ public class UserRepositoryAdapter implements UserRepository {
     public List<String> findTokenAll() {
         return jpaUserRepository.findTokenAll();
     }
+
+    @Override
+    public List<User> findAllByToken(String token) {
+        return jpaUserRepository.findAllByDeviceInfoTokenOrderByCreatedDateDesc(token);
+    }
 }
